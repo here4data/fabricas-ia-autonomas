@@ -3,16 +3,13 @@
 Un experimento personal, contado en público: varias **fábricas autónomas de software con IA** reciben exactamente el mismo
 requerimiento y se evalúan con una suite de pruebas que no pueden ver.
 
-> ### 📦 Entrega 1 · El encargo y las reglas
+> ### 📦 Entrega 2 · Las 8 fábricas y el runner con libertad creativa
 >
-> | # | Qué hay | Dónde |
-> |---|---|---|
-> | 1 | **Las 3 fábricas a probar** y su enfoque | `fabricas/` y [Las fábricas](#las-fábricas) |
-> | 2 | **El requerimiento**: 2 PRD idénticos para todas | `prd/02-simulador-caos/`, `prd/03v2-mission-control/` |
-> | 3 | **Las reglas de evaluación** | [`REGLAS.md`](REGLAS.md) |
-> | 4 | **La huella de las pruebas**, publicada antes de los resultados | [`SELLOS.md`](SELLOS.md) |
->
-> Los productos y los resultados se publican en las próximas entregas: ver [Calendario](#calendario).
+> - **Resultados de los 2 encargos** con las 8 fábricas, jugables en la **[galería](https://here4data.github.io/fabricas-ia-autonomas/)**.
+> - **Un producto nuevo:** el runner *Sin Conexión*, con libertad creativa, en 13 versiones (8 fábricas con Claude Sonnet,
+>   2 con GPT y 3 con tema fijo de OpenAI y Google).
+> - **Las suites reveladas** (`evaluador/`): su huella coincide con la publicada en `SELLOS.md` en la entrega 1.
+> - **Réplicas paso a paso** de cada construcción (`evidencia/<prd>/replays/`).
 
 ## Propósito
 
@@ -28,14 +25,15 @@ Para responderlo con evidencia, y no con demos, se mide lo mismo en todas las f�
 
 ## Las fábricas
 
-| Fábrica | Enfoque | En una línea |
-|---|---|---|
-| **Dark Factory** | Agente mínimo en bucle | Una sola sesión autónoma que construye y se corrige contra un objetivo |
-| **Spec Kit** | Guiado por especificación | Primero especificación, plan y tareas; después el código |
-| **BMAD** | Equipo ágil de agentes | Agentes con roles que planifican historias, las implementan y las revisan |
+| Enfoque | Fábricas |
+|---|---|
+| Agente mínimo en bucle | Dark Factory, Ralph, OpenHands, mini-SWE-agent |
+| Guiado por especificación | Spec Kit, OpenSpec, cc-sdd |
+| Equipo ágil de agentes | BMAD |
 
-**Motor:** las tres corren con **Claude Sonnet 5.5, ejecutado desde GitHub Copilot CLI** con suscripción de usuario (sin API
-keys). Cada una trabaja en un carril aislado, con el mismo PRD y el mismo tiempo máximo.
+**Motor:** Dark Factory, Spec Kit y BMAD corren desde GitHub Copilot CLI; OpenSpec, cc-sdd, Ralph, OpenHands y mini-SWE-agent
+desde Claude Code. El modelo base es Claude Sonnet 5.5; las variantes del runner usan GPT-6.2 y Gemini 4. Todo con
+suscripciones de usuario, sin API keys.
 
 ## El requerimiento
 
@@ -43,6 +41,7 @@ keys). Cada una trabaja en un carril aislado, con el mismo PRD y el mismo tiempo
 |---|---|
 | [`02-simulador-caos`](prd/02-simulador-caos/) | Un simulador de partículas en canvas con controles, determinismo por semilla y tarjeta para compartir |
 | [`03v2-mission-control`](prd/03v2-mission-control/) | Un visor que reproduce, paso a paso, cómo trabajaron fábricas reales (sus datos vienen en el PRD) |
+| [`04-sin-conexion`](prd/04-sin-conexion/) | Un runner sin conexión: personaje, tema y colores **a elección de la fábrica** |
 
 Cada PRD trae su contrato de pruebas (`ACEPTACION.md`): qué se observa y con qué criterio se acepta.
 
@@ -57,12 +56,38 @@ Resumen de [`REGLAS.md`](REGLAS.md):
 - **Aceptación:** verde dos veces seguidas sobre el mismo código, más una revisión visual que solo rechaza lo que el PRD exige.
 - **Se mide todo:** minutos activos, tokens, costo de referencia, reintentos, reparaciones e intervenciones humanas.
 
+## Resultados: los 2 encargos con las 8 fábricas
+
+| PRD | Aceptadas | Verdes al 1.er intento | Reparaciones |
+|---|---|---|---|
+| 02 Simulador de Caos | 8/8 | 8/8 | 4 |
+| 03v2 Mission Control | 8/8 | 5/8 | 3 |
+
+- **Las tres fábricas de la entrega 1:** Dark Factory y Spec Kit pasaron ambos encargos al primer intento. BMAD también llegó,
+  pero en el visor necesitó un segundo intento y fue la más cara: 7,6 M tokens frente a 0,5 M de Dark Factory.
+- Detalle por fábrica: `evidencia/<prd>/INFORME-EJECUTIVO.md` y la [galería](https://here4data.github.io/fabricas-ia-autonomas/).
+
+## El runner con libertad creativa
+
+El PRD 04 dejó libres el personaje, el tema y los colores.
+
+- **Las 8 fábricas con Claude Sonnet** eligieron una noche sin señal; 7 de 8 hicieron un personaje amarillo y tres lo
+  llamaron "Chispa". Procesos muy distintos, el mismo modelo debajo: la estética la decidió el modelo.
+- **Dos fábricas con GPT-6.2 Sol** (Dark Factory y Spec Kit) hicieron un robot farero junto al mar: se parecían entre sí, no a
+  sus versiones con Sonnet.
+- **Tres versiones con tema fijo** ("invernadero de día"), Spec Kit con arquitecto y constructor de dos casas: Google
+  (Gemini 4 Carbon → Hydrogen, y → Neon con el mismo diseño) y OpenAI (GPT-6.2 Astra → Sol). Con el mismo tema, cada casa le
+  dio su acabado: el mismo diseño de Google salió más simple con Hydrogen y más trabajado con Neon; OpenAI hizo la versión más
+  editorial. Detalle en `evidencia/INFORME-FASE-F-CASAS.md`.
+
+Las 13 versiones se juegan en la [galería](https://here4data.github.io/fabricas-ia-autonomas/).
+
 ## Calendario
 
 | Entrega | Fecha | Qué agrega |
 |---|---|---|
 | 1 · El encargo y las reglas | disponible | Las 3 fábricas, los 2 PRD, las reglas y los sellos de las pruebas |
-| 2 · Resultados | jueves 10 de diciembre | Las 8 fábricas en los 2 encargos, el runner con libertad creativa y las suites reveladas |
+| 2 · Resultados | disponible | Las 8 fábricas en los 2 encargos, el runner con libertad creativa y las suites reveladas |
 | 3 · Prueba final | jueves 17 de diciembre | Tres juegos retro en un solo HTML con 4 configuraciones de fábrica y modelo, bitácora y lecciones |
 
 ## Límites

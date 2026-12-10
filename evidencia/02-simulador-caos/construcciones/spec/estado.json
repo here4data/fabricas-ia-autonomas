@@ -1,0 +1,46 @@
+{
+  "producto": "02-simulador-caos",
+  "metodo": "spec",
+  "fase": "aceptada",
+  "intento": 1,
+  "candidato": 2,
+  "historial": [
+    {
+      "evento": "construccion",
+      "rol": "build",
+      "codigo": 0,
+      "segundos": 228.4,
+      "cambio_producto": true,
+      "ts": 1796269312.9639385
+    },
+    {
+      "evento": "evaluacion",
+      "candidato": 1,
+      "fallidos": [],
+      "segundos": 157.7,
+      "ts": 1796269471.0204873
+    },
+    {
+      "evento": "evaluacion",
+      "candidato": 2,
+      "fallidos": [],
+      "segundos": 214.9,
+      "ts": 1796269686.3197532
+    },
+    {
+      "evento": "espera",
+      "motivo": "revisión visual",
+      "segundos": 28.7,
+      "ts": 1796269715.0454254
+    },
+    {
+      "evento": "revision_visual",
+      "candidato": 2,
+      "veredicto": "VEREDICTO VISUAL: PASS",
+      "ts": 1796269715.0563343
+    }
+  ],
+  "inicio": 1796269082.7527158,
+  "repeticion_de": 1,
+  "fin": 1796269721.4033647
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "factory-replay/2",
+  "title": "Réplica real de una fábrica (telemetria_v2.py)",
+  "type": "object",
+  "required": ["schema", "prd", "factory", "startedAt", "totalDurationMs", "events", "resultado"],
+  "properties": {
+    "schema": {"const": "factory-replay/2"},
+    "prd": {"type": "object", "required": ["id", "nombre"], "properties": {"id": {"type": "string"}, "nombre": {"type": "string"}}},
+    "factory": {"type": "object", "required": ["id", "base", "nombre", "cliente", "modelo", "etapas"],
+      "properties": {"id": {"type": "string"}, "base": {"type": "string"}, "nombre": {"type": "string"},
+        "cliente": {"enum": ["copilot", "claude"]}, "modelo": {"type": "string"},
+        "etapas": {"type": "array", "minItems": 3, "items": {"type": "object", "required": ["id", "label", "tipo"],
+          "properties": {"id": {"type": "string"}, "label": {"type": "string"},
+            "tipo": {"enum": ["SESSION", "TOOL", "FILE", "CMD", "GATE", "EVAL", "VISUAL", "REPAIR", "WAIT"]}}}}}},
+    "startedAt": {"type": "string"},
+    "totalDurationMs": {"type": "integer", "minimum": 1},
+    "events": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["id", "tMs", "etapa", "actor", "tipo", "summary"],
+      "properties": {"id": {"type": "string"}, "tMs": {"type": "integer", "minimum": 0}, "etapa": {"type": "string"},
+        "actor": {"type": "string"}, "tipo": {"enum": ["SESSION", "TOOL", "FILE", "CMD", "GATE", "EVAL", "VISUAL", "REPAIR", "WAIT"]},
+        "summary": {"type": "string"}, "rol": {"type": "string"}, "filePath": {"type": "string"}, "command": {"type": "string"},
+        "candidato": {"type": "integer"}, "fallidos": {"type": "array", "items": {"type": "string"}},
+        "veredicto": {"enum": ["PASS", "FAIL"]}, "tokensDelta": {"type": "integer", "minimum": 0}, "usdDelta": {"type": "number", "minimum": 0}}}},
+    "resultado": {"type": "object", "required": ["aceptada", "curva", "rechazosVisuales", "minutos", "usd", "tokens"],
+      "properties": {"aceptada": {"type": "boolean"}, "curva": {"type": "array", "items": {"type": "integer"}},
+        "rechazosVisuales": {"type": "integer"}, "minutos": {"type": "number"}, "usd": {"type": ["number", "null"]}, "tokens": {"type": "integer"}}}
+  }
+}

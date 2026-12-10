@@ -1,0 +1,483 @@
+{
+ "schema": "factory-replay/2",
+ "prd": {
+  "id": "03v2-mission-control",
+  "nombre": "AI Factory Mission Control — Cómo trabaja cada fábrica"
+ },
+ "factory": {
+  "id": "ralph",
+  "base": "ralph",
+  "nombre": "Ralph",
+  "cliente": "claude",
+  "modelo": "sonnet",
+  "etapas": [
+   {
+    "id": "prd",
+    "label": "prd.json",
+    "tipo": "FILE"
+   },
+   {
+    "id": "iteracion",
+    "label": "Iteración ralph.sh",
+    "tipo": "SESSION"
+   },
+   {
+    "id": "explorar",
+    "label": "Explora",
+    "tipo": "TOOL"
+   },
+   {
+    "id": "implementar",
+    "label": "Implementa",
+    "tipo": "FILE"
+   },
+   {
+    "id": "gate",
+    "label": "gate",
+    "tipo": "GATE"
+   },
+   {
+    "id": "progreso",
+    "label": "progress.txt + commit",
+    "tipo": "FILE"
+   },
+   {
+    "id": "evaluador",
+    "label": "Evaluador independiente",
+    "tipo": "EVAL"
+   },
+   {
+    "id": "visual",
+    "label": "Revisión visual",
+    "tipo": "VISUAL"
+   }
+  ]
+ },
+ "startedAt": "2026-12-03T08:48:07-05:00",
+ "totalDurationMs": 1645763,
+ "events": [
+  {
+   "etapa": "prd",
+   "tipo": "SESSION",
+   "actor": "carril",
+   "summary": "Sesión build (claude, sonnet)",
+   "rol": "build",
+   "tokensDelta": 28969,
+   "usdDelta": 0.02141,
+   "id": "e000",
+   "tMs": 0
+  },
+  {
+   "etapa": "iteracion",
+   "tipo": "SESSION",
+   "actor": "ralph.sh",
+   "summary": "build: ralph.sh --tool claude 3 · iteración 1",
+   "rol": "build",
+   "tokensDelta": 28969,
+   "usdDelta": 0.02141,
+   "id": "e001",
+   "tMs": 299
+  },
+  {
+   "etapa": "explorar",
+   "tipo": "TOOL",
+   "actor": "claude:c099437b",
+   "summary": "Lee 3 archivos o salidas",
+   "rol": "build",
+   "tokensDelta": 28969,
+   "usdDelta": 0.02141,
+   "id": "e002",
+   "tMs": 4988
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:c099437b",
+   "summary": "Escribe 13 archivos por bash: package.json, vite.config.ts, tsconfig.json, postcss.config.js…",
+   "rol": "build",
+   "command": "mkdir -p src/types src/utils src/components\ncat > package.json <<'E'\n{\n  \"name\": \"ai-factory-mission-control\",\n  \"private\": true,\n  \"version\": \"2.0.0\",\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"build\": \"vite build\",\n    \"preview\": \"vite preview\"\n  },\n  \"dependencies\": {\n    \"lucide-",
+   "tokensDelta": 28969,
+   "usdDelta": 0.02141,
+   "id": "e003",
+   "tMs": 70832
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:c099437b",
+   "summary": "Escribe package.json",
+   "rol": "build",
+   "filePath": "package.json",
+   "tokensDelta": 28969,
+   "usdDelta": 0.02141,
+   "id": "e004",
+   "tMs": 75425
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:c099437b",
+   "summary": "Escribe vite.config.ts",
+   "rol": "build",
+   "filePath": "vite.config.ts",
+   "tokensDelta": 28969,
+   "usdDelta": 0.02141,
+   "id": "e005",
+   "tMs": 76350
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:c099437b",
+   "summary": "Escribe tsconfig.json",
+   "rol": "build",
+   "filePath": "tsconfig.json",
+   "tokensDelta": 28969,
+   "usdDelta": 0.02141,
+   "id": "e006",
+   "tMs": 77618
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:c099437b",
+   "summary": "Escribe postcss.config.js",
+   "rol": "build",
+   "filePath": "postcss.config.js",
+   "tokensDelta": 28969,
+   "usdDelta": 0.02141,
+   "id": "e007",
+   "tMs": 78203
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:c099437b",
+   "summary": "Escribe tailwind.config.js",
+   "rol": "build",
+   "filePath": "tailwind.config.js",
+   "tokensDelta": 28969,
+   "usdDelta": 0.02141,
+   "id": "e008",
+   "tMs": 78952
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:c099437b",
+   "summary": "Escribe index.html",
+   "rol": "build",
+   "filePath": "index.html",
+   "tokensDelta": 28969,
+   "usdDelta": 0.02141,
+   "id": "e009",
+   "tMs": 80051
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:c099437b",
+   "summary": "Escribe src/index.css",
+   "rol": "build",
+   "filePath": "src/index.css",
+   "tokensDelta": 28969,
+   "usdDelta": 0.02141,
+   "id": "e010",
+   "tMs": 81631
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:c099437b",
+   "summary": "Escribe src/main.tsx",
+   "rol": "build",
+   "filePath": "src/main.tsx",
+   "tokensDelta": 28969,
+   "usdDelta": 0.02141,
+   "id": "e011",
+   "tMs": 82153
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:c099437b",
+   "summary": "Escribe src/types/replay.ts",
+   "rol": "build",
+   "filePath": "src/types/replay.ts",
+   "tokensDelta": 28969,
+   "usdDelta": 0.02141,
+   "id": "e012",
+   "tMs": 84355
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:c099437b",
+   "summary": "Escribe src/utils/validate.ts",
+   "rol": "build",
+   "filePath": "src/utils/validate.ts",
+   "tokensDelta": 28969,
+   "usdDelta": 0.02141,
+   "id": "e013",
+   "tMs": 87123
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:c099437b",
+   "summary": "Escribe src/utils/replayEngine.ts",
+   "rol": "build",
+   "filePath": "src/utils/replayEngine.ts",
+   "tokensDelta": 28969,
+   "usdDelta": 0.02141,
+   "id": "e014",
+   "tMs": 94171
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:c099437b",
+   "summary": "Escribe src/utils/receiptCanvas.ts",
+   "rol": "build",
+   "filePath": "src/utils/receiptCanvas.ts",
+   "tokensDelta": 28969,
+   "usdDelta": 0.02141,
+   "id": "e015",
+   "tMs": 101034
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:c099437b",
+   "summary": "Escribe src/components/ControlBar.tsx",
+   "rol": "build",
+   "filePath": "src/components/ControlBar.tsx",
+   "tokensDelta": 28969,
+   "usdDelta": 0.02141,
+   "id": "e016",
+   "tMs": 112507
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:c099437b",
+   "summary": "Escribe src/components/AllFactoriesView.tsx",
+   "rol": "build",
+   "filePath": "src/components/AllFactoriesView.tsx",
+   "tokensDelta": 28969,
+   "usdDelta": 0.02141,
+   "id": "e017",
+   "tMs": 120534
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:c099437b",
+   "summary": "Escribe src/components/StagePipeline.tsx",
+   "rol": "build",
+   "filePath": "src/components/StagePipeline.tsx",
+   "tokensDelta": 28969,
+   "usdDelta": 0.02141,
+   "id": "e018",
+   "tMs": 128695
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:c099437b",
+   "summary": "Escribe src/components/FactoryView.tsx",
+   "rol": "build",
+   "filePath": "src/components/FactoryView.tsx",
+   "tokensDelta": 28969,
+   "usdDelta": 0.02141,
+   "id": "e019",
+   "tMs": 136327
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:c099437b",
+   "summary": "Escribe src/App.tsx",
+   "rol": "build",
+   "filePath": "src/App.tsx",
+   "tokensDelta": 28969,
+   "usdDelta": 0.02141,
+   "id": "e020",
+   "tMs": 156515
+  },
+  {
+   "etapa": "gate",
+   "tipo": "GATE",
+   "actor": "claude:c099437b",
+   "summary": "npm install",
+   "rol": "build",
+   "command": "(npm install && npx tsc --noEmit && npm run build) > /tmp/gate.log 2>&1; echo exit=$?; tail -30 /tmp/gate.log",
+   "tokensDelta": 28969,
+   "usdDelta": 0.02141,
+   "id": "e021",
+   "tMs": 156882
+  },
+  {
+   "etapa": "gate",
+   "tipo": "GATE",
+   "actor": "claude:c099437b",
+   "summary": "npm install",
+   "rol": "build",
+   "command": "npm install > /tmp/gate.log 2>&1 && npx tsc --noEmit >> /tmp/gate.log 2>&1 && npm run build >> /tmp/gate.log 2>&1; echo exit=$?; tail -30 /tmp/gate.log",
+   "tokensDelta": 28969,
+   "usdDelta": 0.02141,
+   "id": "e022",
+   "tMs": 159301
+  },
+  {
+   "etapa": "gate",
+   "tipo": "GATE",
+   "actor": "claude:c099437b",
+   "summary": "npm install",
+   "rol": "build",
+   "command": "npm install > /tmp/gate.log 2>&1 && npx tsc --noEmit >> /tmp/gate.log 2>&1 && npm run build >> /tmp/gate.log 2>&1 && echo GATE_OK || echo GATE_FAIL; tail -30 /tmp/gate.log",
+   "tokensDelta": 28969,
+   "usdDelta": 0.02141,
+   "id": "e023",
+   "tMs": 161784
+  },
+  {
+   "etapa": "gate",
+   "tipo": "GATE",
+   "actor": "claude:c099437b",
+   "summary": "npm install",
+   "rol": "build",
+   "command": "npm install",
+   "tokensDelta": 28969,
+   "usdDelta": 0.02141,
+   "id": "e024",
+   "tMs": 164081
+  },
+  {
+   "etapa": "gate",
+   "tipo": "GATE",
+   "actor": "claude:c099437b",
+   "summary": "npx tsc",
+   "rol": "build",
+   "command": "npx tsc --noEmit",
+   "tokensDelta": 28969,
+   "usdDelta": 0.02141,
+   "id": "e025",
+   "tMs": 208326
+  },
+  {
+   "etapa": "gate",
+   "tipo": "GATE",
+   "actor": "claude:c099437b",
+   "summary": "npm run",
+   "rol": "build",
+   "command": "npm run build",
+   "tokensDelta": 28969,
+   "usdDelta": 0.02141,
+   "id": "e026",
+   "tMs": 208538
+  },
+  {
+   "etapa": "progreso",
+   "tipo": "FILE",
+   "actor": "claude:c099437b",
+   "summary": "Escribe scripts/ralph/progress.txt por bash",
+   "rol": "build",
+   "command": "sed -i 's/\"passes\": false/\"passes\": true/' scripts/ralph/prd.json && printf '\\nUS-001: implementada app completa (src/, config Vite/Tailwind). Gate: npm install OK; npx tsc --noEmit sin salida (OK); npm run build OK (dist/ generado, 1 JS + 1 CSS). Sin pruebas de navegador ejecutadas; la aceptacion l",
+   "tokensDelta": 28969,
+   "usdDelta": 0.02141,
+   "id": "e027",
+   "tMs": 244765
+  },
+  {
+   "etapa": "prd",
+   "tipo": "FILE",
+   "actor": "ralph.sh",
+   "summary": "prd.json: historias de usuario",
+   "rol": "build",
+   "tokensDelta": 28969,
+   "usdDelta": 0.02141,
+   "id": "e028",
+   "tMs": 245060
+  },
+  {
+   "etapa": "progreso",
+   "tipo": "CMD",
+   "actor": "claude:c099437b",
+   "summary": " with the specified test ids.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git log --oneline | head -1",
+   "rol": "build",
+   "command": "git add index.html package-lock.json package.json postcss.config.js tailwind.config.js tsconfig.json vite.config.ts src scripts/ralph/prd.json scripts/ralph/progress.txt && git commit -q -m \"Implement Mission Control viewer per PRD-03v2\n\nDelivers the full PRD and ACEPTACION interface contract in one",
+   "tokensDelta": 28969,
+   "usdDelta": 0.02141,
+   "id": "e029",
+   "tMs": 248390
+  },
+  {
+   "etapa": "evaluador",
+   "tipo": "EVAL",
+   "actor": "evaluador",
+   "summary": "Evalúa candidato 1",
+   "candidato": 1,
+   "id": "e030",
+   "tMs": 264201
+  },
+  {
+   "etapa": "evaluador",
+   "tipo": "EVAL",
+   "actor": "evaluador",
+   "summary": "Candidato 1: todos los criterios en verde",
+   "candidato": 1,
+   "fallidos": [],
+   "id": "e031",
+   "tMs": 1468301
+  },
+  {
+   "etapa": "evaluador",
+   "tipo": "EVAL",
+   "actor": "evaluador",
+   "summary": "Evalúa candidato 2",
+   "candidato": 2,
+   "id": "e032",
+   "tMs": 1468722
+  },
+  {
+   "etapa": "evaluador",
+   "tipo": "EVAL",
+   "actor": "evaluador",
+   "summary": "Candidato 2: todos los criterios en verde",
+   "candidato": 2,
+   "fallidos": [],
+   "id": "e033",
+   "tMs": 1622122
+  },
+  {
+   "etapa": "visual",
+   "tipo": "WAIT",
+   "actor": "revisor humano",
+   "summary": "Espera revisión visual (0.4 min)",
+   "id": "e034",
+   "tMs": 1644751
+  },
+  {
+   "etapa": "visual",
+   "tipo": "VISUAL",
+   "actor": "revisor humano",
+   "summary": "Revisión visual: PASS",
+   "candidato": 2,
+   "veredicto": "PASS",
+   "id": "e035",
+   "tMs": 1644763
+  }
+ ],
+ "resultado": {
+  "aceptada": true,
+  "curva": [
+   0,
+   0
+  ],
+  "rechazosVisuales": 0,
+  "minutos": 4.4,
+  "usd": 0.64,
+  "tokens": 869071
+ }
+}

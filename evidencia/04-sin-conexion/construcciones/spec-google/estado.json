@@ -1,0 +1,46 @@
+{
+  "producto": "04-sin-conexion",
+  "metodo": "spec-google",
+  "fase": "aceptada",
+  "intento": 1,
+  "candidato": 2,
+  "historial": [
+    {
+      "evento": "construccion",
+      "rol": "build",
+      "codigo": 0,
+      "segundos": 1694.0,
+      "cambio_producto": true,
+      "ts": 1796397497.157602
+    },
+    {
+      "evento": "evaluacion",
+      "candidato": 1,
+      "fallidos": [],
+      "segundos": 62.4,
+      "ts": 1796397560.6902168
+    },
+    {
+      "evento": "evaluacion",
+      "candidato": 2,
+      "fallidos": [],
+      "segundos": 67.6,
+      "ts": 1796397628.7090268
+    },
+    {
+      "evento": "espera",
+      "motivo": "revisión visual",
+      "segundos": 34.0,
+      "ts": 1796397662.6912832
+    },
+    {
+      "evento": "revision_visual",
+      "candidato": 2,
+      "veredicto": "VEREDICTO VISUAL: PASS",
+      "ts": 1796397662.698479
+    }
+  ],
+  "inicio": 1796395792.483533,
+  "repeticion_de": 1,
+  "fin": 1796397668.4209924
+}

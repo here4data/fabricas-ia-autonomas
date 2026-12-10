@@ -1,0 +1,201 @@
+{
+ "schema": "factory-replay/2",
+ "prd": {
+  "id": "04-sin-conexion",
+  "nombre": "Sin Conexión"
+ },
+ "factory": {
+  "id": "openhands",
+  "base": "openhands",
+  "nombre": "OpenHands",
+  "cliente": "claude",
+  "modelo": "sonnet",
+  "etapas": [
+   {
+    "id": "acp",
+    "label": "Conversación ACP",
+    "tipo": "SESSION"
+   },
+   {
+    "id": "explorar",
+    "label": "Agente · explora",
+    "tipo": "TOOL"
+   },
+   {
+    "id": "implementar",
+    "label": "Agente · implementa",
+    "tipo": "FILE"
+   },
+   {
+    "id": "gate",
+    "label": "Agente · gate",
+    "tipo": "GATE"
+   },
+   {
+    "id": "evaluador",
+    "label": "Evaluador independiente",
+    "tipo": "EVAL"
+   },
+   {
+    "id": "visual",
+    "label": "Revisión visual",
+    "tipo": "VISUAL"
+   }
+  ]
+ },
+ "startedAt": "2026-12-03T10:00:42-05:00",
+ "totalDurationMs": 326372,
+ "events": [
+  {
+   "etapa": "acp",
+   "tipo": "SESSION",
+   "actor": "carril",
+   "summary": "Sesión build (claude, sonnet)",
+   "rol": "build",
+   "tokensDelta": 55364,
+   "usdDelta": 0.07771,
+   "id": "e000",
+   "tMs": 0
+  },
+  {
+   "etapa": "acp",
+   "tipo": "SESSION",
+   "actor": "agent-canvas",
+   "summary": "build: POST /api/conversations (agente claude-agent-acp)",
+   "rol": "build",
+   "tokensDelta": 55364,
+   "usdDelta": 0.07771,
+   "id": "e001",
+   "tMs": 125
+  },
+  {
+   "etapa": "explorar",
+   "tipo": "TOOL",
+   "actor": "claude:8e763403",
+   "summary": "Lee 4 archivos o salidas",
+   "rol": "build",
+   "tokensDelta": 55364,
+   "usdDelta": 0.07771,
+   "id": "e002",
+   "tMs": 6918
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:8e763403",
+   "summary": "Escribe 6 archivos por bash: package.json, tsconfig.json, vite.config.ts, index.html…",
+   "rol": "build",
+   "filePath": "package.json",
+   "command": "mkdir -p src/engine src/render src/share src/game\ncat > package.json <<'EOF'\n{\n  \"name\": \"sin-conexion\",\n  \"private\": true,\n  \"version\": \"1.0.0\",\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"build\": \"vite build\",\n    \"preview\": \"vite preview\"\n  },\n  \"dependencies\": {\n    \"react\": \"^18.",
+   "tokensDelta": 55364,
+   "usdDelta": 0.07771,
+   "id": "e003",
+   "tMs": 100369
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:8e763403",
+   "summary": "Escribe 2 archivos por bash: src/game/controlador.ts, src/game/entrada.ts",
+   "rol": "build",
+   "filePath": "src/game/controlador.ts",
+   "command": "cat > src/game/controlador.ts <<'EOF'\nimport { copiar, nuevo, partidaNueva, paso, type Entrada, type Estado } from '../engine/runner';\n\nconst CLAVE_RECORD = 'sin-conexion:record';\nexport const ESPERA_FIN_MS = 400;\n\nexport function leerRecord(): number {\n  try {\n    const v = localStorage.getItem(CLA",
+   "tokensDelta": 55364,
+   "usdDelta": 0.07771,
+   "id": "e004",
+   "tMs": 117608
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:8e763403",
+   "summary": "Escribe 6 archivos por bash: src/render/dibujo.ts, src/share/card.ts, src/main.tsx, src/App.tsx…",
+   "rol": "build",
+   "filePath": "src/render/dibujo.ts",
+   "command": "cat > src/render/dibujo.ts <<'EOF'\nimport type { Estado } from '../engine/runner';\n\n/** Paleta \"Cable Suelto\" (ver DISENO.md). */\nexport const PALETA = {\n  cieloAlto: '#0B1226',\n  cieloBajo: '#1F2F57',\n  suelo: '#121C38',\n  cable: '#3DDBD9',\n  enchufe: '#FFC857',\n  puntas: '#E8EEF7',\n  torre: '#FF5D",
+   "tokensDelta": 55364,
+   "usdDelta": 0.07771,
+   "id": "e005",
+   "tMs": 160693
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "CMD",
+   "actor": "claude:8e763403",
+   "summary": "mkdir -p /tmp/chk && npx esbuild src/engine/runner.ts --bundle --format=esm --outfile=/tmp/chk/r.mjs --log-level=error &",
+   "rol": "build",
+   "command": "mkdir -p /tmp/chk && npx esbuild src/engine/runner.ts --bundle --format=esm --outfile=/tmp/chk/r.mjs --log-level=error && cat > /tmp/chk/t.mjs <<'EOF'\nimport * as r from './r.mjs';\nlet e = {...r.nuevo(7,0), fase:'jugando'};\ne = r.paso(e,16,{});\nconsole.log(e.obstaculos[0].x, e.distancia);\n// jugar c",
+   "tokensDelta": 55364,
+   "usdDelta": 0.07771,
+   "id": "e006",
+   "tMs": 185979
+  },
+  {
+   "etapa": "evaluador",
+   "tipo": "EVAL",
+   "actor": "evaluador",
+   "summary": "Evalúa candidato 1",
+   "candidato": 1,
+   "id": "e007",
+   "tMs": 203828
+  },
+  {
+   "etapa": "evaluador",
+   "tipo": "EVAL",
+   "actor": "evaluador",
+   "summary": "Candidato 1: todos los criterios en verde",
+   "candidato": 1,
+   "fallidos": [],
+   "id": "e008",
+   "tMs": 251128
+  },
+  {
+   "etapa": "evaluador",
+   "tipo": "EVAL",
+   "actor": "evaluador",
+   "summary": "Evalúa candidato 2",
+   "candidato": 2,
+   "id": "e009",
+   "tMs": 251405
+  },
+  {
+   "etapa": "evaluador",
+   "tipo": "EVAL",
+   "actor": "evaluador",
+   "summary": "Candidato 2: todos los criterios en verde",
+   "candidato": 2,
+   "fallidos": [],
+   "id": "e010",
+   "tMs": 297305
+  },
+  {
+   "etapa": "visual",
+   "tipo": "WAIT",
+   "actor": "revisor humano",
+   "summary": "Espera revisión visual (0.5 min)",
+   "id": "e011",
+   "tMs": 325363
+  },
+  {
+   "etapa": "visual",
+   "tipo": "VISUAL",
+   "actor": "revisor humano",
+   "summary": "Revisión visual: PASS",
+   "candidato": 2,
+   "veredicto": "PASS",
+   "id": "e012",
+   "tMs": 325372
+  }
+ ],
+ "resultado": {
+  "aceptada": true,
+  "curva": [
+   0,
+   0
+  ],
+  "rechazosVisuales": 0,
+  "minutos": 3.4,
+  "usd": 0.54,
+  "tokens": 387548
+ }
+}

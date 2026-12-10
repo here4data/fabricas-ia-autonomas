@@ -1,0 +1,366 @@
+{
+ "schema": "factory-replay/2",
+ "prd": {
+  "id": "04-sin-conexion",
+  "nombre": "Sin Conexión"
+ },
+ "factory": {
+  "id": "spec-gpt",
+  "base": "spec",
+  "nombre": "Spec Kit · GPT",
+  "cliente": "copilot",
+  "modelo": "gpt-6.2-sol",
+  "etapas": [
+   {
+    "id": "workflow",
+    "label": "specify workflow",
+    "tipo": "SESSION"
+   },
+   {
+    "id": "explorar",
+    "label": "Lee PRD y contrato",
+    "tipo": "TOOL"
+   },
+   {
+    "id": "spec",
+    "label": "spec.md",
+    "tipo": "FILE"
+   },
+   {
+    "id": "plan",
+    "label": "plan.md",
+    "tipo": "FILE"
+   },
+   {
+    "id": "tasks",
+    "label": "tasks.md",
+    "tipo": "FILE"
+   },
+   {
+    "id": "implementar",
+    "label": "implement",
+    "tipo": "FILE"
+   },
+   {
+    "id": "gate",
+    "label": "gate",
+    "tipo": "GATE"
+   },
+   {
+    "id": "evaluador",
+    "label": "Evaluador independiente",
+    "tipo": "EVAL"
+   },
+   {
+    "id": "visual",
+    "label": "Revisión visual",
+    "tipo": "VISUAL"
+   }
+  ]
+ },
+ "startedAt": "2026-12-03T10:19:58-05:00",
+ "totalDurationMs": 623545,
+ "events": [
+  {
+   "etapa": "workflow",
+   "tipo": "SESSION",
+   "actor": "carril",
+   "summary": "Sesión build (copilot, gpt-6.2-sol)",
+   "rol": "build",
+   "tokensDelta": 26075,
+   "usdDelta": 0.0174,
+   "id": "e000",
+   "tMs": 0
+  },
+  {
+   "etapa": "workflow",
+   "tipo": "SESSION",
+   "actor": "specify",
+   "summary": "workflow step_started implement",
+   "rol": "build",
+   "tokensDelta": 26075,
+   "usdDelta": 0.0174,
+   "id": "e001",
+   "tMs": 570
+  },
+  {
+   "etapa": "explorar",
+   "tipo": "TOOL",
+   "actor": "copilot:e7c64ded",
+   "summary": "Lee 4 archivos o salidas",
+   "rol": "build",
+   "tokensDelta": 26075,
+   "usdDelta": 0.0174,
+   "id": "e002",
+   "tMs": 9308
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "copilot:e7c64ded",
+   "summary": "Escribe archivo",
+   "rol": "build",
+   "command": "*** Begin Patch\n*** Add File: specs/04-sin-conexion/spec.md\n+# Sin Conexión — especificación\n+\n+Fuente normativa: [PRD-04](../../PRD-04.md). Observación externa: [ACEPTACION](../../ACEPTACION.md). El PRD prevalece.\n+\n+| ID | Requisito | Criterio observable |\n+| --- | --- | --- |\n+| R01 | Vite 5, Rea",
+   "tokensDelta": 26075,
+   "usdDelta": 0.0174,
+   "id": "e003",
+   "tMs": 60389
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "CMD",
+   "actor": "copilot:e7c64ded",
+   "summary": "node --version && npm --version && cat .gitignore",
+   "rol": "build",
+   "command": "node --version && npm --version && cat .gitignore",
+   "tokensDelta": 26075,
+   "usdDelta": 0.0174,
+   "id": "e004",
+   "tMs": 63089
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "copilot:e7c64ded",
+   "summary": "Escribe archivo",
+   "rol": "build",
+   "command": "*** Begin Patch\n*** Add File: package.json\n+{\n+  \"name\": \"sin-conexion\",\n+  \"version\": \"1.0.0\",\n+  \"private\": true,\n+  \"type\": \"module\",\n+  \"scripts\": {\n+    \"dev\": \"vite\",\n+    \"build\": \"vite build\",\n+    \"test\": \"node --test tests/*.test.mjs\"\n+  },\n+  \"dependencies\": {\n+    \"react\": \"^18.3.1\",\n+  ",
+   "tokensDelta": 26075,
+   "usdDelta": 0.0174,
+   "id": "e005",
+   "tMs": 114394
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "copilot:e7c64ded",
+   "summary": "Escribe archivo",
+   "rol": "build",
+   "command": "*** Begin Patch\n*** Add File: src/render/costa.ts\n+import type { Estado, Obstaculo } from '../engine/runner.ts';\n+\n+const ANCHO = 1100;\n+const ALTO = ANCHO / 3;\n+const SUELO = 312;\n+\n+const tinta = '#101823';\n+const menta = '#8de8cf';\n+const coral = '#ffae87';\n+\n+function poligono(ctx: CanvasRenderi",
+   "tokensDelta": 26075,
+   "usdDelta": 0.0174,
+   "id": "e006",
+   "tMs": 172487
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "copilot:e7c64ded",
+   "summary": "Escribe archivo",
+   "rol": "build",
+   "command": "*** Begin Patch\n*** Update File: src/render/costa.ts\n@@\n-function rect(ctx: CanvasRenderingContext2D, color: string, x: number, y: number, w: number, h: number) {\n+function rect(ctx: CanvasRenderingContext2D, color: string | CanvasGradient, x: number, y: number, w: number, h: number) {\n@@\n-  rect(ct",
+   "tokensDelta": 26075,
+   "usdDelta": 0.0174,
+   "id": "e007",
+   "tMs": 256598
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "copilot:e7c64ded",
+   "summary": "Escribe archivo",
+   "rol": "build",
+   "command": "*** Begin Patch\n*** Update File: src/App.tsx\n@@\n-    const canvas = lienzo.current;\n-    if (!canvas) throw new Error('No se encontró el lienzo del juego.');\n+    const elemento = lienzo.current;\n+    if (!elemento) throw new Error('No se encontró el lienzo del juego.');\n+    const canvas = elemento",
+   "tokensDelta": 26075,
+   "usdDelta": 0.0174,
+   "id": "e008",
+   "tMs": 280325
+  },
+  {
+   "etapa": "gate",
+   "tipo": "GATE",
+   "actor": "copilot:e7c64ded",
+   "summary": "npm install",
+   "rol": "build",
+   "command": "npm install && npx tsc --noEmit && npm run build",
+   "tokensDelta": 26075,
+   "usdDelta": 0.0174,
+   "id": "e009",
+   "tMs": 282653
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "copilot:e7c64ded",
+   "summary": "Escribe archivo",
+   "rol": "build",
+   "command": "*** Begin Patch\n*** Update File: src/engine/runner.ts\n@@\n-  let { fase, t, distancia, puntaje, record, velocidad, y, vy, agachado, obstaculos } = e;\n+  let fase: Fase = e.fase;\n+  let { t, distancia, puntaje, record, velocidad, y, vy, agachado, obstaculos } = e;\n*** Add File: tests/motor.test.mjs\n+i",
+   "tokensDelta": 26075,
+   "usdDelta": 0.0174,
+   "id": "e010",
+   "tMs": 332569
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "copilot:e7c64ded",
+   "summary": "Escribe archivo",
+   "rol": "build",
+   "command": "*** Begin Patch\n*** Update File: tests/motor.test.mjs\n@@\n-  cerca(e.y, 33.7536);\n+  cerca(e.y, 33.0624);\n@@\n-  assert.deepEqual(juego.estado(), { ...partida(), fase: 'jugando', record: fin.puntaje, ...{\n+  assert.deepEqual(juego.estado(), {\n+    fase: 'jugando', semilla: 7, record: fin.puntaje,\n    ",
+   "tokensDelta": 26075,
+   "usdDelta": 0.0174,
+   "id": "e011",
+   "tMs": 347252
+  },
+  {
+   "etapa": "gate",
+   "tipo": "GATE",
+   "actor": "copilot:e7c64ded",
+   "summary": "npm install",
+   "rol": "build",
+   "command": "npm install && npx tsc --noEmit && npm run build",
+   "tokensDelta": 26075,
+   "usdDelta": 0.0174,
+   "id": "e012",
+   "tMs": 350735
+  },
+  {
+   "etapa": "gate",
+   "tipo": "GATE",
+   "actor": "copilot:e7c64ded",
+   "summary": "npm test",
+   "rol": "build",
+   "command": "npm test",
+   "tokensDelta": 26075,
+   "usdDelta": 0.0174,
+   "id": "e013",
+   "tMs": 350736
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "CMD",
+   "actor": "copilot:e7c64ded",
+   "summary": "node --input-type=module <<'JS'\nimport assert from 'node:assert/strict';\nimport { readFileSync, readdirSync } from 'node",
+   "rol": "build",
+   "command": "node --input-type=module <<'JS'\nimport assert from 'node:assert/strict';\nimport { readFileSync, readdirSync } from 'node:fs';\nimport { Script } from 'node:vm';\nimport ts from 'typescript';\n\nconst html = readFileSync('dist/index.html', 'utf8');\nconst [js] = [...html.matchAll(/<script\\b[^>]*src=\"\\.\\/(",
+   "tokensDelta": 26075,
+   "usdDelta": 0.0174,
+   "id": "e014",
+   "tMs": 395680
+  },
+  {
+   "etapa": "explorar",
+   "tipo": "TOOL",
+   "actor": "copilot:e7c64ded",
+   "summary": "Lee git status --short && git --no-pager diff --check",
+   "rol": "build",
+   "command": "git status --short && git --no-pager diff --check",
+   "tokensDelta": 26075,
+   "usdDelta": 0.0174,
+   "id": "e015",
+   "tMs": 395681
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "CMD",
+   "actor": "copilot:e7c64ded",
+   "summary": "rg",
+   "rol": "build",
+   "tokensDelta": 26075,
+   "usdDelta": 0.0174,
+   "id": "e016",
+   "tMs": 405275
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "copilot:e7c64ded",
+   "summary": "Escribe archivo",
+   "rol": "build",
+   "command": "*** Begin Patch\n*** Update File: specs/04-sin-conexion/tasks.md\n@@\n-| Estado | Tarea | Evidencia prevista |\n+| Estado | Tarea | Evidencia |\n | --- | --- | --- |\n-| [ ] | T01 Base compilable y salida relativa (R01). | Gate exacto y estructura de `dist/`. |\n-| [ ] | T02 Motor, semilla, aparición y col",
+   "tokensDelta": 26075,
+   "usdDelta": 0.0174,
+   "id": "e017",
+   "tMs": 425412
+  },
+  {
+   "etapa": "workflow",
+   "tipo": "SESSION",
+   "actor": "specify",
+   "summary": "workflow step_completed implement",
+   "rol": "build",
+   "tokensDelta": 26075,
+   "usdDelta": 0.0174,
+   "id": "e018",
+   "tMs": 431485
+  },
+  {
+   "etapa": "workflow",
+   "tipo": "SESSION",
+   "actor": "specify",
+   "summary": "workflow workflow_finished",
+   "rol": "build",
+   "tokensDelta": 26075,
+   "usdDelta": 0.0174,
+   "id": "e019",
+   "tMs": 431491
+  },
+  {
+   "etapa": "evaluador",
+   "tipo": "EVAL",
+   "actor": "evaluador",
+   "summary": "Evalúa candidato 1",
+   "candidato": 1,
+   "id": "e020",
+   "tMs": 432732
+  },
+  {
+   "etapa": "evaluador",
+   "tipo": "EVAL",
+   "actor": "evaluador",
+   "summary": "Candidato 1: todos los criterios en verde",
+   "candidato": 1,
+   "fallidos": [],
+   "id": "e021",
+   "tMs": 482732
+  },
+  {
+   "etapa": "evaluador",
+   "tipo": "EVAL",
+   "actor": "evaluador",
+   "summary": "Evalúa candidato 2",
+   "candidato": 2,
+   "id": "e022",
+   "tMs": 483070
+  },
+  {
+   "etapa": "evaluador",
+   "tipo": "EVAL",
+   "actor": "evaluador",
+   "summary": "Candidato 2: todos los criterios en verde",
+   "candidato": 2,
+   "fallidos": [],
+   "id": "e023",
+   "tMs": 532870
+  },
+  {
+   "etapa": "visual",
+   "tipo": "WAIT",
+   "actor": "revisor humano",
+   "summary": "Espera revisión visual (1.5 min)",
+   "id": "e024",
+   "tMs": 622539
+  },
+  {
+   "etapa": "visual",
+   "tipo": "VISUAL",
+   "actor": "revisor humano",
+   "summary": "Revisión visual: PASS",
+   "candidato": 2,
+   "veredicto": "PASS",
+   "id": "e025",
+   "tMs": 622545
+  }
+ ],
+ "resultado": {
+  "aceptada": true,
+  "curva": [
+   0,
+   0
+  ],
+  "rechazosVisuales": 0,
+  "minutos": 7.2,
+  "usd": 0.35,
+  "tokens": 521491
+ }
+}

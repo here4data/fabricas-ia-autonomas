@@ -1,0 +1,76 @@
+{
+  "files": {
+    "e2e/apoyo.py": "2efff00ec7c6005c9d26ea2eda34f0fc15ae46750af7d778a739548e79162505",
+    "e2e/modelo.py": "cdcc2eda8db43906d36a9549a07c9aa4472dc2b97944f7f7c8b877e1c1376c1f",
+    "e2e/test_prd04.py": "994afdc638d87aa345a6674366158d22201e12baacea045b68e7c947b4e75230",
+    "unit/test_contrato.py": "36273837f2920de0dbd7accf9b7176145dc22e72a3ca20e2f6dccd8c5693120d"
+  },
+  "sellado": 1796308832.4237921,
+  "validacion": {
+    "referencia": {
+      "AC01": "PASS",
+      "AC02": "PASS",
+      "AC03": "PASS",
+      "AC04": "PASS",
+      "AC05": "PASS",
+      "AC06": "PASS",
+      "AC07": "PASS",
+      "AC08": "PASS"
+    },
+    "vacio": {
+      "AC01": "FAIL",
+      "AC02": "BLOCKED",
+      "AC03": "BLOCKED",
+      "AC04": "BLOCKED",
+      "AC05": "BLOCKED",
+      "AC06": "BLOCKED",
+      "AC07": "BLOCKED",
+      "AC08": "BLOCKED"
+    },
+    "fallan_con_referencia": [],
+    "pasan_con_vacio": [],
+    "mutantes_detectados_por": {
+      "aceleracion": [
+        "AC03",
+        "AC04"
+      ],
+      "aire-temprano": [
+        "AC03",
+        "AC04"
+      ],
+      "barra-movil-ancha": [
+        "AC08"
+      ],
+      "caja-agachado": [
+        "AC03"
+      ],
+      "doble-salto": [
+        "AC03"
+      ],
+      "gravedad": [
+        "AC03"
+      ],
+      "orden-aleatorio": [
+        "AC03",
+        "AC04"
+      ],
+      "record-sin-guardar": [
+        "AC06"
+      ],
+      "reinicio-inmediato": [
+        "AC04"
+      ],
+      "sin-pausa-foco": [
+        "AC05"
+      ],
+      "sin-subpasos": [
+        "AC03",
+        "AC04"
+      ],
+      "tarjeta-sin-semilla": [
+        "AC07"
+      ]
+    },
+    "mutantes_sobrevivientes": []
+  }
+}

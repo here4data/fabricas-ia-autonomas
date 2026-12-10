@@ -1,0 +1,63 @@
+{
+  "producto": "04-sin-conexion",
+  "metodo": "spec-openai",
+  "fase": "aceptada",
+  "intento": 2,
+  "candidato": 3,
+  "historial": [
+    {
+      "evento": "construccion",
+      "rol": "build",
+      "codigo": 0,
+      "segundos": 561.3,
+      "cambio_producto": true,
+      "ts": 1796394451.3011563
+    },
+    {
+      "evento": "evaluacion",
+      "candidato": 1,
+      "fallidos": [
+        "AC07"
+      ],
+      "segundos": 54.0,
+      "ts": 1796394505.7200131
+    },
+    {
+      "evento": "construccion",
+      "rol": "repair-1",
+      "codigo": 0,
+      "segundos": 265.8,
+      "cambio_producto": true,
+      "ts": 1796394771.520074
+    },
+    {
+      "evento": "evaluacion",
+      "candidato": 2,
+      "fallidos": [],
+      "segundos": 52.9,
+      "ts": 1796394824.8696723
+    },
+    {
+      "evento": "evaluacion",
+      "candidato": 3,
+      "fallidos": [],
+      "segundos": 52.0,
+      "ts": 1796394877.2250962
+    },
+    {
+      "evento": "espera",
+      "motivo": "revisión visual",
+      "segundos": 22.2,
+      "ts": 1796394899.4220848
+    },
+    {
+      "evento": "revision_visual",
+      "candidato": 3,
+      "veredicto": "VEREDICTO VISUAL: PASS",
+      "ts": 1796394899.4302685
+    }
+  ],
+  "inicio": 1796393887.747461,
+  "repeticion_de": 2,
+  "fin": 1796394901.8042507
+}

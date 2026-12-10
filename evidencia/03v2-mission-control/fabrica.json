@@ -1,0 +1,100 @@
+{
+  "id": "03v2-mission-control",
+  "nombre": "AI Factory Mission Control — Cómo trabaja cada fábrica",
+  "prd": "PRD-03v2.md",
+  "contrato": "ACEPTACION.md",
+  "idioma_ui": "español (textos literales del PRD)",
+  "gate": "npm install && npx tsc --noEmit && npm run build",
+  "criterios": [
+    "AC01",
+    "AC02",
+    "AC03",
+    "AC04",
+    "AC05",
+    "AC06",
+    "AC07",
+    "AC08",
+    "AC09"
+  ],
+  "mapa_criterios": {
+    "AC01": "DoD 1: build y tsc strict sin errores",
+    "AC02": "§1-§3 y §8: stack, estructura, un bundle, replays.json intacto",
+    "AC03": "DoD 2 y §4.4: arranque en 'todas' del último PRD a 2x",
+    "AC04": "§4.2 y §5.4: estado exacto de una fábrica y enlace",
+    "AC05": "§4.1 y §4.4: play/pausa, velocidades, reloj, fin y copiar enlace",
+    "AC06": "§4.3 y §5.3: vista todas en tiempo absoluto y tabla",
+    "AC07": "§3.3: validación y carga de JSON por selector y arrastre",
+    "AC08": "§6: recibo PNG 1080x1080",
+    "AC09": "§5, §5.2: estética, plegado móvil verificable, sin red ni errores"
+  },
+  "etapas": [
+    {
+      "id": "install",
+      "host": "wsl",
+      "cmd": "npm install --no-audit --no-fund",
+      "timeout": 900,
+      "criterio": "AC01"
+    },
+    {
+      "id": "typecheck",
+      "host": "wsl",
+      "cmd": "npx tsc --noEmit",
+      "timeout": 300,
+      "criterio": "AC01"
+    },
+    {
+      "id": "build",
+      "host": "wsl",
+      "cmd": "npm run build",
+      "timeout": 300,
+      "criterio": "AC01"
+    },
+    {
+      "id": "unit",
+      "host": "windows",
+      "argv": [
+        "-m",
+        "unittest",
+        "discover",
+        "-v",
+        "-s",
+        "tests/unit",
+        "-p",
+        "test_*.py"
+      ],
+      "timeout": 120
+    },
+    {
+      "id": "e2e",
+      "host": "windows",
+      "argv": [
+        "-m",
+        "unittest",
+        "discover",
+        "-v",
+        "-s",
+        "tests/e2e",
+        "-p",
+        "test_*.py"
+      ],
+      "timeout": 2400
+    }
+  ],
+  "pruebas_producto": [
+    "tests"
+  ],
+  "capturas": "screenshots",
+  "claude_bash": [
+    "Bash(npm install:*)",
+    "Bash(npx tsc:*)",
+    "Bash(npm run build:*)",
+    "Bash(npm run:*)",
+    "Bash(ls:*)"
+  ],
+  "encargo_extra": "public/replays.json trae las 24 réplicas reales de las fábricas (insumo): consérvalo sin cambios.",
+  "html_unico": {
+    "empezar": "",
+    "vista": "vista-todas",
+    "condicion": "() => { const q = t => document.querySelector(`[data-testid=${t}]`); return q('btn-play')?.dataset.estado === 'playing' && document.querySelectorAll('[data-testid^=carril-]').length >= 8 && +q('scrubber').value > 0 }"
+  }
+}

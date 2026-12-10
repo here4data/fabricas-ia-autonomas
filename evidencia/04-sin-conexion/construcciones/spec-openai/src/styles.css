@@ -1,0 +1,216 @@
+:root {
+  color-scheme: light;
+  --papel: #F4EFE3;
+  --superficie: #FFFDF7;
+  --tinta: #24352B;
+  --secundario: #5E6F62;
+  --hoja: #2F7D4F;
+  --barro: #C8693B;
+  --derrota: #B8432F;
+  --vidrio: #9CC5B4;
+  --marco: #5E8F7C;
+  --sombra: rgba(36, 53, 43, 0.12);
+  --titulos: Georgia, "Times New Roman", serif;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background-color: var(--papel);
+  color: var(--tinta);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background-image: repeating-linear-gradient(90deg, transparent 0 63px, rgba(94, 143, 124, .085) 63px 64px);
+}
+
+.pagina {
+  width: min(1100px, calc(100% - 64px));
+  margin: 0 auto;
+  padding: 46px 0 40px;
+}
+
+.cabecera { margin: 0 0 28px; }
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--secundario);
+  font-weight: 750;
+  font-size: 12px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.marca-icono {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+  color: var(--hoja);
+  border: 2px solid var(--vidrio);
+  background: var(--superficie);
+  border-radius: 12px;
+}
+
+.marca-icono svg { width: 32px; height: 32px; }
+
+h1 {
+  margin: 8px 0;
+  font: normal clamp(46px, 6.5vw, 88px)/1 var(--titulos);
+  letter-spacing: -.055em;
+}
+
+.cabecera p {
+  margin: 0;
+  color: var(--secundario);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.jardin {
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--superficie);
+  box-shadow: 0 12px 30px var(--sombra), 0 0 0 2px var(--marco);
+}
+
+.marquesina {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 20px;
+  border-bottom: 2px solid var(--marco);
+  color: var(--secundario);
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.marca-luz {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.marca-luz::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--barro);
+}
+
+.pista { position: relative; }
+
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 1;
+  touch-action: none;
+  cursor: pointer;
+  background: #DDEFE6;
+}
+
+.rotulo {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  transform: translate(-50%, -50%);
+  width: max-content;
+  max-width: calc(100% - 32px);
+  border: 2px solid var(--marco);
+  border-radius: 12px;
+  padding: 12px 20px;
+  background: var(--superficie);
+  box-shadow: 0 6px 18px var(--sombra);
+  font: bold clamp(16px, 2.2vw, 25px)/1.2 var(--titulos);
+  text-align: center;
+  pointer-events: none;
+}
+
+.rotulo--fin { border-color: var(--derrota); color: var(--derrota); }
+
+.pie-pista {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 20px;
+  border-top: 2px solid var(--marco);
+}
+
+.marcador { display: flex; gap: 16px; }
+
+.dato {
+  min-width: 0;
+  color: var(--secundario);
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: .09em;
+  overflow-wrap: anywhere;
+}
+
+.dato span {
+  display: block;
+  margin-top: 2px;
+  color: var(--tinta);
+  font: 28px/1.05 var(--titulos);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+
+.dato--record {
+  border-left: 2px solid var(--vidrio);
+  padding-left: 16px;
+}
+
+.controles {
+  margin: 0;
+  color: var(--secundario);
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: right;
+}
+
+.acciones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+button {
+  border: 2px solid;
+  border-radius: 12px;
+  padding: 11px 18px;
+  color: var(--tinta);
+  background: var(--superficie);
+  font: 700 14px/1.35 system-ui, -apple-system, "Segoe UI", sans-serif;
+  cursor: pointer;
+}
+
+button:focus-visible { outline: 2px solid var(--hoja); outline-offset: 3px; }
+.boton-principal { background: var(--hoja); border-color: var(--hoja); color: var(--superficie); }
+.boton-secundario { border-color: var(--barro); }
+.boton-secundario:disabled { border-color: var(--vidrio); color: var(--secundario); cursor: default; }
+.error { color: var(--derrota); text-align: right; }
+
+@media (max-width: 600px) {
+  .pagina { width: 100%; padding: 24px 0; }
+  .cabecera { margin: 0 16px 20px; }
+  .cabecera p { font-size: 14px; }
+  .jardin { border-radius: 0; box-shadow: 0 8px 24px var(--sombra); }
+  .marquesina { padding: 10px 16px; }
+  .marca-luz { display: none; }
+  .rotulo { padding: 9px 13px; }
+  .pie-pista { display: grid; gap: 10px; padding: 12px 16px; }
+  .marcador { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .controles { font-size: 12px; text-align: left; }
+  .acciones { margin: 16px 16px 0; flex-direction: column; }
+  .acciones button { width: 100%; }
+  .error { margin-inline: 16px; }
+}

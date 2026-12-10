@@ -1,0 +1,46 @@
+{
+  "producto": "04-sin-conexion",
+  "metodo": "dark-gpt",
+  "fase": "aceptada",
+  "intento": 1,
+  "candidato": 2,
+  "historial": [
+    {
+      "evento": "construccion",
+      "rol": "build",
+      "codigo": 0,
+      "segundos": 454.7,
+      "cambio_producto": true,
+      "ts": 1796311116.1960478
+    },
+    {
+      "evento": "evaluacion",
+      "candidato": 1,
+      "fallidos": [],
+      "segundos": 40.5,
+      "ts": 1796311156.983245
+    },
+    {
+      "evento": "evaluacion",
+      "candidato": 2,
+      "fallidos": [],
+      "segundos": 39.4,
+      "ts": 1796311196.7074583
+    },
+    {
+      "evento": "espera",
+      "motivo": "revisión visual",
+      "segundos": 41.5,
+      "ts": 1796311238.176817
+    },
+    {
+      "evento": "revision_visual",
+      "candidato": 2,
+      "veredicto": "VEREDICTO VISUAL: PASS",
+      "ts": 1796311238.18683
+    }
+  ],
+  "inicio": 1796310654.6776602,
+  "repeticion_de": 1,
+  "fin": 1796311240.7628515
+}

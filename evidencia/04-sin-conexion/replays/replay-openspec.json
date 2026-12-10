@@ -1,0 +1,630 @@
+{
+ "schema": "factory-replay/2",
+ "prd": {
+  "id": "04-sin-conexion",
+  "nombre": "Sin Conexión"
+ },
+ "factory": {
+  "id": "openspec",
+  "base": "openspec",
+  "nombre": "OpenSpec",
+  "cliente": "claude",
+  "modelo": "sonnet",
+  "etapas": [
+   {
+    "id": "init",
+    "label": "openspec init",
+    "tipo": "CMD"
+   },
+   {
+    "id": "explorar",
+    "label": "Lee PRD y contrato",
+    "tipo": "TOOL"
+   },
+   {
+    "id": "proposal",
+    "label": "proposal.md",
+    "tipo": "FILE"
+   },
+   {
+    "id": "design",
+    "label": "design.md",
+    "tipo": "FILE"
+   },
+   {
+    "id": "tasks",
+    "label": "tasks.md",
+    "tipo": "FILE"
+   },
+   {
+    "id": "specs",
+    "label": "specs/",
+    "tipo": "FILE"
+   },
+   {
+    "id": "implementar",
+    "label": "Implementa",
+    "tipo": "FILE"
+   },
+   {
+    "id": "gate",
+    "label": "gate",
+    "tipo": "GATE"
+   },
+   {
+    "id": "validate",
+    "label": "openspec validate",
+    "tipo": "CMD"
+   },
+   {
+    "id": "evaluador",
+    "label": "Evaluador independiente",
+    "tipo": "EVAL"
+   },
+   {
+    "id": "visual",
+    "label": "Revisión visual",
+    "tipo": "VISUAL"
+   }
+  ]
+ },
+ "startedAt": "2026-12-03T09:49:27-05:00",
+ "totalDurationMs": 454816,
+ "events": [
+  {
+   "etapa": "init",
+   "tipo": "SESSION",
+   "actor": "carril",
+   "summary": "Sesión build (claude, sonnet)",
+   "rol": "build",
+   "tokensDelta": 34330,
+   "usdDelta": 0.0207,
+   "id": "e000",
+   "tMs": 0
+  },
+  {
+   "etapa": "explorar",
+   "tipo": "TOOL",
+   "actor": "claude:ee69ec33",
+   "summary": "Lee 5 archivos o salidas",
+   "rol": "build",
+   "tokensDelta": 34330,
+   "usdDelta": 0.0207,
+   "id": "e001",
+   "tMs": 7466
+  },
+  {
+   "etapa": "explorar",
+   "tipo": "SESSION",
+   "actor": "claude:ee69ec33",
+   "summary": "Skill openspec-propose",
+   "rol": "build",
+   "tokensDelta": 34330,
+   "usdDelta": 0.0207,
+   "id": "e002",
+   "tMs": 14821
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "CMD",
+   "actor": "claude:ee69ec33",
+   "summary": "openspec list --json; openspec context --json | head -20; openspec new change \"04-sin-conexion\" && openspec status --cha",
+   "rol": "build",
+   "command": "openspec list --json; openspec context --json | head -20; openspec new change \"04-sin-conexion\" && openspec status --change \"04-sin-conexion\" --json",
+   "tokensDelta": 34330,
+   "usdDelta": 0.0207,
+   "id": "e003",
+   "tMs": 18327
+  },
+  {
+   "etapa": "explorar",
+   "tipo": "TOOL",
+   "actor": "claude:ee69ec33",
+   "summary": "Lee ls ~/.npm-global/bin /usr/local/bin 2>/dev/null | head; which -a npx node; ls <local> 2>/",
+   "rol": "build",
+   "command": "ls ~/.npm-global/bin /usr/local/bin 2>/dev/null | head; which -a npx node; ls <local> 2>/dev/null | head; ls openspec/changes/archive",
+   "tokensDelta": 34330,
+   "usdDelta": 0.0207,
+   "id": "e004",
+   "tMs": 21156
+  },
+  {
+   "etapa": "gate",
+   "tipo": "GATE",
+   "actor": "claude:ee69ec33",
+   "summary": "node --test",
+   "rol": "build",
+   "command": "d=openspec/changes/04-sin-conexion; mkdir -p $d/specs/{motor-runner,modo-manual,entrada-y-fases,interfaz-y-tarjeta,record-y-entrega}\ncat > $d/.openspec.yaml <<'E'\nschema: spec-driven\ncreated: 2026-12-03\nE\ncat > $d/proposal.md <<'E'\n## Why\n\nPRD-04 specifies \"Sin Conexión\", a one-button endless runner",
+   "tokensDelta": 34330,
+   "usdDelta": 0.0207,
+   "id": "e005",
+   "tMs": 149492
+  },
+  {
+   "etapa": "explorar",
+   "tipo": "TOOL",
+   "actor": "claude:ee69ec33",
+   "summary": "Lee ls -R openspec/changes | head -30",
+   "rol": "build",
+   "command": "ls -R openspec/changes | head -30",
+   "tokensDelta": 34330,
+   "usdDelta": 0.0207,
+   "id": "e006",
+   "tMs": 151766
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:ee69ec33",
+   "summary": "Escribe openspec/changes/04-sin-conexion/.openspec.yaml",
+   "rol": "build",
+   "filePath": "openspec/changes/04-sin-conexion/.openspec.yaml",
+   "tokensDelta": 34330,
+   "usdDelta": 0.0207,
+   "id": "e007",
+   "tMs": 154721
+  },
+  {
+   "etapa": "proposal",
+   "tipo": "FILE",
+   "actor": "claude:ee69ec33",
+   "summary": "Escribe openspec/changes/04-sin-conexion/proposal.md",
+   "rol": "build",
+   "filePath": "openspec/changes/04-sin-conexion/proposal.md",
+   "tokensDelta": 34330,
+   "usdDelta": 0.0207,
+   "id": "e008",
+   "tMs": 158355
+  },
+  {
+   "etapa": "design",
+   "tipo": "FILE",
+   "actor": "claude:ee69ec33",
+   "summary": "Escribe openspec/changes/04-sin-conexion/design.md",
+   "rol": "build",
+   "filePath": "openspec/changes/04-sin-conexion/design.md",
+   "tokensDelta": 34330,
+   "usdDelta": 0.0207,
+   "id": "e009",
+   "tMs": 163401
+  },
+  {
+   "etapa": "tasks",
+   "tipo": "FILE",
+   "actor": "claude:ee69ec33",
+   "summary": "Escribe openspec/changes/04-sin-conexion/tasks.md",
+   "rol": "build",
+   "filePath": "openspec/changes/04-sin-conexion/tasks.md",
+   "tokensDelta": 34330,
+   "usdDelta": 0.0207,
+   "id": "e010",
+   "tMs": 166016
+  },
+  {
+   "etapa": "specs",
+   "tipo": "FILE",
+   "actor": "claude:ee69ec33",
+   "summary": "Escribe openspec/changes/04-sin-conexion/specs/motor-runner/spec.md",
+   "rol": "build",
+   "filePath": "openspec/changes/04-sin-conexion/specs/motor-runner/spec.md",
+   "tokensDelta": 34330,
+   "usdDelta": 0.0207,
+   "id": "e011",
+   "tMs": 170282
+  },
+  {
+   "etapa": "specs",
+   "tipo": "FILE",
+   "actor": "claude:ee69ec33",
+   "summary": "Escribe openspec/changes/04-sin-conexion/specs/modo-manual/spec.md",
+   "rol": "build",
+   "filePath": "openspec/changes/04-sin-conexion/specs/modo-manual/spec.md",
+   "tokensDelta": 34330,
+   "usdDelta": 0.0207,
+   "id": "e012",
+   "tMs": 172413
+  },
+  {
+   "etapa": "specs",
+   "tipo": "FILE",
+   "actor": "claude:ee69ec33",
+   "summary": "Escribe openspec/changes/04-sin-conexion/specs/entrada-y-fases/spec.md",
+   "rol": "build",
+   "filePath": "openspec/changes/04-sin-conexion/specs/entrada-y-fases/spec.md",
+   "tokensDelta": 34330,
+   "usdDelta": 0.0207,
+   "id": "e013",
+   "tMs": 175584
+  },
+  {
+   "etapa": "specs",
+   "tipo": "FILE",
+   "actor": "claude:ee69ec33",
+   "summary": "Escribe openspec/changes/04-sin-conexion/specs/interfaz-y-tarjeta/spec.md",
+   "rol": "build",
+   "filePath": "openspec/changes/04-sin-conexion/specs/interfaz-y-tarjeta/spec.md",
+   "tokensDelta": 34330,
+   "usdDelta": 0.0207,
+   "id": "e014",
+   "tMs": 178832
+  },
+  {
+   "etapa": "specs",
+   "tipo": "FILE",
+   "actor": "claude:ee69ec33",
+   "summary": "Escribe openspec/changes/04-sin-conexion/specs/record-y-entrega/spec.md",
+   "rol": "build",
+   "filePath": "openspec/changes/04-sin-conexion/specs/record-y-entrega/spec.md",
+   "tokensDelta": 34330,
+   "usdDelta": 0.0207,
+   "id": "e015",
+   "tMs": 180572
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:ee69ec33",
+   "summary": "Escribe package.json",
+   "rol": "build",
+   "filePath": "package.json",
+   "tokensDelta": 34330,
+   "usdDelta": 0.0207,
+   "id": "e016",
+   "tMs": 185067
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:ee69ec33",
+   "summary": "Escribe tsconfig.json",
+   "rol": "build",
+   "filePath": "tsconfig.json",
+   "tokensDelta": 34330,
+   "usdDelta": 0.0207,
+   "id": "e017",
+   "tMs": 186401
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:ee69ec33",
+   "summary": "Escribe vite.config.ts",
+   "rol": "build",
+   "filePath": "vite.config.ts",
+   "tokensDelta": 34330,
+   "usdDelta": 0.0207,
+   "id": "e018",
+   "tMs": 187698
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:ee69ec33",
+   "summary": "Escribe index.html",
+   "rol": "build",
+   "filePath": "index.html",
+   "tokensDelta": 34330,
+   "usdDelta": 0.0207,
+   "id": "e019",
+   "tMs": 188798
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:ee69ec33",
+   "summary": "Escribe src/engine/random.ts",
+   "rol": "build",
+   "filePath": "src/engine/random.ts",
+   "tokensDelta": 34330,
+   "usdDelta": 0.0207,
+   "id": "e020",
+   "tMs": 190398
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:ee69ec33",
+   "summary": "Escribe src/engine/runner.ts",
+   "rol": "build",
+   "filePath": "src/engine/runner.ts",
+   "tokensDelta": 34330,
+   "usdDelta": 0.0207,
+   "id": "e021",
+   "tMs": 200236
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:ee69ec33",
+   "summary": "Escribe tests/motor.test.ts",
+   "rol": "build",
+   "filePath": "tests/motor.test.ts",
+   "tokensDelta": 34330,
+   "usdDelta": 0.0207,
+   "id": "e022",
+   "tMs": 204758
+  },
+  {
+   "etapa": "gate",
+   "tipo": "GATE",
+   "actor": "claude:ee69ec33",
+   "summary": "npm install",
+   "rol": "build",
+   "command": "(npm install > /tmp/npm-install.log 2>&1; echo done >> /tmp/npm-install.log) & \nnode --test tests/ 2>&1 | tail -15",
+   "tokensDelta": 34330,
+   "usdDelta": 0.0207,
+   "id": "e023",
+   "tMs": 207546
+  },
+  {
+   "etapa": "gate",
+   "tipo": "GATE",
+   "actor": "claude:ee69ec33",
+   "summary": "node --test",
+   "rol": "build",
+   "command": "node --test tests/ 2>&1 | tail -15",
+   "tokensDelta": 34330,
+   "usdDelta": 0.0207,
+   "id": "e024",
+   "tMs": 209448
+  },
+  {
+   "etapa": "gate",
+   "tipo": "GATE",
+   "actor": "claude:ee69ec33",
+   "summary": "npm install",
+   "rol": "build",
+   "command": "npm install > /tmp/npm-install.log 2>&1; tail -5 /tmp/npm-install.log",
+   "tokensDelta": 34330,
+   "usdDelta": 0.0207,
+   "id": "e025",
+   "tMs": 209807
+  },
+  {
+   "etapa": "gate",
+   "tipo": "GATE",
+   "actor": "claude:ee69ec33",
+   "summary": "node --test",
+   "rol": "build",
+   "command": "node --test tests/",
+   "tokensDelta": 34330,
+   "usdDelta": 0.0207,
+   "id": "e026",
+   "tMs": 212958
+  },
+  {
+   "etapa": "gate",
+   "tipo": "GATE",
+   "actor": "claude:ee69ec33",
+   "summary": "npm install",
+   "rol": "build",
+   "command": "npm install",
+   "tokensDelta": 34330,
+   "usdDelta": 0.0207,
+   "id": "e027",
+   "tMs": 213328
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:ee69ec33",
+   "summary": "Escribe src/game/controlador.ts",
+   "rol": "build",
+   "filePath": "src/game/controlador.ts",
+   "tokensDelta": 34330,
+   "usdDelta": 0.0207,
+   "id": "e028",
+   "tMs": 240814
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:ee69ec33",
+   "summary": "Escribe src/render/dibujo.ts",
+   "rol": "build",
+   "filePath": "src/render/dibujo.ts",
+   "tokensDelta": 34330,
+   "usdDelta": 0.0207,
+   "id": "e029",
+   "tMs": 259524
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:ee69ec33",
+   "summary": "Escribe src/share/card.ts",
+   "rol": "build",
+   "filePath": "src/share/card.ts",
+   "tokensDelta": 34330,
+   "usdDelta": 0.0207,
+   "id": "e030",
+   "tMs": 265299
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:ee69ec33",
+   "summary": "Escribe src/main.tsx",
+   "rol": "build",
+   "filePath": "src/main.tsx",
+   "tokensDelta": 34330,
+   "usdDelta": 0.0207,
+   "id": "e031",
+   "tMs": 266344
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:ee69ec33",
+   "summary": "Escribe src/App.tsx",
+   "rol": "build",
+   "filePath": "src/App.tsx",
+   "tokensDelta": 34330,
+   "usdDelta": 0.0207,
+   "id": "e032",
+   "tMs": 277421
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:ee69ec33",
+   "summary": "Escribe src/estilos.css",
+   "rol": "build",
+   "filePath": "src/estilos.css",
+   "tokensDelta": 34330,
+   "usdDelta": 0.0207,
+   "id": "e033",
+   "tMs": 281510
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:ee69ec33",
+   "summary": "Escribe DISENO.md",
+   "rol": "build",
+   "filePath": "DISENO.md",
+   "tokensDelta": 34330,
+   "usdDelta": 0.0207,
+   "id": "e034",
+   "tMs": 295049
+  },
+  {
+   "etapa": "gate",
+   "tipo": "GATE",
+   "actor": "claude:ee69ec33",
+   "summary": "npm install",
+   "rol": "build",
+   "command": "npm install && npx tsc --noEmit && npm run build",
+   "tokensDelta": 34330,
+   "usdDelta": 0.0207,
+   "id": "e035",
+   "tMs": 295058
+  },
+  {
+   "etapa": "gate",
+   "tipo": "GATE",
+   "actor": "claude:ee69ec33",
+   "summary": "npm test",
+   "rol": "build",
+   "command": "npm test",
+   "tokensDelta": 34330,
+   "usdDelta": 0.0207,
+   "id": "e036",
+   "tMs": 303821
+  },
+  {
+   "etapa": "explorar",
+   "tipo": "TOOL",
+   "actor": "claude:ee69ec33",
+   "summary": "Lee cat dist/index.html; git status --short",
+   "rol": "build",
+   "command": "cat dist/index.html; git status --short",
+   "tokensDelta": 34330,
+   "usdDelta": 0.0207,
+   "id": "e037",
+   "tMs": 306716
+  },
+  {
+   "etapa": "gate",
+   "tipo": "GATE",
+   "actor": "claude:ee69ec33",
+   "summary": "npm test",
+   "rol": "build",
+   "command": "cd openspec/changes/04-sin-conexion && sed -i 's/- \\[ \\]/- [x]/' tasks.md && sed -i 's/- \\[x\\] 5.2 Run own tests/- [ ] 5.2 Run own tests (tests\\/motor.test.ts written; `npm test` not executed in this session: approval was not available)/' tasks.md && tail -4 tasks.md",
+   "tokensDelta": 34330,
+   "usdDelta": 0.0207,
+   "id": "e038",
+   "tMs": 309850
+  },
+  {
+   "etapa": "tasks",
+   "tipo": "FILE",
+   "actor": "claude:ee69ec33",
+   "summary": "Escribe openspec/changes/04-sin-conexion/tasks.md",
+   "rol": "build",
+   "filePath": "openspec/changes/04-sin-conexion/tasks.md",
+   "tokensDelta": 34330,
+   "usdDelta": 0.0207,
+   "id": "e039",
+   "tMs": 314775
+  },
+  {
+   "etapa": "validate",
+   "tipo": "CMD",
+   "actor": "openspec",
+   "summary": "openspec validate --strict (OK)",
+   "rol": "build",
+   "tokensDelta": 34330,
+   "usdDelta": 0.0207,
+   "id": "e040",
+   "tMs": 328437
+  },
+  {
+   "etapa": "evaluador",
+   "tipo": "EVAL",
+   "actor": "evaluador",
+   "summary": "Evalúa candidato 1",
+   "candidato": 1,
+   "id": "e041",
+   "tMs": 332119
+  },
+  {
+   "etapa": "evaluador",
+   "tipo": "EVAL",
+   "actor": "evaluador",
+   "summary": "Candidato 1: todos los criterios en verde",
+   "candidato": 1,
+   "fallidos": [],
+   "id": "e042",
+   "tMs": 377519
+  },
+  {
+   "etapa": "evaluador",
+   "tipo": "EVAL",
+   "actor": "evaluador",
+   "summary": "Evalúa candidato 2",
+   "candidato": 2,
+   "id": "e043",
+   "tMs": 377953
+  },
+  {
+   "etapa": "evaluador",
+   "tipo": "EVAL",
+   "actor": "evaluador",
+   "summary": "Candidato 2: todos los criterios en verde",
+   "candidato": 2,
+   "fallidos": [],
+   "id": "e044",
+   "tMs": 421853
+  },
+  {
+   "etapa": "visual",
+   "tipo": "WAIT",
+   "actor": "revisor humano",
+   "summary": "Espera revisión visual (0.5 min)",
+   "id": "e045",
+   "tMs": 453807
+  },
+  {
+   "etapa": "visual",
+   "tipo": "VISUAL",
+   "actor": "revisor humano",
+   "summary": "Revisión visual: PASS",
+   "candidato": 2,
+   "veredicto": "PASS",
+   "id": "e046",
+   "tMs": 453816
+  }
+ ],
+ "resultado": {
+  "aceptada": true,
+  "curva": [
+   0,
+   0
+  ],
+  "rechazosVisuales": 0,
+  "minutos": 5.5,
+  "usd": 0.85,
+  "tokens": 1407515
+ }
+}

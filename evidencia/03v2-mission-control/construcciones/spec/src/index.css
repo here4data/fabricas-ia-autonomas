@@ -1,0 +1,17 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body { background: #050507; color: #E2E8F0; margin: 0; }
+body { font-family: ui-sans-serif, system-ui, sans-serif; overflow-x: hidden; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.panel { background: #0F1117; border: 1px solid #1E293B; border-radius: 6px; }
+.wrap { overflow-wrap: anywhere; }
+select, button, input { font: inherit; color: inherit; }
+.ctl {
+  background: #0F1117; border: 1px solid #1E293B; border-radius: 6px;
+  padding: 0 10px; height: 36px; white-space: nowrap; cursor: pointer;
+}
+.ctl[aria-pressed='true'] { border-color: #38BDF8; color: #38BDF8; }
+@keyframes pulso { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+.pulso { animation: pulso 1.2s ease-in-out infinite; }

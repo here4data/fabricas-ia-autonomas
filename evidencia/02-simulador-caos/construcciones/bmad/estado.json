@@ -1,0 +1,119 @@
+{
+  "producto": "02-simulador-caos",
+  "metodo": "bmad",
+  "fase": "aceptada",
+  "intento": 2,
+  "candidato": 4,
+  "historial": [
+    {
+      "evento": "construccion",
+      "rol": "build",
+      "codigo": 0,
+      "segundos": 373.4,
+      "cambio_producto": true,
+      "ts": 1796270068.9019947
+    },
+    {
+      "evento": "evaluacion",
+      "candidato": 1,
+      "fallidos": [],
+      "segundos": 133.5,
+      "ts": 1796270202.7345018
+    },
+    {
+      "evento": "evaluacion",
+      "candidato": 2,
+      "fallidos": [],
+      "segundos": 211.3,
+      "ts": 1796270414.3868585
+    },
+    {
+      "evento": "espera",
+      "motivo": "revisión visual",
+      "segundos": 20.3,
+      "ts": 1796270434.7203162
+    },
+    {
+      "evento": "revision_visual",
+      "candidato": 2,
+      "veredicto": "VEREDICTO VISUAL: FAIL",
+      "ts": 1796270434.7266457
+    },
+    {
+      "evento": "defecto_orquestador",
+      "fase": "reparar",
+      "detalle": "antes de repair-1, carril.apartar_sueltos movió a evidencia todos los archivos sin seguimiento para dejar el worktree limpio; BMAD había dejado el producto entero sin commitear (su historia 1 terminó 'blocked'), así que se apartó el producto completo. bmad-loop además se detuvo en la historia 1 bloqueada y no trabajó (8,8 s). El candidato 03 sin package.json falló 9/9. Se restauró el producto (huella = sello build), se revirtieron las historias encoladas y se corrigió carril.py (commitear sueltos, cerrar historias previas bloqueadas ya aceptadas, rearmar pausa con código 0). Evidencia en evidencia/invalidado/orquestador-aparto-producto.",
+      "descartados": [
+        {
+          "evento": "construccion",
+          "rol": "repair-1",
+          "codigo": 0,
+          "segundos": 8.8,
+          "cambio_producto": true,
+          "ts": 1796270443.5340254
+        },
+        {
+          "evento": "evaluacion",
+          "candidato": 3,
+          "fallidos": [
+            "AC01",
+            "AC02",
+            "AC03",
+            "AC04",
+            "AC05",
+            "AC06",
+            "AC07",
+            "AC08",
+            "AC09"
+          ],
+          "segundos": 13.2,
+          "ts": 1796270457.048795
+        }
+      ],
+      "ts": 1796270671.7580204
+    },
+    {
+      "evento": "espera",
+      "motivo": "pausa por no convergencia",
+      "segundos": 223.6,
+      "ts": 1796270680.6341302
+    },
+    {
+      "evento": "construccion",
+      "rol": "repair-1",
+      "codigo": 1,
+      "segundos": 247.8,
+      "cambio_producto": true,
+      "ts": 1796270935.3513231
+    },
+    {
+      "evento": "evaluacion",
+      "candidato": 3,
+      "fallidos": [],
+      "segundos": 168.8,
+      "ts": 1796271104.4426718
+    },
+    {
+      "evento": "evaluacion",
+      "candidato": 4,
+      "fallidos": [],
+      "segundos": 253.7,
+      "ts": 1796271358.490503
+    },
+    {
+      "evento": "espera",
+      "motivo": "revisión visual",
+      "segundos": 19.9,
+      "ts": 1796271378.389935
+    },
+    {
+      "evento": "revision_visual",
+      "candidato": 4,
+      "veredicto": "VEREDICTO VISUAL: PASS",
+      "ts": 1796271378.3973098
+    }
+  ],
+  "inicio": 1796269686.4658754,
+  "repeticion_de": 3,
+  "fin": 1796271385.4894123
+}

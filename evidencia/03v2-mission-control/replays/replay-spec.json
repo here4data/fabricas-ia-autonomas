@@ -1,0 +1,523 @@
+{
+ "schema": "factory-replay/2",
+ "prd": {
+  "id": "03v2-mission-control",
+  "nombre": "AI Factory Mission Control — Cómo trabaja cada fábrica"
+ },
+ "factory": {
+  "id": "spec",
+  "base": "spec",
+  "nombre": "Spec Kit",
+  "cliente": "copilot",
+  "modelo": "claude-sonnet-5.5",
+  "etapas": [
+   {
+    "id": "workflow",
+    "label": "specify workflow",
+    "tipo": "SESSION"
+   },
+   {
+    "id": "explorar",
+    "label": "Lee PRD y contrato",
+    "tipo": "TOOL"
+   },
+   {
+    "id": "spec",
+    "label": "spec.md",
+    "tipo": "FILE"
+   },
+   {
+    "id": "plan",
+    "label": "plan.md",
+    "tipo": "FILE"
+   },
+   {
+    "id": "tasks",
+    "label": "tasks.md",
+    "tipo": "FILE"
+   },
+   {
+    "id": "implementar",
+    "label": "implement",
+    "tipo": "FILE"
+   },
+   {
+    "id": "gate",
+    "label": "gate",
+    "tipo": "GATE"
+   },
+   {
+    "id": "evaluador",
+    "label": "Evaluador independiente",
+    "tipo": "EVAL"
+   },
+   {
+    "id": "visual",
+    "label": "Revisión visual",
+    "tipo": "VISUAL"
+   }
+  ]
+ },
+ "startedAt": "2026-12-03T08:43:47-05:00",
+ "totalDurationMs": 547013,
+ "events": [
+  {
+   "etapa": "workflow",
+   "tipo": "SESSION",
+   "actor": "carril",
+   "summary": "Sesión build (copilot, claude-sonnet-5.5)",
+   "rol": "build",
+   "tokensDelta": 29292,
+   "usdDelta": 0.0165,
+   "id": "e000",
+   "tMs": 0
+  },
+  {
+   "etapa": "workflow",
+   "tipo": "SESSION",
+   "actor": "specify",
+   "summary": "workflow step_started implement",
+   "rol": "build",
+   "tokensDelta": 29292,
+   "usdDelta": 0.0165,
+   "id": "e001",
+   "tMs": 1381
+  },
+  {
+   "etapa": "explorar",
+   "tipo": "TOOL",
+   "actor": "copilot:df6ce719",
+   "summary": "Lee 4 archivos o salidas",
+   "rol": "build",
+   "tokensDelta": 29292,
+   "usdDelta": 0.0165,
+   "id": "e002",
+   "tMs": 17773
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "CMD",
+   "actor": "copilot:df6ce719",
+   "summary": "cd <repo>/pilotos/03v2-mission-control/rutas/spec/producto && mkdir -p specs/03v2-mission-control && n",
+   "rol": "build",
+   "command": "cd <repo>/pilotos/03v2-mission-control/rutas/spec/producto && mkdir -p specs/03v2-mission-control && node -e '\nconst r=require(\"./public/replays.json\");console.log(r.length,[...new Set(r.map(x=>x.prd.id))],r.map(x=>x.factory.id+\":\"+x.resultado.usd).slice(0,8).join(\" \"));console.log",
+   "tokensDelta": 29292,
+   "usdDelta": 0.0165,
+   "id": "e003",
+   "tMs": 24357
+  },
+  {
+   "etapa": "spec",
+   "tipo": "FILE",
+   "actor": "copilot:df6ce719",
+   "summary": "Escribe specs/03v2-mission-control/spec.md",
+   "rol": "build",
+   "filePath": "specs/03v2-mission-control/spec.md",
+   "tokensDelta": 29292,
+   "usdDelta": 0.0165,
+   "id": "e004",
+   "tMs": 51224
+  },
+  {
+   "etapa": "plan",
+   "tipo": "FILE",
+   "actor": "copilot:df6ce719",
+   "summary": "Escribe specs/03v2-mission-control/plan.md",
+   "rol": "build",
+   "filePath": "specs/03v2-mission-control/plan.md",
+   "tokensDelta": 29292,
+   "usdDelta": 0.0165,
+   "id": "e005",
+   "tMs": 51224
+  },
+  {
+   "etapa": "tasks",
+   "tipo": "FILE",
+   "actor": "copilot:df6ce719",
+   "summary": "Escribe specs/03v2-mission-control/tasks.md",
+   "rol": "build",
+   "filePath": "specs/03v2-mission-control/tasks.md",
+   "tokensDelta": 29292,
+   "usdDelta": 0.0165,
+   "id": "e006",
+   "tMs": 51225
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "copilot:df6ce719",
+   "summary": "Escribe package.json",
+   "rol": "build",
+   "filePath": "package.json",
+   "tokensDelta": 29292,
+   "usdDelta": 0.0165,
+   "id": "e007",
+   "tMs": 60071
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "copilot:df6ce719",
+   "summary": "Escribe tsconfig.json",
+   "rol": "build",
+   "filePath": "tsconfig.json",
+   "tokensDelta": 29292,
+   "usdDelta": 0.0165,
+   "id": "e008",
+   "tMs": 60071
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "copilot:df6ce719",
+   "summary": "Escribe vite.config.ts",
+   "rol": "build",
+   "filePath": "vite.config.ts",
+   "tokensDelta": 29292,
+   "usdDelta": 0.0165,
+   "id": "e009",
+   "tMs": 60071
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "copilot:df6ce719",
+   "summary": "Escribe tailwind.config.js",
+   "rol": "build",
+   "filePath": "tailwind.config.js",
+   "tokensDelta": 29292,
+   "usdDelta": 0.0165,
+   "id": "e010",
+   "tMs": 60072
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "copilot:df6ce719",
+   "summary": "Escribe postcss.config.js",
+   "rol": "build",
+   "filePath": "postcss.config.js",
+   "tokensDelta": 29292,
+   "usdDelta": 0.0165,
+   "id": "e011",
+   "tMs": 60072
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "copilot:df6ce719",
+   "summary": "Escribe index.html",
+   "rol": "build",
+   "filePath": "index.html",
+   "tokensDelta": 29292,
+   "usdDelta": 0.0165,
+   "id": "e012",
+   "tMs": 60072
+  },
+  {
+   "etapa": "gate",
+   "tipo": "GATE",
+   "actor": "copilot:df6ce719",
+   "summary": "npm install",
+   "rol": "build",
+   "command": "cd <repo>/pilotos/03v2-mission-control/rutas/spec/producto && mkdir -p src/types src/utils src/components && (npm install 2>&1 | tail -5)",
+   "tokensDelta": 29292,
+   "usdDelta": 0.0165,
+   "id": "e013",
+   "tMs": 60074
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "copilot:df6ce719",
+   "summary": "Escribe src/types/replay.ts",
+   "rol": "build",
+   "filePath": "src/types/replay.ts",
+   "tokensDelta": 29292,
+   "usdDelta": 0.0165,
+   "id": "e014",
+   "tMs": 103310
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "copilot:df6ce719",
+   "summary": "Escribe src/utils/replayEngine.ts",
+   "rol": "build",
+   "filePath": "src/utils/replayEngine.ts",
+   "tokensDelta": 29292,
+   "usdDelta": 0.0165,
+   "id": "e015",
+   "tMs": 103310
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "copilot:df6ce719",
+   "summary": "Escribe src/utils/validate.ts",
+   "rol": "build",
+   "filePath": "src/utils/validate.ts",
+   "tokensDelta": 29292,
+   "usdDelta": 0.0165,
+   "id": "e016",
+   "tMs": 103311
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "CMD",
+   "actor": "copilot:df6ce719",
+   "summary": "cd <repo>/pilotos/03v2-mission-control/rutas/spec/producto && node -e '\nconst r=require(\"./public/repl",
+   "rol": "build",
+   "command": "cd <repo>/pilotos/03v2-mission-control/rutas/spec/producto && node -e '\nconst r=require(\"./public/replays.json\");console.log(Math.max(...r.map(x=>x.events.length)),r.reduce((a,x)=>a+x.events.length,0));\nconsole.log(Math.max(...r.map(x=>x.factory.etapas.length)), Math.max(...r.flatM",
+   "tokensDelta": 29292,
+   "usdDelta": 0.0165,
+   "id": "e017",
+   "tMs": 123400
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "copilot:df6ce719",
+   "summary": "Escribe src/utils/validate.ts",
+   "rol": "build",
+   "filePath": "src/utils/validate.ts",
+   "tokensDelta": 29292,
+   "usdDelta": 0.0165,
+   "id": "e018",
+   "tMs": 127263
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "copilot:df6ce719",
+   "summary": "Escribe src/App.tsx",
+   "rol": "build",
+   "filePath": "src/App.tsx",
+   "tokensDelta": 29292,
+   "usdDelta": 0.0165,
+   "id": "e019",
+   "tMs": 151312
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "copilot:df6ce719",
+   "summary": "Escribe src/main.tsx",
+   "rol": "build",
+   "filePath": "src/main.tsx",
+   "tokensDelta": 29292,
+   "usdDelta": 0.0165,
+   "id": "e020",
+   "tMs": 151312
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "copilot:df6ce719",
+   "summary": "Escribe src/index.css",
+   "rol": "build",
+   "filePath": "src/index.css",
+   "tokensDelta": 29292,
+   "usdDelta": 0.0165,
+   "id": "e021",
+   "tMs": 151313
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "copilot:df6ce719",
+   "summary": "Escribe src/components/ControlBar.tsx",
+   "rol": "build",
+   "filePath": "src/components/ControlBar.tsx",
+   "tokensDelta": 29292,
+   "usdDelta": 0.0165,
+   "id": "e022",
+   "tMs": 173133
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "copilot:df6ce719",
+   "summary": "Escribe src/components/AllFactoriesView.tsx",
+   "rol": "build",
+   "filePath": "src/components/AllFactoriesView.tsx",
+   "tokensDelta": 29292,
+   "usdDelta": 0.0165,
+   "id": "e023",
+   "tMs": 173133
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "copilot:df6ce719",
+   "summary": "Edita archivos con un script Python",
+   "rol": "build",
+   "command": "cd <repo>/pilotos/03v2-mission-control/rutas/spec/producto && python3 - <<'E'\np='src/components/AllFactoriesView.tsx'\ns=open(p).read()\ns=s.replace(\".filter((e) => e.tMs <= (v.terminada ? Infinity : v.progreso >= 0 ? timeOf(v) : 0))\",\".filter((e) => e.tMs <= timeMs)\")\ns=s[:s.index(\"",
+   "tokensDelta": 29292,
+   "usdDelta": 0.0165,
+   "id": "e024",
+   "tMs": 177466
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "copilot:df6ce719",
+   "summary": "Escribe src/components/StagePipeline.tsx",
+   "rol": "build",
+   "filePath": "src/components/StagePipeline.tsx",
+   "tokensDelta": 29292,
+   "usdDelta": 0.0165,
+   "id": "e025",
+   "tMs": 199593
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "copilot:df6ce719",
+   "summary": "Escribe src/components/FactoryView.tsx",
+   "rol": "build",
+   "filePath": "src/components/FactoryView.tsx",
+   "tokensDelta": 29292,
+   "usdDelta": 0.0165,
+   "id": "e026",
+   "tMs": 210643
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "copilot:df6ce719",
+   "summary": "Escribe src/utils/receiptCanvas.ts",
+   "rol": "build",
+   "filePath": "src/utils/receiptCanvas.ts",
+   "tokensDelta": 29292,
+   "usdDelta": 0.0165,
+   "id": "e027",
+   "tMs": 225984
+  },
+  {
+   "etapa": "gate",
+   "tipo": "GATE",
+   "actor": "copilot:df6ce719",
+   "summary": "npm install",
+   "rol": "build",
+   "command": "cd <repo>/pilotos/03v2-mission-control/rutas/spec/producto && npm install 2>&1 | tail -2 && npx tsc --noEmit && npm run build 2>&1 | tail -12; echo EXIT $?",
+   "tokensDelta": 29292,
+   "usdDelta": 0.0165,
+   "id": "e028",
+   "tMs": 228677
+  },
+  {
+   "etapa": "explorar",
+   "tipo": "TOOL",
+   "actor": "copilot:df6ce719",
+   "summary": "Lee cd <repo>/pilotos/03v2-mission-control/rutas/spec/producto && cat dist/index.html && ls dist && gi",
+   "rol": "build",
+   "command": "cd <repo>/pilotos/03v2-mission-control/rutas/spec/producto && cat dist/index.html && ls dist && git status --short | head && cat > /tmp/t.ts <<'E'\nimport { computeView, computeAll, formatClock, parseUrlState, buildShareUrl } from '<repo>/pilotos/03v2-mission-contr",
+   "tokensDelta": 29292,
+   "usdDelta": 0.0165,
+   "id": "e029",
+   "tMs": 248526
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "copilot:df6ce719",
+   "summary": "Edita archivos con un script Python",
+   "rol": "build",
+   "command": "cd <repo>/pilotos/03v2-mission-control/rutas/spec/producto && python3 - <<'E'\np='specs/03v2-mission-control/tasks.md'\ns=open(p).read().replace('- [ ]','- [x]')\ns=s.replace('(se completa al cerrar)','''- T1–T9: `npm install && npx tsc --noEmit && npm run build` → sin errores; build ",
+   "tokensDelta": 29292,
+   "usdDelta": 0.0165,
+   "id": "e030",
+   "tMs": 255066
+  },
+  {
+   "etapa": "workflow",
+   "tipo": "SESSION",
+   "actor": "specify",
+   "summary": "workflow step_completed implement",
+   "rol": "build",
+   "tokensDelta": 29292,
+   "usdDelta": 0.0165,
+   "id": "e031",
+   "tMs": 261443
+  },
+  {
+   "etapa": "workflow",
+   "tipo": "SESSION",
+   "actor": "specify",
+   "summary": "workflow workflow_finished",
+   "rol": "build",
+   "tokensDelta": 29292,
+   "usdDelta": 0.0165,
+   "id": "e032",
+   "tMs": 261451
+  },
+  {
+   "etapa": "evaluador",
+   "tipo": "EVAL",
+   "actor": "evaluador",
+   "summary": "Evalúa candidato 1",
+   "candidato": 1,
+   "id": "e033",
+   "tMs": 266907
+  },
+  {
+   "etapa": "evaluador",
+   "tipo": "EVAL",
+   "actor": "evaluador",
+   "summary": "Candidato 1: todos los criterios en verde",
+   "candidato": 1,
+   "fallidos": [],
+   "id": "e034",
+   "tMs": 425507
+  },
+  {
+   "etapa": "evaluador",
+   "tipo": "EVAL",
+   "actor": "evaluador",
+   "summary": "Evalúa candidato 2",
+   "candidato": 2,
+   "id": "e035",
+   "tMs": 425779
+  },
+  {
+   "etapa": "evaluador",
+   "tipo": "EVAL",
+   "actor": "evaluador",
+   "summary": "Candidato 2: todos los criterios en verde",
+   "candidato": 2,
+   "fallidos": [],
+   "id": "e036",
+   "tMs": 523479
+  },
+  {
+   "etapa": "visual",
+   "tipo": "WAIT",
+   "actor": "revisor humano",
+   "summary": "Espera revisión visual (0.4 min)",
+   "id": "e037",
+   "tMs": 545994
+  },
+  {
+   "etapa": "visual",
+   "tipo": "VISUAL",
+   "actor": "revisor humano",
+   "summary": "Revisión visual: PASS",
+   "candidato": 2,
+   "veredicto": "PASS",
+   "id": "e038",
+   "tMs": 546013
+  }
+ ],
+ "resultado": {
+  "aceptada": true,
+  "curva": [
+   0,
+   0
+  ],
+  "rechazosVisuales": 0,
+  "minutos": 4.4,
+  "usd": 0.54,
+  "tokens": 966639
+ }
+}

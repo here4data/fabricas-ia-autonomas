@@ -1,0 +1,46 @@
+{
+  "producto": "04-sin-conexion",
+  "metodo": "cc-sdd",
+  "fase": "aceptada",
+  "intento": 1,
+  "candidato": 2,
+  "historial": [
+    {
+      "evento": "construccion",
+      "rol": "build",
+      "codigo": 0,
+      "segundos": 551.1,
+      "cambio_producto": true,
+      "ts": 1796309921.0457296
+    },
+    {
+      "evento": "evaluacion",
+      "candidato": 1,
+      "fallidos": [],
+      "segundos": 53.8,
+      "ts": 1796309975.1271884
+    },
+    {
+      "evento": "evaluacion",
+      "candidato": 2,
+      "fallidos": [],
+      "segundos": 65.2,
+      "ts": 1796310040.7033336
+    },
+    {
+      "evento": "espera",
+      "motivo": "revisión visual",
+      "segundos": 28.7,
+      "ts": 1796310069.370085
+    },
+    {
+      "evento": "revision_visual",
+      "candidato": 2,
+      "veredicto": "VEREDICTO VISUAL: PASS",
+      "ts": 1796310069.3806558
+    }
+  ],
+  "inicio": 1796309367.7300491,
+  "repeticion_de": 1,
+  "fin": 1796310074.112652
+}

@@ -1,0 +1,86 @@
+{
+  "producto": "02-simulador-caos",
+  "metodo": "ralph",
+  "fase": "aceptada",
+  "intento": 2,
+  "candidato": 4,
+  "historial": [
+    {
+      "evento": "construccion",
+      "rol": "build",
+      "codigo": 0,
+      "segundos": 188.1,
+      "cambio_producto": true,
+      "ts": 1796270183.4639263
+    },
+    {
+      "evento": "evaluacion",
+      "candidato": 1,
+      "fallidos": [],
+      "segundos": 137.4,
+      "ts": 1796270321.1827717
+    },
+    {
+      "evento": "evaluacion",
+      "candidato": 2,
+      "fallidos": [],
+      "segundos": 209.0,
+      "ts": 1796270530.5414598
+    },
+    {
+      "evento": "espera",
+      "motivo": "revisión visual",
+      "segundos": 225.3,
+      "ts": 1796270755.8292315
+    },
+    {
+      "evento": "revision_visual",
+      "candidato": 2,
+      "veredicto": "VEREDICTO VISUAL: FAIL",
+      "ts": 1796270755.8386858
+    },
+    {
+      "evento": "construccion",
+      "rol": "build-2",
+      "codigo": 1,
+      "segundos": 48.7,
+      "cambio_producto": true,
+      "ts": 1796270804.5601826
+    },
+    {
+      "evento": "defecto_orquestador",
+      "fase": "reparar",
+      "detalle": "build-2 terminó con <promise>COMPLETE</promise> (ralph.sh salió 0) pero el carril exigía passes=true en prd.json, que él mismo reinicia para la reparación; lo marcó error_nativo. Se acepta el cierre nativo de Ralph y se pasa a evaluar el producto que dejó la sesión.",
+      "ts": 1796270884.9608364
+    },
+    {
+      "evento": "evaluacion",
+      "candidato": 3,
+      "fallidos": [],
+      "segundos": 121.4,
+      "ts": 1796271008.8448923
+    },
+    {
+      "evento": "evaluacion",
+      "candidato": 4,
+      "fallidos": [],
+      "segundos": 178.0,
+      "ts": 1796271187.2211938
+    },
+    {
+      "evento": "espera",
+      "motivo": "revisión visual",
+      "segundos": 19.3,
+      "ts": 1796271206.519618
+    },
+    {
+      "evento": "revision_visual",
+      "candidato": 4,
+      "veredicto": "VEREDICTO VISUAL: PASS",
+      "ts": 1796271206.5282664
+    }
+  ],
+  "inicio": 1796269992.4938939,
+  "repeticion_de": 3,
+  "fin": 1796271212.4477077
+}

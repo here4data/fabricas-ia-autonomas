@@ -1,0 +1,45 @@
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  background: #0b1026;
+  color: #e8ecf8;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+body { min-height: 100vh; display: flex; justify-content: center; overscroll-behavior: none; }
+.app { width: 100%; max-width: 1100px; padding: 16px 0 24px; }
+canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 1;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  background: #0b1026;
+}
+.marcador {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  font-size: 1.1rem;
+  font-variant-numeric: tabular-nums;
+}
+.acciones { display: flex; gap: 12px; padding: 4px 12px 12px; flex-wrap: wrap; }
+button {
+  min-height: 48px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 10px;
+  background: #ffd166;
+  color: #0b1026;
+  font: 700 1rem system-ui, sans-serif;
+  cursor: pointer;
+}
+button:disabled { background: #24305e; color: #8c97bd; cursor: not-allowed; }
+.controles { margin: 0; padding: 0 12px; text-align: center; opacity: 0.8; }
+@media (max-width: 600px) {
+  .app { padding-top: 0; }
+  .acciones { flex-direction: column; }
+  .acciones button { width: 100%; }
+}

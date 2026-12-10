@@ -1,0 +1,63 @@
+{
+  "producto": "03v2-mission-control",
+  "metodo": "bmad",
+  "fase": "aceptada",
+  "intento": 2,
+  "candidato": 3,
+  "historial": [
+    {
+      "evento": "construccion",
+      "rol": "build",
+      "codigo": 0,
+      "segundos": 745.2,
+      "cambio_producto": true,
+      "ts": 1796306706.5100663
+    },
+    {
+      "evento": "evaluacion",
+      "candidato": 1,
+      "fallidos": [
+        "AC05"
+      ],
+      "segundos": 391.6,
+      "ts": 1796307098.7949448
+    },
+    {
+      "evento": "construccion",
+      "rol": "repair-1",
+      "codigo": 0,
+      "segundos": 1362.5,
+      "cambio_producto": true,
+      "ts": 1796308461.3645484
+    },
+    {
+      "evento": "evaluacion",
+      "candidato": 2,
+      "fallidos": [],
+      "segundos": 93.9,
+      "ts": 1796308555.644729
+    },
+    {
+      "evento": "evaluacion",
+      "candidato": 3,
+      "fallidos": [],
+      "segundos": 92.1,
+      "ts": 1796308648.0138967
+    },
+    {
+      "evento": "espera",
+      "motivo": "revisión visual",
+      "segundos": 26.2,
+      "ts": 1796308674.1817348
+    },
+    {
+      "evento": "revision_visual",
+      "candidato": 3,
+      "veredicto": "VEREDICTO VISUAL: PASS",
+      "ts": 1796308674.1891065
+    }
+  ],
+  "inicio": 1796305950.9459126,
+  "repeticion_de": 2,
+  "fin": 1796308681.9098353
+}

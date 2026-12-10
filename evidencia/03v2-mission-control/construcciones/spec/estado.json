@@ -1,0 +1,46 @@
+{
+  "producto": "03v2-mission-control",
+  "metodo": "spec",
+  "fase": "aceptada",
+  "intento": 1,
+  "candidato": 2,
+  "historial": [
+    {
+      "evento": "construccion",
+      "rol": "build",
+      "codigo": 0,
+      "segundos": 266.6,
+      "cambio_producto": true,
+      "ts": 1796305693.8714132
+    },
+    {
+      "evento": "evaluacion",
+      "candidato": 1,
+      "fallidos": [],
+      "segundos": 158.6,
+      "ts": 1796305852.7787104
+    },
+    {
+      "evento": "evaluacion",
+      "candidato": 2,
+      "fallidos": [],
+      "segundos": 97.7,
+      "ts": 1796305950.7505665
+    },
+    {
+      "evento": "espera",
+      "motivo": "revisión visual",
+      "segundos": 22.5,
+      "ts": 1796305973.2656388
+    },
+    {
+      "evento": "revision_visual",
+      "candidato": 2,
+      "veredicto": "VEREDICTO VISUAL: PASS",
+      "ts": 1796305973.2839482
+    }
+  ],
+  "inicio": 1796305424.0965953,
+  "repeticion_de": 1,
+  "fin": 1796305993.998165
+}

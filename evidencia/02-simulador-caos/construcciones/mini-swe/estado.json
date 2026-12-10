@@ -1,0 +1,46 @@
+{
+  "producto": "02-simulador-caos",
+  "metodo": "mini-swe",
+  "fase": "aceptada",
+  "intento": 1,
+  "candidato": 2,
+  "historial": [
+    {
+      "evento": "construccion",
+      "rol": "build",
+      "codigo": 0,
+      "segundos": 239.5,
+      "cambio_producto": true,
+      "ts": 1796271160.8708105
+    },
+    {
+      "evento": "evaluacion",
+      "candidato": 1,
+      "fallidos": [],
+      "segundos": 270.3,
+      "ts": 1796271431.4441137
+    },
+    {
+      "evento": "evaluacion",
+      "candidato": 2,
+      "fallidos": [],
+      "segundos": 153.5,
+      "ts": 1796271585.2511637
+    },
+    {
+      "evento": "espera",
+      "motivo": "revisión visual",
+      "segundos": 24.9,
+      "ts": 1796271610.152925
+    },
+    {
+      "evento": "revision_visual",
+      "candidato": 2,
+      "veredicto": "VEREDICTO VISUAL: PASS",
+      "ts": 1796271610.1610065
+    }
+  ],
+  "inicio": 1796270917.7846375,
+  "repeticion_de": 1,
+  "fin": 1796271615.6753957
+}

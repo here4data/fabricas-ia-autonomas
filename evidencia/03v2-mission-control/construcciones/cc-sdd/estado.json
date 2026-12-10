@@ -1,0 +1,63 @@
+{
+  "producto": "03v2-mission-control",
+  "metodo": "cc-sdd",
+  "fase": "aceptada",
+  "intento": 1,
+  "candidato": 2,
+  "historial": [
+    {
+      "evento": "construccion",
+      "rol": "build",
+      "codigo": 0,
+      "segundos": 660.0,
+      "cambio_producto": true,
+      "ts": 1796305593.766541
+    },
+    {
+      "evento": "defecto_evaluador",
+      "fase": "evaluar",
+      "descartados": [
+        {
+          "evento": "evaluacion",
+          "candidato": 1,
+          "fallidos": [
+            "AC09"
+          ],
+          "segundos": 152.9,
+          "ts": 1796305747.0726762
+        }
+      ],
+      "detalle": "AC09: controles_fuera contó como solape un evento del log que estaba fuera de la vista de su contenedor desplazable (max-h + overflow-y:auto) y quedaba bajo 'resultado'; no es visible. Se corrige el chequeo para medir solo la parte visible de cada elemento (recortada por sus ancestros con overflow). Repair build-2 detenida antes de cambiar nada útil; código restaurado al candidato 01 (huella = sello build). Evidencia en evidencia/invalidado/suite-solape-en-log-desplazable.",
+      "ts": 1796305901.831248
+    },
+    {
+      "evento": "evaluacion",
+      "candidato": 1,
+      "fallidos": [],
+      "segundos": 244.0,
+      "ts": 1796307216.4466565
+    },
+    {
+      "evento": "evaluacion",
+      "candidato": 2,
+      "fallidos": [],
+      "segundos": 152.2,
+      "ts": 1796307369.0019248
+    },
+    {
+      "evento": "espera",
+      "motivo": "revisión visual",
+      "segundos": 26.3,
+      "ts": 1796307395.3364446
+    },
+    {
+      "evento": "revision_visual",
+      "candidato": 2,
+      "veredicto": "VEREDICTO VISUAL: PASS",
+      "ts": 1796307395.3642156
+    }
+  ],
+  "inicio": 1796304930.5042276,
+  "repeticion_de": 1,
+  "fin": 1796307415.1493075
+}

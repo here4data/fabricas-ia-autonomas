@@ -1,0 +1,581 @@
+{
+ "schema": "factory-replay/2",
+ "prd": {
+  "id": "03v2-mission-control",
+  "nombre": "AI Factory Mission Control — Cómo trabaja cada fábrica"
+ },
+ "factory": {
+  "id": "cc-sdd",
+  "base": "cc-sdd",
+  "nombre": "cc-sdd",
+  "cliente": "claude",
+  "modelo": "sonnet",
+  "etapas": [
+   {
+    "id": "explorar",
+    "label": "Lee PRD y contrato",
+    "tipo": "TOOL"
+   },
+   {
+    "id": "requirements",
+    "label": "requirements.md",
+    "tipo": "FILE"
+   },
+   {
+    "id": "design",
+    "label": "design.md",
+    "tipo": "FILE"
+   },
+   {
+    "id": "tasks",
+    "label": "tasks.md",
+    "tipo": "FILE"
+   },
+   {
+    "id": "impl",
+    "label": "/kiro-impl",
+    "tipo": "FILE"
+   },
+   {
+    "id": "revision",
+    "label": "Revisión independiente (subagente)",
+    "tipo": "SESSION"
+   },
+   {
+    "id": "gate",
+    "label": "gate",
+    "tipo": "GATE"
+   },
+   {
+    "id": "evaluador",
+    "label": "Evaluador independiente",
+    "tipo": "EVAL"
+   },
+   {
+    "id": "visual",
+    "label": "Revisión visual",
+    "tipo": "VISUAL"
+   }
+  ]
+ },
+ "startedAt": "2026-12-03T08:35:33-05:00",
+ "totalDurationMs": 2462598,
+ "events": [
+  {
+   "etapa": "explorar",
+   "tipo": "SESSION",
+   "actor": "carril",
+   "summary": "Sesión build (claude, sonnet)",
+   "rol": "build",
+   "tokensDelta": 71719,
+   "usdDelta": 0.0243,
+   "id": "e000",
+   "tMs": 0
+  },
+  {
+   "etapa": "explorar",
+   "tipo": "REPAIR",
+   "actor": "carril",
+   "summary": "Sesión plan (claude, sonnet)",
+   "rol": "plan",
+   "tokensDelta": 318329,
+   "usdDelta": 0.26304,
+   "id": "e001",
+   "tMs": 4565
+  },
+  {
+   "etapa": "explorar",
+   "tipo": "SESSION",
+   "actor": "claude:7f309c3a",
+   "summary": "Skill kiro-spec-quick",
+   "rol": "build",
+   "tokensDelta": 71719,
+   "usdDelta": 0.0243,
+   "id": "e002",
+   "tMs": 9243
+  },
+  {
+   "etapa": "explorar",
+   "tipo": "TOOL",
+   "actor": "claude:7f309c3a",
+   "summary": "Lee 5 archivos o salidas",
+   "rol": "build",
+   "tokensDelta": 71719,
+   "usdDelta": 0.0243,
+   "id": "e003",
+   "tMs": 9706
+  },
+  {
+   "etapa": "requirements",
+   "tipo": "FILE",
+   "actor": "claude:7f309c3a",
+   "summary": "Escribe .kiro/specs/03v2-mission-control/spec.json por bash",
+   "rol": "build",
+   "command": "cd <repo>/pilotos/03v2-mission-control/rutas/cc-sdd/producto && mkdir -p .kiro/specs/03v2-mission-control && cat > .kiro/specs/03v2-mission-control/spec.json <<'EOF'\n{\n  \"feature_name\": \"03v2-mission-control\",\n  \"created_at\": \"2026-12-03T13:35:50Z\",\n  \"updated_at\": \"2026-12-03T13:3",
+   "tokensDelta": 71719,
+   "usdDelta": 0.0243,
+   "id": "e004",
+   "tMs": 22663
+  },
+  {
+   "etapa": "requirements",
+   "tipo": "FILE",
+   "actor": "claude:7f309c3a",
+   "summary": "Escribe .kiro/specs/03v2-mission-control/requirements.md",
+   "rol": "build",
+   "filePath": ".kiro/specs/03v2-mission-control/requirements.md",
+   "tokensDelta": 71719,
+   "usdDelta": 0.0243,
+   "id": "e005",
+   "tMs": 48717
+  },
+  {
+   "etapa": "design",
+   "tipo": "FILE",
+   "actor": "claude:7f309c3a",
+   "summary": "Escribe .kiro/specs/03v2-mission-control/design.md",
+   "rol": "build",
+   "filePath": ".kiro/specs/03v2-mission-control/design.md",
+   "tokensDelta": 71719,
+   "usdDelta": 0.0243,
+   "id": "e006",
+   "tMs": 72104
+  },
+  {
+   "etapa": "tasks",
+   "tipo": "FILE",
+   "actor": "claude:7f309c3a",
+   "summary": "Escribe .kiro/specs/03v2-mission-control/tasks.md",
+   "rol": "build",
+   "filePath": ".kiro/specs/03v2-mission-control/tasks.md",
+   "tokensDelta": 71719,
+   "usdDelta": 0.0243,
+   "id": "e007",
+   "tMs": 87829
+  },
+  {
+   "etapa": "explorar",
+   "tipo": "TOOL",
+   "actor": "claude:563fdb83",
+   "summary": "Lee 4 archivos o salidas",
+   "rol": "build",
+   "tokensDelta": 71719,
+   "usdDelta": 0.0243,
+   "id": "e008",
+   "tMs": 101054
+  },
+  {
+   "etapa": "impl",
+   "tipo": "CMD",
+   "actor": "claude:563fdb83",
+   "summary": "cd <repo>/pilotos/03v2-mission-control/rutas/cc-sdd/producto; node -e '\nconst r=require(\"./public/repl",
+   "rol": "build",
+   "command": "cd <repo>/pilotos/03v2-mission-control/rutas/cc-sdd/producto; node -e '\nconst r=require(\"./public/replays.json\");console.log(r.length,[...new Set(r.map(x=>x.prd.id+\":\"+x.prd.nombre))]);console.log(r.map(x=>x.factory.id).slice(0,8));console.log(JSON.stringify(r[0].events[1]),JSON.st",
+   "tokensDelta": 71719,
+   "usdDelta": 0.0243,
+   "id": "e009",
+   "tMs": 110800
+  },
+  {
+   "etapa": "impl",
+   "tipo": "FILE",
+   "actor": "claude:563fdb83",
+   "summary": "Escribe 12 archivos por bash: package.json, tsconfig.json, vite.config.ts, postcss.config.js…",
+   "rol": "build",
+   "command": "mkdir -p src/types src/utils src/components\ncat > package.json <<'E'\n{\n  \"name\": \"ai-factory-mission-control\",\n  \"private\": true,\n  \"version\": \"2.0.0\",\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"build\": \"vite build\",\n    \"preview\": \"vite preview\"\n  },\n  \"dependencies\": {\n    \"lucide-",
+   "tokensDelta": 71719,
+   "usdDelta": 0.0243,
+   "id": "e010",
+   "tMs": 132373
+  },
+  {
+   "etapa": "impl",
+   "tipo": "CMD",
+   "actor": "claude:563fdb83",
+   "summary": "node -e 'const r=require(\"./public/replays.json\");console.log(Math.max(...r.map(x=>x.events.length)), Math.max(...r.map(",
+   "rol": "build",
+   "command": "node -e 'const r=require(\"./public/replays.json\");console.log(Math.max(...r.map(x=>x.events.length)), Math.max(...r.map(x=>x.totalDurationMs)), r.filter(x=>x.resultado.usd===null).length, Math.max(...r.flatMap(x=>x.events.map(e=>(e.command||\"\").length))))'",
+   "tokensDelta": 71719,
+   "usdDelta": 0.0243,
+   "id": "e011",
+   "tMs": 218737
+  },
+  {
+   "etapa": "impl",
+   "tipo": "FILE",
+   "actor": "claude:563fdb83",
+   "summary": "Escribe 2 archivos por bash: src/App.tsx, src/components/ControlBar.tsx",
+   "rol": "build",
+   "command": "cat > src/App.tsx <<'E'\nimport { useCallback, useEffect, useMemo, useRef, useState } from 'react';\nimport type { FactoryReplay } from './types/replay';\nimport { computeAll, durationOf, orderReplays, replayKey } from './utils/replayEngine';\nimport { parseLoaded } from './utils/validate';\nimport { dow",
+   "tokensDelta": 71719,
+   "usdDelta": 0.0243,
+   "id": "e012",
+   "tMs": 247944
+  },
+  {
+   "etapa": "impl",
+   "tipo": "FILE",
+   "actor": "claude:563fdb83",
+   "summary": "Escribe 4 archivos por bash: src/components/AllFactoriesView.tsx, src/components/StagePipeline.tsx, src/components/FactoryView.tsx, src/utils/receiptCanvas.ts",
+   "rol": "build",
+   "command": "cat > src/components/AllFactoriesView.tsx <<'E'\nimport type { FactoryReplay } from '../types/replay';\nimport { EVENT_COLORS, formatClock, formatCurve, formatUsd, type ReplayView } from '../utils/replayEngine';\n\ninterface Props {\n  items: { replay: FactoryReplay; view: ReplayView }[];\n  durationMs: n",
+   "tokensDelta": 71719,
+   "usdDelta": 0.0243,
+   "id": "e013",
+   "tMs": 284498
+  },
+  {
+   "etapa": "impl",
+   "tipo": "CMD",
+   "actor": "claude:563fdb83",
+   "summary": "Agent",
+   "rol": "build",
+   "tokensDelta": 71719,
+   "usdDelta": 0.0243,
+   "id": "e014",
+   "tMs": 335659
+  },
+  {
+   "etapa": "impl",
+   "tipo": "CMD",
+   "actor": "claude:563fdb83",
+   "summary": "sleep 240; echo listo",
+   "rol": "build",
+   "command": "sleep 240; echo listo",
+   "tokensDelta": 71719,
+   "usdDelta": 0.0243,
+   "id": "e015",
+   "tMs": 338102
+  },
+  {
+   "etapa": "impl",
+   "tipo": "CMD",
+   "actor": "claude:563fdb83",
+   "summary": "sleep 280; echo listo2",
+   "rol": "build",
+   "command": "sleep 280; echo listo2",
+   "tokensDelta": 71719,
+   "usdDelta": 0.0243,
+   "id": "e016",
+   "tMs": 340030
+  },
+  {
+   "etapa": "impl",
+   "tipo": "CMD",
+   "actor": "claude:563fdb83",
+   "summary": "sleep 200; echo hecho",
+   "rol": "build",
+   "command": "sleep 200; echo hecho",
+   "tokensDelta": 71719,
+   "usdDelta": 0.0243,
+   "id": "e017",
+   "tMs": 341838
+  },
+  {
+   "etapa": "impl",
+   "tipo": "CMD",
+   "actor": "claude:563fdb83",
+   "summary": "sleep 290; echo listo3",
+   "rol": "build",
+   "command": "sleep 290; echo listo3",
+   "tokensDelta": 71719,
+   "usdDelta": 0.0243,
+   "id": "e018",
+   "tMs": 344013
+  },
+  {
+   "etapa": "revision",
+   "tipo": "TOOL",
+   "actor": "claude:563fdb83",
+   "summary": "Lee cd <repo>/pilotos/03v2-mission-control/rutas/cc-sdd/producto; ls; wc -l PRD-03v2.md ACEPTACION.md;",
+   "rol": "build",
+   "command": "cd <repo>/pilotos/03v2-mission-control/rutas/cc-sdd/producto; ls; wc -l PRD-03v2.md ACEPTACION.md; git ls-files -o --exclude-standard src | xargs wc -l",
+   "tokensDelta": 71719,
+   "usdDelta": 0.0243,
+   "id": "e019",
+   "tMs": 344784
+  },
+  {
+   "etapa": "impl",
+   "tipo": "CMD",
+   "actor": "claude:563fdb83",
+   "summary": "sleep 290; echo listo4",
+   "rol": "build",
+   "command": "sleep 290; echo listo4",
+   "tokensDelta": 71719,
+   "usdDelta": 0.0243,
+   "id": "e020",
+   "tMs": 345942
+  },
+  {
+   "etapa": "revision",
+   "tipo": "TOOL",
+   "actor": "claude:563fdb83",
+   "summary": "Lee cd <repo>/pilotos/03v2-mission-control/rutas/cc-sdd/producto; cat PRD-03v2.md ACEPTACION.md",
+   "rol": "build",
+   "command": "cd <repo>/pilotos/03v2-mission-control/rutas/cc-sdd/producto; cat PRD-03v2.md ACEPTACION.md",
+   "tokensDelta": 71719,
+   "usdDelta": 0.0243,
+   "id": "e021",
+   "tMs": 346821
+  },
+  {
+   "etapa": "revision",
+   "tipo": "CMD",
+   "actor": "claude:563fdb83",
+   "summary": "cd <repo>/pilotos/03v2-mission-control/rutas/cc-sdd/producto/src; for f in App.tsx components/*.tsx ut",
+   "rol": "build",
+   "command": "cd <repo>/pilotos/03v2-mission-control/rutas/cc-sdd/producto/src; for f in App.tsx components/*.tsx utils/*.ts types/*.ts; do echo \"=== $f\"; cat -n $f; done",
+   "tokensDelta": 71719,
+   "usdDelta": 0.0243,
+   "id": "e022",
+   "tMs": 347228
+  },
+  {
+   "etapa": "impl",
+   "tipo": "CMD",
+   "actor": "claude:563fdb83",
+   "summary": "ListAgents",
+   "rol": "build",
+   "tokensDelta": 71719,
+   "usdDelta": 0.0243,
+   "id": "e023",
+   "tMs": 347398
+  },
+  {
+   "etapa": "revision",
+   "tipo": "TOOL",
+   "actor": "claude:563fdb83",
+   "summary": "Lee ~/.claude/projects/-mnt-c-exp-05-innovacion-pilotos-03v2-mission-control-rutas-cc-sdd-producto/563fdb83-7",
+   "rol": "build",
+   "filePath": "~/.claude/projects/-mnt-c-exp-05-innovacion-pilotos-03v2-mission-control-rutas-cc-sdd-producto/563fdb83-753f-4594-8776-790cb74ac837/tool-results/b28kboik2.txt",
+   "tokensDelta": 71719,
+   "usdDelta": 0.0243,
+   "id": "e024",
+   "tMs": 349792
+  },
+  {
+   "etapa": "impl",
+   "tipo": "CMD",
+   "actor": "claude:563fdb83",
+   "summary": "sleep 295; echo listo5",
+   "rol": "build",
+   "command": "sleep 295; echo listo5",
+   "tokensDelta": 71719,
+   "usdDelta": 0.0243,
+   "id": "e025",
+   "tMs": 353867
+  },
+  {
+   "etapa": "revision",
+   "tipo": "TOOL",
+   "actor": "claude:563fdb83",
+   "summary": "Lee cd <repo>/pilotos/03v2-mission-control/rutas/cc-sdd/producto; cat index.html src/index.css vite.co",
+   "rol": "build",
+   "command": "cd <repo>/pilotos/03v2-mission-control/rutas/cc-sdd/producto; cat index.html src/index.css vite.config.ts tailwind.config.js; git status --short public | head",
+   "tokensDelta": 71719,
+   "usdDelta": 0.0243,
+   "id": "e026",
+   "tMs": 372638
+  },
+  {
+   "etapa": "gate",
+   "tipo": "GATE",
+   "actor": "claude:563fdb83",
+   "summary": "npm install",
+   "rol": "build",
+   "command": "sed -i 's/const h = 92;/const h = 110;/' src/components/StagePipeline.tsx\nsed -i 's|const step = Math.max(30, Math.min(72, (SIZE - 60 - (y + 30)) / Math.max(1, rs.length)));|const step = Math.min(72, (SIZE - 60 - (y + 50)) / Math.max(1, rs.length));|; s|const fs = Math.max(18, Math.min(38, step \\* 0",
+   "tokensDelta": 71719,
+   "usdDelta": 0.0243,
+   "id": "e027",
+   "tMs": 388593
+  },
+  {
+   "etapa": "gate",
+   "tipo": "GATE",
+   "actor": "claude:563fdb83",
+   "summary": "npm install",
+   "rol": "build",
+   "command": "sed -i 's/const h = 92;/const h = 110;/' src/components/StagePipeline.tsx\nsed -i 's|const step = Math.max(30, Math.min(72, (SIZE - 60 - (y + 30)) / Math.max(1, rs.length)));|const step = Math.min(72, (SIZE - 60 - (y + 50)) / Math.max(1, rs.length));|; s|const fs = Math.max(18, Math.min(38, step \\* 0",
+   "tokensDelta": 71719,
+   "usdDelta": 0.0243,
+   "id": "e028",
+   "tMs": 392048
+  },
+  {
+   "etapa": "impl",
+   "tipo": "CMD",
+   "actor": "claude:563fdb83",
+   "summary": "sed -i 's/const h = 92;/const h = 110;/' src/components/StagePipeline.tsx && sed -i 's/while (s > 18 \\&\\&/while (s > 10 ",
+   "rol": "build",
+   "command": "sed -i 's/const h = 92;/const h = 110;/' src/components/StagePipeline.tsx && sed -i 's/while (s > 18 \\&\\&/while (s > 10 \\&\\&/' src/utils/receiptCanvas.ts && sed -i 's/^- \\[ \\] /- [x] /' .kiro/specs/03v2-mission-control/tasks.md && grep -n \"const step\\|const fs\" src/utils/receiptCanvas.ts",
+   "tokensDelta": 71719,
+   "usdDelta": 0.0243,
+   "id": "e029",
+   "tMs": 395191
+  },
+  {
+   "etapa": "impl",
+   "tipo": "FILE",
+   "actor": "claude:563fdb83",
+   "summary": "Escribe src/components/StagePipeline.tsx",
+   "rol": "build",
+   "filePath": "src/components/StagePipeline.tsx",
+   "tokensDelta": 71719,
+   "usdDelta": 0.0243,
+   "id": "e030",
+   "tMs": 398050
+  },
+  {
+   "etapa": "impl",
+   "tipo": "FILE",
+   "actor": "claude:563fdb83",
+   "summary": "Escribe src/utils/receiptCanvas.ts",
+   "rol": "build",
+   "filePath": "src/utils/receiptCanvas.ts",
+   "tokensDelta": 71719,
+   "usdDelta": 0.0243,
+   "id": "e031",
+   "tMs": 399371
+  },
+  {
+   "etapa": "impl",
+   "tipo": "FILE",
+   "actor": "claude:563fdb83",
+   "summary": "Escribe src/utils/receiptCanvas.ts",
+   "rol": "build",
+   "filePath": "src/utils/receiptCanvas.ts",
+   "tokensDelta": 71719,
+   "usdDelta": 0.0243,
+   "id": "e032",
+   "tMs": 399936
+  },
+  {
+   "etapa": "gate",
+   "tipo": "GATE",
+   "actor": "claude:563fdb83",
+   "summary": "npm install",
+   "rol": "build",
+   "command": "npm install && npx tsc --noEmit && npm run build",
+   "tokensDelta": 71719,
+   "usdDelta": 0.0243,
+   "id": "e033",
+   "tMs": 402052
+  },
+  {
+   "etapa": "impl",
+   "tipo": "FILE",
+   "actor": "claude:563fdb83",
+   "summary": "Edita archivos con un script Python",
+   "rol": "build",
+   "command": "cd .kiro/specs/03v2-mission-control && python3 -c \"\np='tasks.md';s=open(p).read().replace('- [ ] ','- [x] ');open(p,'w').write(s)\" && grep -c \"\\[x\\]\" tasks.md; cd ../../..; git diff --stat -- public/replays.json; git grep -n localStorage -- src | head",
+   "tokensDelta": 71719,
+   "usdDelta": 0.0243,
+   "id": "e034",
+   "tMs": 402919
+  },
+  {
+   "etapa": "impl",
+   "tipo": "FILE",
+   "actor": "claude:563fdb83",
+   "summary": "Edita archivos con un script Python",
+   "rol": "build",
+   "command": "python3 -c \"\np='.kiro/specs/03v2-mission-control/tasks.md';s=open(p).read().replace('- [ ] ','- [x] ');open(p,'w').write(s)\"; git status --short; git diff --stat -- public/replays.json",
+   "tokensDelta": 71719,
+   "usdDelta": 0.0243,
+   "id": "e035",
+   "tMs": 437756
+  },
+  {
+   "etapa": "explorar",
+   "tipo": "TOOL",
+   "actor": "claude:563fdb83",
+   "summary": "Lee git status --short; git diff --stat -- public/replays.json",
+   "rol": "build",
+   "command": "git status --short; git diff --stat -- public/replays.json",
+   "tokensDelta": 71719,
+   "usdDelta": 0.0243,
+   "id": "e036",
+   "tMs": 440080
+  },
+  {
+   "etapa": "impl",
+   "tipo": "CMD",
+   "actor": "claude:563fdb83",
+   "summary": "git add index.html package-lock.json package.json postcss.config.js tailwind.config.js tsconfig.json vite.config.ts src ",
+   "rol": "build",
+   "command": "git add index.html package-lock.json package.json postcss.config.js tailwind.config.js tsconfig.json vite.config.ts src && git commit -q -m \"feat(03v2-mission-control): implementa Mission Control por fábrica\n\nCubre el PRD completo: motor determinista, reloj, vistas, carga de JSON y recibo PNG; lo ne",
+   "tokensDelta": 71719,
+   "usdDelta": 0.0243,
+   "id": "e037",
+   "tMs": 444531
+  },
+  {
+   "etapa": "evaluador",
+   "tipo": "EVAL",
+   "actor": "evaluador",
+   "summary": "Evalúa candidato 1",
+   "candidato": 1,
+   "id": "e038",
+   "tMs": 2038680
+  },
+  {
+   "etapa": "evaluador",
+   "tipo": "EVAL",
+   "actor": "evaluador",
+   "summary": "Candidato 1: todos los criterios en verde",
+   "candidato": 1,
+   "fallidos": [],
+   "id": "e039",
+   "tMs": 2282680
+  },
+  {
+   "etapa": "evaluador",
+   "tipo": "EVAL",
+   "actor": "evaluador",
+   "summary": "Evalúa candidato 2",
+   "candidato": 2,
+   "id": "e040",
+   "tMs": 2283035
+  },
+  {
+   "etapa": "evaluador",
+   "tipo": "EVAL",
+   "actor": "evaluador",
+   "summary": "Candidato 2: todos los criterios en verde",
+   "candidato": 2,
+   "fallidos": [],
+   "id": "e041",
+   "tMs": 2435235
+  },
+  {
+   "etapa": "visual",
+   "tipo": "WAIT",
+   "actor": "revisor humano",
+   "summary": "Espera revisión visual (0.4 min)",
+   "id": "e042",
+   "tMs": 2461570
+  },
+  {
+   "etapa": "visual",
+   "tipo": "VISUAL",
+   "actor": "revisor humano",
+   "summary": "Revisión visual: PASS",
+   "candidato": 2,
+   "veredicto": "PASS",
+   "id": "e043",
+   "tMs": 2461598
+  }
+ ],
+ "resultado": {
+  "aceptada": true,
+  "curva": [
+   0,
+   0
+  ],
+  "rechazosVisuales": 0,
+  "minutos": 11.0,
+  "usd": 1.16,
+  "tokens": 2971935
+ }
+}

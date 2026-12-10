@@ -1,0 +1,361 @@
+{
+ "schema": "factory-replay/2",
+ "prd": {
+  "id": "03v2-mission-control",
+  "nombre": "AI Factory Mission Control — Cómo trabaja cada fábrica"
+ },
+ "factory": {
+  "id": "openhands",
+  "base": "openhands",
+  "nombre": "OpenHands",
+  "cliente": "claude",
+  "modelo": "sonnet",
+  "etapas": [
+   {
+    "id": "acp",
+    "label": "Conversación ACP",
+    "tipo": "SESSION"
+   },
+   {
+    "id": "explorar",
+    "label": "Agente · explora",
+    "tipo": "TOOL"
+   },
+   {
+    "id": "implementar",
+    "label": "Agente · implementa",
+    "tipo": "FILE"
+   },
+   {
+    "id": "gate",
+    "label": "Agente · gate",
+    "tipo": "GATE"
+   },
+   {
+    "id": "evaluador",
+    "label": "Evaluador independiente",
+    "tipo": "EVAL"
+   },
+   {
+    "id": "visual",
+    "label": "Revisión visual",
+    "tipo": "VISUAL"
+   }
+  ]
+ },
+ "startedAt": "2026-12-03T08:49:48-05:00",
+ "totalDurationMs": 1768176,
+ "events": [
+  {
+   "etapa": "acp",
+   "tipo": "SESSION",
+   "actor": "carril",
+   "summary": "Sesión build (claude, sonnet)",
+   "rol": "build",
+   "tokensDelta": 59413,
+   "usdDelta": 0.08213,
+   "id": "e000",
+   "tMs": 0
+  },
+  {
+   "etapa": "acp",
+   "tipo": "SESSION",
+   "actor": "agent-canvas",
+   "summary": "build: POST /api/conversations (agente claude-agent-acp)",
+   "rol": "build",
+   "tokensDelta": 59413,
+   "usdDelta": 0.08213,
+   "id": "e001",
+   "tMs": 154
+  },
+  {
+   "etapa": "explorar",
+   "tipo": "TOOL",
+   "actor": "claude:b2ace86b",
+   "summary": "Lee 4 archivos o salidas",
+   "rol": "build",
+   "tokensDelta": 59413,
+   "usdDelta": 0.08213,
+   "id": "e002",
+   "tMs": 12673
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:b2ace86b",
+   "summary": "Escribe 12 archivos por bash: package.json, tsconfig.json, vite.config.ts, postcss.config.js…",
+   "rol": "build",
+   "command": "mkdir -p src/types src/utils src/components && \ncat > package.json <<'EOF'\n{\n  \"name\": \"ai-factory-mission-control\",\n  \"private\": true,\n  \"version\": \"2.0.0\",\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"build\": \"vite build\",\n    \"preview\": \"vite preview\"\n  },\n  \"dependencies\": {\n    \"l",
+   "tokensDelta": 59413,
+   "usdDelta": 0.08213,
+   "id": "e003",
+   "tMs": 113101
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:b2ace86b",
+   "summary": "Escribe 5 archivos por bash: src/components/ControlBar.tsx, src/components/AllFactoriesView.tsx, src/components/StagePipeline.tsx, src/components/FactoryView.ts",
+   "rol": "build",
+   "command": "cat > src/components/ControlBar.tsx <<'EOF'\nimport { useRef } from 'react';\nimport { Pause, Play } from 'lucide-react';\nimport { formatClock } from '../utils/replayEngine';\n\nexport type Speed = 1 | 2 | 5 | 10;\nconst SPEEDS: Speed[] = [1, 2, 5, 10];\n\ninterface Props {\n  prds: { id: string; nombre: st",
+   "tokensDelta": 59413,
+   "usdDelta": 0.08213,
+   "id": "e004",
+   "tMs": 161619
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:b2ace86b",
+   "summary": "Escribe src/App.tsx por bash",
+   "rol": "build",
+   "command": "cat > src/App.tsx <<'EOF'\nimport { useCallback, useEffect, useMemo, useRef, useState } from 'react';\nimport type { FactoryReplay } from './types/replay';\nimport ControlBar, { type Speed } from './components/ControlBar';\nimport AllFactoriesView from './components/AllFactoriesView';\nimport FactoryView",
+   "tokensDelta": 59413,
+   "usdDelta": 0.08213,
+   "id": "e005",
+   "tMs": 181564
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:b2ace86b",
+   "summary": "Edita archivos con un script Python",
+   "rol": "build",
+   "command": "python3 - <<'EOF'\np='src/App.tsx'\ns=open(p).read()\na=s.index(\"t = Number.isFinite(n)\")\nb=s.index(\"\\n\",a)\ns=s[:a]+\"t = Number.isFinite(n) ? Math.min(dur, Math.max(0, n)) : 0;\"+s[b:]\nopen(p,'w').write(s)\nEOF\nnpm install >/dev/null 2>&1; npx tsc --noEmit; echo tsc=$?; npm run build 2>&1 | tail -4; git ",
+   "tokensDelta": 59413,
+   "usdDelta": 0.08213,
+   "id": "e006",
+   "tMs": 265950
+  },
+  {
+   "etapa": "evaluador",
+   "tipo": "EVAL",
+   "actor": "evaluador",
+   "summary": "Evalúa candidato 1",
+   "candidato": 1,
+   "id": "e007",
+   "tMs": 321263
+  },
+  {
+   "etapa": "evaluador",
+   "tipo": "EVAL",
+   "actor": "evaluador",
+   "summary": "Candidato 1: fallan AC04, AC05",
+   "candidato": 1,
+   "fallidos": [
+    "AC04",
+    "AC05"
+   ],
+   "id": "e008",
+   "tMs": 1256363
+  },
+  {
+   "etapa": "acp",
+   "tipo": "REPAIR",
+   "actor": "carril",
+   "summary": "Sesión build-2 (claude, sonnet)",
+   "rol": "build-2",
+   "tokensDelta": 61536,
+   "usdDelta": 0.03252,
+   "id": "e009",
+   "tMs": 1256386
+  },
+  {
+   "etapa": "acp",
+   "tipo": "SESSION",
+   "actor": "agent-canvas",
+   "summary": "build-2: POST /api/conversations (agente claude-agent-acp)",
+   "rol": "build-2",
+   "tokensDelta": 61536,
+   "usdDelta": 0.03252,
+   "id": "e010",
+   "tMs": 1256569
+  },
+  {
+   "etapa": "explorar",
+   "tipo": "TOOL",
+   "actor": "claude:aec04cd6",
+   "summary": "Lee 4 archivos o salidas",
+   "rol": "build-2",
+   "tokensDelta": 61536,
+   "usdDelta": 0.03252,
+   "id": "e011",
+   "tMs": 1264595
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "CMD",
+   "actor": "claude:aec04cd6",
+   "summary": "cd <repo>/pilotos/03v2-mission-control/rutas/openhands/producto; python3 -c \"\nimport json;d=json.load(",
+   "rol": "build-2",
+   "command": "cd <repo>/pilotos/03v2-mission-control/rutas/openhands/producto; python3 -c \"\nimport json;d=json.load(open('public/replays.json'))\nprint(type(d),len(d))\nfor r in d: print(r['prd']['id'],r['factory']['id'],r['totalDurationMs'])\"; sed -n 70,82p PRD-03v2.md; git status --short | head",
+   "tokensDelta": 61536,
+   "usdDelta": 0.03252,
+   "id": "e012",
+   "tMs": 1296240
+  },
+  {
+   "etapa": "explorar",
+   "tipo": "TOOL",
+   "actor": "claude:aec04cd6",
+   "summary": "Lee 2 archivos o salidas",
+   "rol": "build-2",
+   "tokensDelta": 61536,
+   "usdDelta": 0.03252,
+   "id": "e013",
+   "tMs": 1310251
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "CMD",
+   "actor": "claude:aec04cd6",
+   "summary": "which chromium chromium-browser google-chrome node; ls ~/.cache/ms-playwright 2>/dev/null; pip list 2>/dev/null | grep -",
+   "rol": "build-2",
+   "command": "which chromium chromium-browser google-chrome node; ls ~/.cache/ms-playwright 2>/dev/null; pip list 2>/dev/null | grep -i -E \"playwright|selenium\"; ls <repo>/pilotos/03v2-mission-control | head",
+   "tokensDelta": 61536,
+   "usdDelta": 0.03252,
+   "id": "e014",
+   "tMs": 1328125
+  },
+  {
+   "etapa": "explorar",
+   "tipo": "TOOL",
+   "actor": "claude:aec04cd6",
+   "summary": "Lee ls ~/.nvm/versions/node/v24.18.0/lib/node_modules; ls ~/.cache/ms-playwright/chromium-1255; python3 -c \"import sys;p",
+   "rol": "build-2",
+   "command": "ls ~/.nvm/versions/node/v24.18.0/lib/node_modules; ls ~/.cache/ms-playwright/chromium-1255; python3 -c \"import sys;print(sys.version)\"; pip3 list 2>/dev/null | head -30",
+   "tokensDelta": 61536,
+   "usdDelta": 0.03252,
+   "id": "e015",
+   "tMs": 1331590
+  },
+  {
+   "etapa": "gate",
+   "tipo": "GATE",
+   "actor": "claude:aec04cd6",
+   "summary": "npx vite",
+   "rol": "build-2",
+   "command": "cd <repo>/pilotos/03v2-mission-control/rutas/openhands/producto; (npx vite preview --port 4173 >/tmp/pv.log 2>&1 &); sleep 4; C=~/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome; timeout 60 $C --headless --no-sandbox --disable-gpu --virtual-time-budget=3000 --dump-dom \"htt",
+   "tokensDelta": 61536,
+   "usdDelta": 0.03252,
+   "id": "e016",
+   "tMs": 1335402
+  },
+  {
+   "etapa": "explorar",
+   "tipo": "TOOL",
+   "actor": "claude:aec04cd6",
+   "summary": "Lee cat /tmp/pv.log | tail -5; C=~/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome; timeout 60 $C --headless --",
+   "rol": "build-2",
+   "command": "cat /tmp/pv.log | tail -5; C=~/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome; timeout 60 $C --headless --no-sandbox --disable-gpu --virtual-time-budget=3000 --dump-dom \"http://localhost:4173/?prd=02-simulador-caos&fabrica=ralph&t=90000&play=0\" 2>&1 | head -c 1500",
+   "tokensDelta": 61536,
+   "usdDelta": 0.03252,
+   "id": "e017",
+   "tMs": 1341623
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:aec04cd6",
+   "summary": "Edita archivos con un script Python",
+   "rol": "build-2",
+   "command": "cd <repo>/pilotos/03v2-mission-control/rutas/openhands/producto; pkill -f \"vite preview\"; python3 - <<'E'\np='src/App.tsx'\ns=open(p).read()\ns=s.replace(\"\"\"  const durationMs = durationOf(bundle, prd, selected ? fabrica : 'todas');\n\"\"\",\"\"\"  const durationMs = durationOf(bundle, prd, ",
+   "tokensDelta": 61536,
+   "usdDelta": 0.03252,
+   "id": "e018",
+   "tMs": 1352047
+  },
+  {
+   "etapa": "gate",
+   "tipo": "GATE",
+   "actor": "claude:aec04cd6",
+   "summary": "npx tsc",
+   "rol": "build-2",
+   "command": "cd <repo>/pilotos/03v2-mission-control/rutas/openhands/producto; grep -c durationRef src/App.tsx; npx tsc --noEmit >/tmp/tsc.log 2>&1; echo tsc=$?; npx vite build >/tmp/b.log 2>&1; echo build=$?; tail -3 /tmp/b.log",
+   "tokensDelta": 61536,
+   "usdDelta": 0.03252,
+   "id": "e019",
+   "tMs": 1354466
+  },
+  {
+   "etapa": "gate",
+   "tipo": "GATE",
+   "actor": "claude:aec04cd6",
+   "summary": "npx tsc",
+   "rol": "build-2",
+   "command": "cd <repo>/pilotos/03v2-mission-control/rutas/openhands/producto; cat > /tmp/patch.py <<'E'\np='src/App.tsx'\ns=open(p).read()\ns=s.replace(\"\"\"  const durationMs = durationOf(bundle, prd, selected ? fabrica : 'todas');\n\"\"\",\"\"\"  const durationMs = durationOf(bundle, prd, selected ? fabr",
+   "tokensDelta": 61536,
+   "usdDelta": 0.03252,
+   "id": "e020",
+   "tMs": 1405620
+  },
+  {
+   "etapa": "evaluador",
+   "tipo": "EVAL",
+   "actor": "evaluador",
+   "summary": "Evalúa candidato 2",
+   "candidato": 2,
+   "id": "e021",
+   "tMs": 1459484
+  },
+  {
+   "etapa": "evaluador",
+   "tipo": "EVAL",
+   "actor": "evaluador",
+   "summary": "Candidato 2: todos los criterios en verde",
+   "candidato": 2,
+   "fallidos": [],
+   "id": "e022",
+   "tMs": 1645784
+  },
+  {
+   "etapa": "evaluador",
+   "tipo": "EVAL",
+   "actor": "evaluador",
+   "summary": "Evalúa candidato 3",
+   "candidato": 3,
+   "id": "e023",
+   "tMs": 1646117
+  },
+  {
+   "etapa": "evaluador",
+   "tipo": "EVAL",
+   "actor": "evaluador",
+   "summary": "Candidato 3: todos los criterios en verde",
+   "candidato": 3,
+   "fallidos": [],
+   "id": "e024",
+   "tMs": 1741717
+  },
+  {
+   "etapa": "visual",
+   "tipo": "WAIT",
+   "actor": "revisor humano",
+   "summary": "Espera revisión visual (0.4 min)",
+   "id": "e025",
+   "tMs": 1767161
+  },
+  {
+   "etapa": "visual",
+   "tipo": "VISUAL",
+   "actor": "revisor humano",
+   "summary": "Revisión visual: PASS",
+   "candidato": 3,
+   "veredicto": "PASS",
+   "id": "e026",
+   "tMs": 1767176
+  }
+ ],
+ "resultado": {
+  "aceptada": true,
+  "curva": [
+   2,
+   0,
+   0
+  ],
+  "rechazosVisuales": 0,
+  "minutos": 8.7,
+  "usd": 0.97,
+  "tokens": 1154330
+ }
+}

@@ -1,0 +1,64 @@
+{
+  "producto": "03v2-mission-control",
+  "metodo": "openspec",
+  "fase": "aceptada",
+  "intento": 2,
+  "candidato": 3,
+  "historial": [
+    {
+      "evento": "construccion",
+      "rol": "build",
+      "codigo": 0,
+      "segundos": 319.9,
+      "cambio_producto": true,
+      "ts": 1796305250.8789907
+    },
+    {
+      "evento": "evaluacion",
+      "candidato": 1,
+      "fallidos": [
+        "AC04",
+        "AC05"
+      ],
+      "segundos": 111.5,
+      "ts": 1796305362.9685922
+    },
+    {
+      "evento": "construccion",
+      "rol": "build-2",
+      "codigo": 0,
+      "segundos": 87.6,
+      "cambio_producto": true,
+      "ts": 1796305450.663546
+    },
+    {
+      "evento": "evaluacion",
+      "candidato": 2,
+      "fallidos": [],
+      "segundos": 140.9,
+      "ts": 1796305592.08725
+    },
+    {
+      "evento": "evaluacion",
+      "candidato": 3,
+      "fallidos": [],
+      "segundos": 91.8,
+      "ts": 1796305684.2523773
+    },
+    {
+      "evento": "espera",
+      "motivo": "revisión visual",
+      "segundos": 21.8,
+      "ts": 1796305706.0431678
+    },
+    {
+      "evento": "revision_visual",
+      "candidato": 3,
+      "veredicto": "VEREDICTO VISUAL: PASS",
+      "ts": 1796305706.053363
+    }
+  ],
+  "inicio": 1796304928.469953,
+  "repeticion_de": 2,
+  "fin": 1796305712.0724711
+}

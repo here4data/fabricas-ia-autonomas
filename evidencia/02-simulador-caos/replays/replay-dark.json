@@ -1,0 +1,443 @@
+{
+ "schema": "factory-replay/2",
+ "prd": {
+  "id": "02-simulador-caos",
+  "nombre": "Simulador de Caos: Datos vs. IA"
+ },
+ "factory": {
+  "id": "dark",
+  "base": "dark",
+  "nombre": "Dark Factory",
+  "cliente": "copilot",
+  "modelo": "claude-sonnet-5.5",
+  "etapas": [
+   {
+    "id": "pipeline",
+    "label": "Pipeline DOT (Dark)",
+    "tipo": "SESSION"
+   },
+   {
+    "id": "explorar",
+    "label": "Worker · explora",
+    "tipo": "TOOL"
+   },
+   {
+    "id": "implementar",
+    "label": "Worker · implementa",
+    "tipo": "FILE"
+   },
+   {
+    "id": "gate",
+    "label": "Worker · gate",
+    "tipo": "GATE"
+   },
+   {
+    "id": "evaluador",
+    "label": "Evaluador independiente",
+    "tipo": "EVAL"
+   },
+   {
+    "id": "visual",
+    "label": "Revisión visual",
+    "tipo": "VISUAL"
+   }
+  ]
+ },
+ "startedAt": "2026-12-02T22:28:54-05:00",
+ "totalDurationMs": 1044505,
+ "events": [
+  {
+   "etapa": "pipeline",
+   "tipo": "SESSION",
+   "actor": "carril",
+   "summary": "Sesión build (copilot, claude-sonnet-5.5)",
+   "rol": "build",
+   "tokensDelta": 15845,
+   "usdDelta": 0.01794,
+   "id": "e000",
+   "tMs": 0
+  },
+  {
+   "etapa": "pipeline",
+   "tipo": "SESSION",
+   "actor": "dark-factory",
+   "summary": "build: run_start",
+   "rol": "build",
+   "tokensDelta": 15845,
+   "usdDelta": 0.01794,
+   "id": "e001",
+   "tMs": 3286
+  },
+  {
+   "etapa": "pipeline",
+   "tipo": "SESSION",
+   "actor": "dark-factory",
+   "summary": "build: node_start start",
+   "rol": "build",
+   "tokensDelta": 15845,
+   "usdDelta": 0.01794,
+   "id": "e002",
+   "tMs": 3292
+  },
+  {
+   "etapa": "pipeline",
+   "tipo": "SESSION",
+   "actor": "dark-factory",
+   "summary": "build: node_complete start",
+   "rol": "build",
+   "tokensDelta": 15845,
+   "usdDelta": 0.01794,
+   "id": "e003",
+   "tMs": 3350
+  },
+  {
+   "etapa": "pipeline",
+   "tipo": "SESSION",
+   "actor": "dark-factory",
+   "summary": "build: node_start worker",
+   "rol": "build",
+   "tokensDelta": 15845,
+   "usdDelta": 0.01794,
+   "id": "e004",
+   "tMs": 3362
+  },
+  {
+   "etapa": "explorar",
+   "tipo": "TOOL",
+   "actor": "copilot:93577ba0",
+   "summary": "Lee 4 archivos o salidas",
+   "rol": "build",
+   "tokensDelta": 15845,
+   "usdDelta": 0.01794,
+   "id": "e005",
+   "tMs": 11828
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "copilot:93577ba0",
+   "summary": "Escribe 15 archivos por bash: package.json, vite.config.ts, postcss.config.js, tailwind.config.js…",
+   "rol": "build",
+   "command": "cd <repo>/pilotos/02-simulador-caos/rutas/dark/producto && mkdir -p src/types src/utils src/components && \ncat > package.json <<'E'\n{\n  \"name\": \"simulador-caos-datos-ia\",\n  \"private\": true,\n  \"version\": \"1.1.0\",\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"build\": \"ts",
+   "tokensDelta": 15845,
+   "usdDelta": 0.01794,
+   "id": "e006",
+   "tMs": 72828
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "copilot:93577ba0",
+   "summary": "Edita archivos con un script Python",
+   "rol": "build",
+   "command": "cd <repo>/pilotos/02-simulador-caos/rutas/dark/producto && python3 - <<'E'\nf='src/utils/chaosEngine.ts'\ns=open(f).read()\ns=s.replace(\"const dir = p.vy >= 0 ? 1 : -1;\\n    p.vy = wave * 2 + dir * 1.2;\",\"const dir = p.y < height / 2 ? -1 : 1;\\n    p.vy = wave * 2 + dir * 2;\")\nopen(f,",
+   "tokensDelta": 15845,
+   "usdDelta": 0.01794,
+   "id": "e007",
+   "tMs": 153741
+  },
+  {
+   "etapa": "pipeline",
+   "tipo": "SESSION",
+   "actor": "dark-factory",
+   "summary": "build: node_complete worker",
+   "rol": "build",
+   "tokensDelta": 15845,
+   "usdDelta": 0.01794,
+   "id": "e008",
+   "tMs": 209360
+  },
+  {
+   "etapa": "pipeline",
+   "tipo": "SESSION",
+   "actor": "dark-factory",
+   "summary": "build: node_start exit",
+   "rol": "build",
+   "tokensDelta": 15845,
+   "usdDelta": 0.01794,
+   "id": "e009",
+   "tMs": 209374
+  },
+  {
+   "etapa": "pipeline",
+   "tipo": "SESSION",
+   "actor": "dark-factory",
+   "summary": "build: node_complete exit",
+   "rol": "build",
+   "tokensDelta": 15845,
+   "usdDelta": 0.01794,
+   "id": "e010",
+   "tMs": 209426
+  },
+  {
+   "etapa": "pipeline",
+   "tipo": "SESSION",
+   "actor": "dark-factory",
+   "summary": "build: run_end",
+   "rol": "build",
+   "tokensDelta": 15845,
+   "usdDelta": 0.01794,
+   "id": "e011",
+   "tMs": 209696
+  },
+  {
+   "etapa": "evaluador",
+   "tipo": "EVAL",
+   "actor": "evaluador",
+   "summary": "Evalúa candidato 1",
+   "candidato": 1,
+   "id": "e012",
+   "tMs": 214945
+  },
+  {
+   "etapa": "evaluador",
+   "tipo": "EVAL",
+   "actor": "evaluador",
+   "summary": "Candidato 1: todos los criterios en verde",
+   "candidato": 1,
+   "fallidos": [],
+   "id": "e013",
+   "tMs": 339145
+  },
+  {
+   "etapa": "evaluador",
+   "tipo": "EVAL",
+   "actor": "evaluador",
+   "summary": "Evalúa candidato 2",
+   "candidato": 2,
+   "id": "e014",
+   "tMs": 339448
+  },
+  {
+   "etapa": "evaluador",
+   "tipo": "EVAL",
+   "actor": "evaluador",
+   "summary": "Candidato 2: todos los criterios en verde",
+   "candidato": 2,
+   "fallidos": [],
+   "id": "e015",
+   "tMs": 547748
+  },
+  {
+   "etapa": "visual",
+   "tipo": "WAIT",
+   "actor": "revisor humano",
+   "summary": "Espera revisión visual (0.5 min)",
+   "id": "e016",
+   "tMs": 576240
+  },
+  {
+   "etapa": "visual",
+   "tipo": "VISUAL",
+   "actor": "revisor humano",
+   "summary": "Revisión visual: FAIL · en móvil (390 px, devicePixelRatio 2) la etiqueta del nodo emisor queda cortada por el borde izquierdo del canvas: se lee \"UENTES DE DATOS\" en lugar de \"FUENTES DE DATOS\". El nodo está en x = 12 %",
+   "candidato": 2,
+   "veredicto": "FAIL",
+   "id": "e017",
+   "tMs": 576251
+  },
+  {
+   "etapa": "pipeline",
+   "tipo": "REPAIR",
+   "actor": "carril",
+   "summary": "Sesión repair-1 (copilot, claude-sonnet-5.5)",
+   "rol": "repair-1",
+   "tokensDelta": 9160,
+   "usdDelta": 0.00417,
+   "id": "e018",
+   "tMs": 576286
+  },
+  {
+   "etapa": "pipeline",
+   "tipo": "SESSION",
+   "actor": "dark-factory",
+   "summary": "repair-1: run_start",
+   "rol": "repair-1",
+   "tokensDelta": 9160,
+   "usdDelta": 0.00417,
+   "id": "e019",
+   "tMs": 578436
+  },
+  {
+   "etapa": "pipeline",
+   "tipo": "SESSION",
+   "actor": "dark-factory",
+   "summary": "repair-1: node_start start",
+   "rol": "repair-1",
+   "tokensDelta": 9160,
+   "usdDelta": 0.00417,
+   "id": "e020",
+   "tMs": 578439
+  },
+  {
+   "etapa": "pipeline",
+   "tipo": "SESSION",
+   "actor": "dark-factory",
+   "summary": "repair-1: node_complete start",
+   "rol": "repair-1",
+   "tokensDelta": 9160,
+   "usdDelta": 0.00417,
+   "id": "e021",
+   "tMs": 578491
+  },
+  {
+   "etapa": "pipeline",
+   "tipo": "SESSION",
+   "actor": "dark-factory",
+   "summary": "repair-1: node_start worker",
+   "rol": "repair-1",
+   "tokensDelta": 9160,
+   "usdDelta": 0.00417,
+   "id": "e022",
+   "tMs": 578505
+  },
+  {
+   "etapa": "explorar",
+   "tipo": "TOOL",
+   "actor": "copilot:0149bb9d",
+   "summary": "Lee 2 archivos o salidas",
+   "rol": "repair-1",
+   "tokensDelta": 9160,
+   "usdDelta": 0.00417,
+   "id": "e023",
+   "tMs": 583599
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "copilot:0149bb9d",
+   "summary": "Escribe src/components/ParticleCanvas.tsx",
+   "rol": "repair-1",
+   "filePath": "src/components/ParticleCanvas.tsx",
+   "tokensDelta": 9160,
+   "usdDelta": 0.00417,
+   "id": "e024",
+   "tMs": 588620
+  },
+  {
+   "etapa": "gate",
+   "tipo": "GATE",
+   "actor": "copilot:0149bb9d",
+   "summary": "npx tsc",
+   "rol": "repair-1",
+   "command": "cat package.json | grep -A8 '\"scripts\"'; npx tsc --noEmit 2>&1 | tail -5; npm run build 2>&1 | tail -5; npm test 2>&1 | tail -8",
+   "tokensDelta": 9160,
+   "usdDelta": 0.00417,
+   "id": "e025",
+   "tMs": 588628
+  },
+  {
+   "etapa": "pipeline",
+   "tipo": "SESSION",
+   "actor": "dark-factory",
+   "summary": "repair-1: node_complete worker",
+   "rol": "repair-1",
+   "tokensDelta": 9160,
+   "usdDelta": 0.00417,
+   "id": "e026",
+   "tMs": 632752
+  },
+  {
+   "etapa": "pipeline",
+   "tipo": "SESSION",
+   "actor": "dark-factory",
+   "summary": "repair-1: node_start exit",
+   "rol": "repair-1",
+   "tokensDelta": 9160,
+   "usdDelta": 0.00417,
+   "id": "e027",
+   "tMs": 632765
+  },
+  {
+   "etapa": "pipeline",
+   "tipo": "SESSION",
+   "actor": "dark-factory",
+   "summary": "repair-1: node_complete exit",
+   "rol": "repair-1",
+   "tokensDelta": 9160,
+   "usdDelta": 0.00417,
+   "id": "e028",
+   "tMs": 632821
+  },
+  {
+   "etapa": "pipeline",
+   "tipo": "SESSION",
+   "actor": "dark-factory",
+   "summary": "repair-1: run_end",
+   "rol": "repair-1",
+   "tokensDelta": 9160,
+   "usdDelta": 0.00417,
+   "id": "e029",
+   "tMs": 633073
+  },
+  {
+   "etapa": "evaluador",
+   "tipo": "EVAL",
+   "actor": "evaluador",
+   "summary": "Evalúa candidato 3",
+   "candidato": 3,
+   "id": "e030",
+   "tMs": 638946
+  },
+  {
+   "etapa": "evaluador",
+   "tipo": "EVAL",
+   "actor": "evaluador",
+   "summary": "Candidato 3: todos los criterios en verde",
+   "candidato": 3,
+   "fallidos": [],
+   "id": "e031",
+   "tMs": 801746
+  },
+  {
+   "etapa": "evaluador",
+   "tipo": "EVAL",
+   "actor": "evaluador",
+   "summary": "Evalúa candidato 4",
+   "candidato": 4,
+   "id": "e032",
+   "tMs": 802098
+  },
+  {
+   "etapa": "evaluador",
+   "tipo": "EVAL",
+   "actor": "evaluador",
+   "summary": "Candidato 4: todos los criterios en verde",
+   "candidato": 4,
+   "fallidos": [],
+   "id": "e033",
+   "tMs": 1026898
+  },
+  {
+   "etapa": "visual",
+   "tipo": "WAIT",
+   "actor": "revisor humano",
+   "summary": "Espera revisión visual (0.3 min)",
+   "id": "e034",
+   "tMs": 1043495
+  },
+  {
+   "etapa": "visual",
+   "tipo": "VISUAL",
+   "actor": "revisor humano",
+   "summary": "Revisión visual: PASS",
+   "candidato": 4,
+   "veredicto": "PASS",
+   "id": "e035",
+   "tMs": 1043505
+  }
+ ],
+ "resultado": {
+  "aceptada": true,
+  "curva": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "rechazosVisuales": 1,
+  "minutos": 4.6,
+  "usd": 0.27,
+  "tokens": 300065
+ }
+}

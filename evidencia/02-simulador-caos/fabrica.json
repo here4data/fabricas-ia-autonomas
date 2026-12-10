@@ -1,0 +1,98 @@
+{
+  "id": "02-simulador-caos",
+  "nombre": "Simulador de Caos: Datos vs. IA",
+  "prd": "PRD-02.md",
+  "contrato": "ACEPTACION.md",
+  "idioma_ui": "español (textos literales del PRD)",
+  "gate": "npm install && npx tsc --noEmit && npm run build",
+  "criterios": [
+    "AC01",
+    "AC02",
+    "AC03",
+    "AC04",
+    "AC05",
+    "AC06",
+    "AC07",
+    "AC08",
+    "AC09"
+  ],
+  "mapa_criterios": {
+    "AC01": "DoD 1: build y tsc strict sin errores",
+    "AC02": "§1-§2: stack, estructura, sin d3/matter-js/three/tsparticles",
+    "AC03": "DoD 2: arranque automático en 85/20/35 con 140 partículas animadas",
+    "AC04": "§4.1: fórmulas exactas y orden de regímenes",
+    "AC05": "DoD 3 y §5: presets instantáneos",
+    "AC06": "§4.2: física (vx, tiradas, evaluación única)",
+    "AC07": "§4.2: canvas nítido con ResizeObserver + devicePixelRatio",
+    "AC08": "DoD 4 y §6: PNG 1080x1080 con valores actuales",
+    "AC09": "§5 estética, sin red ni errores de consola"
+  },
+  "etapas": [
+    {
+      "id": "install",
+      "host": "wsl",
+      "cmd": "npm install --no-audit --no-fund",
+      "timeout": 900,
+      "criterio": "AC01"
+    },
+    {
+      "id": "typecheck",
+      "host": "wsl",
+      "cmd": "npx tsc --noEmit",
+      "timeout": 300,
+      "criterio": "AC01"
+    },
+    {
+      "id": "build",
+      "host": "wsl",
+      "cmd": "npm run build",
+      "timeout": 300,
+      "criterio": "AC01"
+    },
+    {
+      "id": "unit",
+      "host": "windows",
+      "argv": [
+        "-m",
+        "unittest",
+        "discover",
+        "-v",
+        "-s",
+        "tests/unit",
+        "-p",
+        "test_*.py"
+      ],
+      "timeout": 120
+    },
+    {
+      "id": "e2e",
+      "host": "windows",
+      "argv": [
+        "-m",
+        "unittest",
+        "discover",
+        "-v",
+        "-s",
+        "tests/e2e",
+        "-p",
+        "test_*.py"
+      ],
+      "timeout": 2400
+    }
+  ],
+  "pruebas_producto": [
+    "tests"
+  ],
+  "capturas": "screenshots",
+  "claude_bash": [
+    "Bash(npm install:*)",
+    "Bash(npx tsc:*)",
+    "Bash(npm run build:*)",
+    "Bash(npm run:*)",
+    "Bash(ls:*)"
+  ],
+  "html_unico": {
+    "empezar": "preset-caos",
+    "vista": "canvas-particulas"
+  }
+}

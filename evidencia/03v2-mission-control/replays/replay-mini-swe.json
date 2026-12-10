@@ -1,0 +1,263 @@
+{
+ "schema": "factory-replay/2",
+ "prd": {
+  "id": "03v2-mission-control",
+  "nombre": "AI Factory Mission Control — Cómo trabaja cada fábrica"
+ },
+ "factory": {
+  "id": "mini-swe",
+  "base": "mini-swe",
+  "nombre": "mini-SWE-agent",
+  "cliente": "claude",
+  "modelo": "sonnet",
+  "etapas": [
+   {
+    "id": "bucle",
+    "label": "Bucle bash",
+    "tipo": "SESSION"
+   },
+   {
+    "id": "explorar",
+    "label": "Paso · explora",
+    "tipo": "TOOL"
+   },
+   {
+    "id": "implementar",
+    "label": "Paso · escribe",
+    "tipo": "FILE"
+   },
+   {
+    "id": "gate",
+    "label": "Paso · gate",
+    "tipo": "GATE"
+   },
+   {
+    "id": "submit",
+    "label": "Submit",
+    "tipo": "CMD"
+   },
+   {
+    "id": "evaluador",
+    "label": "Evaluador independiente",
+    "tipo": "EVAL"
+   },
+   {
+    "id": "visual",
+    "label": "Revisión visual",
+    "tipo": "VISUAL"
+   }
+  ]
+ },
+ "startedAt": "2026-12-03T09:15:11-05:00",
+ "totalDurationMs": 547908,
+ "events": [
+  {
+   "etapa": "bucle",
+   "tipo": "SESSION",
+   "actor": "carril",
+   "summary": "Sesión build (claude, sonnet)",
+   "rol": "build",
+   "tokensDelta": 16944,
+   "usdDelta": 0.05903,
+   "id": "e000",
+   "tMs": 0
+  },
+  {
+   "etapa": "explorar",
+   "tipo": "TOOL",
+   "actor": "mini:build",
+   "summary": "Lee 2 archivos o salidas",
+   "rol": "build",
+   "tokensDelta": 16944,
+   "usdDelta": 0.05903,
+   "id": "e001",
+   "tMs": 13574
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "CMD",
+   "actor": "mini:build",
+   "summary": "awk '/^## 4\\. Motor/{f=1} /^### 5\\.2/{f=0} f' PRD-03v2.md",
+   "rol": "build",
+   "command": "awk '/^## 4\\. Motor/{f=1} /^### 5\\.2/{f=0} f' PRD-03v2.md",
+   "tokensDelta": 16944,
+   "usdDelta": 0.05903,
+   "id": "e002",
+   "tMs": 24306
+  },
+  {
+   "etapa": "explorar",
+   "tipo": "TOOL",
+   "actor": "mini:build",
+   "summary": "Lee cat ACEPTACION.md",
+   "rol": "build",
+   "command": "cat ACEPTACION.md",
+   "tokensDelta": 16944,
+   "usdDelta": 0.05903,
+   "id": "e003",
+   "tMs": 29555
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "CMD",
+   "actor": "mini:build",
+   "summary": "node -v && npm -v && cat .gitignore && python3 -I - <<'EOF'\nimport json\nd=json.load(open('public/replays.json',encoding=",
+   "rol": "build",
+   "command": "node -v && npm -v && cat .gitignore && python3 -I - <<'EOF'\nimport json\nd=json.load(open('public/replays.json',encoding='utf-8'))\nprint(len(d))\nfor r in d[:24]:\n    print(r['prd']['id'],r['factory']['id'],r['factory']['cliente'],len(r['factory']['etapas']),len(r['events']),r['totalDurationMs'],r['re",
+   "tokensDelta": 16944,
+   "usdDelta": 0.05903,
+   "id": "e004",
+   "tMs": 37099
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "mini:build",
+   "summary": "Escribe 6 archivos por bash: package.json, tsconfig.json, vite.config.ts, postcss.config.js…",
+   "rol": "build",
+   "command": "cat > package.json <<'EOF'\n{\n  \"name\": \"ai-factory-mission-control\",\n  \"private\": true,\n  \"version\": \"2.0.0\",\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"build\": \"vite build\",\n    \"preview\": \"vite preview\"\n  },\n  \"dependencies\": {\n    \"lucide-react\": \"^0.400.0\",\n    \"react\": \"^18.3.1\"",
+   "tokensDelta": 16944,
+   "usdDelta": 0.05903,
+   "id": "e005",
+   "tMs": 50978
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "mini:build",
+   "summary": "Escribe 6 archivos por bash: package.json, tsconfig.json, vite.config.ts, postcss.config.js…",
+   "rol": "build",
+   "command": "cat > package.json <<'EOF'\n{\n  \"name\": \"ai-factory-mission-control\",\n  \"private\": true,\n  \"version\": \"2.0.0\",\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"build\": \"vite build\",\n    \"preview\": \"vite preview\"\n  },\n  \"dependencies\": {\n    \"lucide-react\": \"^0.400.0\",\n    \"react\": \"^18.3.1\"",
+   "tokensDelta": 16944,
+   "usdDelta": 0.05903,
+   "id": "e006",
+   "tMs": 62618
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "mini:build",
+   "summary": "Escribe 4 archivos por bash: src/types/replay.ts, src/utils/replayEngine.ts, b.factory.id, src/utils/validate.ts",
+   "rol": "build",
+   "command": "cat > src/types/replay.ts <<'EOF'\nexport type EventKind = 'SESSION' | 'TOOL' | 'FILE' | 'CMD' | 'GATE' | 'EVAL' | 'VISUAL' | 'REPAIR' | 'WAIT';\nexport interface Stage { id: string; label: string; tipo: EventKind; }\nexport interface ReplayEvent {\n  id: string; tMs: number; etapa: string; actor: strin",
+   "tokensDelta": 16944,
+   "usdDelta": 0.05903,
+   "id": "e007",
+   "tMs": 135368
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "mini:build",
+   "summary": "Escribe 9 archivos por bash: src/utils/validate.ts, src/utils/receiptCanvas.ts, src/index.css, src/main.tsx…",
+   "rol": "build",
+   "command": "cat >> src/utils/validate.ts <<'EOF'\n\nexport function parseLoadedFile(text: string): { replays: FactoryReplay[]; single: boolean } | null {\n  let data: unknown;\n  try { data = JSON.parse(text); } catch { return null; }\n  if (Array.isArray(data)) {\n    return data.length > 0 && data.every(isValidRepl",
+   "tokensDelta": 16944,
+   "usdDelta": 0.05903,
+   "id": "e008",
+   "tMs": 246765
+  },
+  {
+   "etapa": "gate",
+   "tipo": "GATE",
+   "actor": "mini:build",
+   "summary": "npm install",
+   "rol": "build",
+   "command": "(npm install && npx tsc --noEmit && npm run build) > /tmp/gate.log 2>&1; echo \"GATE_EXIT=$?\"; tail -12 /tmp/gate.log; echo ---; ls -R dist; echo ---; git diff --quiet -- public/replays.json && echo \"replays.json sin cambios\"; git status --short public/; grep -c \"import(\" dist/assets/*.js; cat dist/i",
+   "tokensDelta": 16944,
+   "usdDelta": 0.05903,
+   "id": "e009",
+   "tMs": 292655
+  },
+  {
+   "etapa": "explorar",
+   "tipo": "TOOL",
+   "actor": "mini:build",
+   "summary": "Lee echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT",
+   "rol": "build",
+   "command": "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT",
+   "tokensDelta": 16944,
+   "usdDelta": 0.05903,
+   "id": "e010",
+   "tMs": 337834
+  },
+  {
+   "etapa": "submit",
+   "tipo": "CMD",
+   "actor": "mini-swe-agent",
+   "summary": "build: Submitted",
+   "rol": "build",
+   "tokensDelta": 16944,
+   "usdDelta": 0.05903,
+   "id": "e011",
+   "tMs": 337842
+  },
+  {
+   "etapa": "evaluador",
+   "tipo": "EVAL",
+   "actor": "evaluador",
+   "summary": "Evalúa candidato 1",
+   "candidato": 1,
+   "id": "e012",
+   "tMs": 344532
+  },
+  {
+   "etapa": "evaluador",
+   "tipo": "EVAL",
+   "actor": "evaluador",
+   "summary": "Candidato 1: todos los criterios en verde",
+   "candidato": 1,
+   "fallidos": [],
+   "id": "e013",
+   "tMs": 433232
+  },
+  {
+   "etapa": "evaluador",
+   "tipo": "EVAL",
+   "actor": "evaluador",
+   "summary": "Evalúa candidato 2",
+   "candidato": 2,
+   "id": "e014",
+   "tMs": 433581
+  },
+  {
+   "etapa": "evaluador",
+   "tipo": "EVAL",
+   "actor": "evaluador",
+   "summary": "Candidato 2: todos los criterios en verde",
+   "candidato": 2,
+   "fallidos": [],
+   "id": "e015",
+   "tMs": 523681
+  },
+  {
+   "etapa": "visual",
+   "tipo": "WAIT",
+   "actor": "revisor humano",
+   "summary": "Espera revisión visual (0.4 min)",
+   "id": "e016",
+   "tMs": 546899
+  },
+  {
+   "etapa": "visual",
+   "tipo": "VISUAL",
+   "actor": "revisor humano",
+   "summary": "Revisión visual: PASS",
+   "candidato": 2,
+   "veredicto": "PASS",
+   "id": "e017",
+   "tMs": 546908
+  }
+ ],
+ "resultado": {
+  "aceptada": true,
+  "curva": [
+   0,
+   0
+  ],
+  "rechazosVisuales": 0,
+  "minutos": 5.7,
+  "usd": 0.71,
+  "tokens": 203329
+ }
+}

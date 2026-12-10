@@ -1,0 +1,301 @@
+{
+ "schema": "factory-replay/2",
+ "prd": {
+  "id": "02-simulador-caos",
+  "nombre": "Simulador de Caos: Datos vs. IA"
+ },
+ "factory": {
+  "id": "openhands",
+  "base": "openhands",
+  "nombre": "OpenHands",
+  "cliente": "claude",
+  "modelo": "sonnet",
+  "etapas": [
+   {
+    "id": "acp",
+    "label": "Conversación ACP",
+    "tipo": "SESSION"
+   },
+   {
+    "id": "explorar",
+    "label": "Agente · explora",
+    "tipo": "TOOL"
+   },
+   {
+    "id": "implementar",
+    "label": "Agente · implementa",
+    "tipo": "FILE"
+   },
+   {
+    "id": "gate",
+    "label": "Agente · gate",
+    "tipo": "GATE"
+   },
+   {
+    "id": "evaluador",
+    "label": "Evaluador independiente",
+    "tipo": "EVAL"
+   },
+   {
+    "id": "visual",
+    "label": "Revisión visual",
+    "tipo": "VISUAL"
+   }
+  ]
+ },
+ "startedAt": "2026-12-02T23:02:16-05:00",
+ "totalDurationMs": 995040,
+ "events": [
+  {
+   "etapa": "acp",
+   "tipo": "SESSION",
+   "actor": "carril",
+   "summary": "Sesión build (claude, sonnet)",
+   "rol": "build",
+   "tokensDelta": 47099,
+   "usdDelta": 0.0609,
+   "id": "e000",
+   "tMs": 0
+  },
+  {
+   "etapa": "acp",
+   "tipo": "SESSION",
+   "actor": "agent-canvas",
+   "summary": "build: POST /api/conversations (agente claude-agent-acp)",
+   "rol": "build",
+   "tokensDelta": 47099,
+   "usdDelta": 0.0609,
+   "id": "e001",
+   "tMs": 126
+  },
+  {
+   "etapa": "explorar",
+   "tipo": "TOOL",
+   "actor": "claude:c4ff1c83",
+   "summary": "Lee 4 archivos o salidas",
+   "rol": "build",
+   "tokensDelta": 47099,
+   "usdDelta": 0.0609,
+   "id": "e002",
+   "tMs": 20249
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:c4ff1c83",
+   "summary": "Escribe 10 archivos por bash: package.json, vite.config.ts, postcss.config.js, tailwind.config.js…",
+   "rol": "build",
+   "command": "mkdir -p src/types src/utils src/components\ncat > package.json <<'E'\n{\n  \"name\": \"simulador-caos-datos-ia\",\n  \"private\": true,\n  \"version\": \"1.1.0\",\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"build\": \"vite build\",\n    \"preview\": \"vite preview\"\n  },\n  \"dependencies\": {\n    \"lucide-rea",
+   "tokensDelta": 47099,
+   "usdDelta": 0.0609,
+   "id": "e003",
+   "tMs": 55939
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:c4ff1c83",
+   "summary": "Escribe 5 archivos por bash: src/components/ParticleCanvas.tsx, src/components/LiveMetricsBar.tsx, src/components/ControlPanel.tsx, src/App.tsx…",
+   "rol": "build",
+   "command": "cat > src/components/ParticleCanvas.tsx <<'E'\nimport { useEffect, useRef } from \"react\";\nimport type { LiveKPIs, Particle, SimulationParams } from \"../types/simulation\";\nimport {\n  BARRIER_X,\n  SOURCE_X,\n  TARGET_X,\n  createParticles,\n  stepParticle,\n} from \"../utils/chaosEngine\";\n\ninterface Props {",
+   "tokensDelta": 47099,
+   "usdDelta": 0.0609,
+   "id": "e004",
+   "tMs": 90810
+  },
+  {
+   "etapa": "evaluador",
+   "tipo": "EVAL",
+   "actor": "evaluador",
+   "summary": "Evalúa candidato 1",
+   "candidato": 1,
+   "id": "e005",
+   "tMs": 162955
+  },
+  {
+   "etapa": "evaluador",
+   "tipo": "EVAL",
+   "actor": "evaluador",
+   "summary": "Candidato 1: todos los criterios en verde",
+   "candidato": 1,
+   "fallidos": [],
+   "id": "e006",
+   "tMs": 269755
+  },
+  {
+   "etapa": "evaluador",
+   "tipo": "EVAL",
+   "actor": "evaluador",
+   "summary": "Evalúa candidato 2",
+   "candidato": 2,
+   "id": "e007",
+   "tMs": 270138
+  },
+  {
+   "etapa": "evaluador",
+   "tipo": "EVAL",
+   "actor": "evaluador",
+   "summary": "Candidato 2: todos los criterios en verde",
+   "candidato": 2,
+   "fallidos": [],
+   "id": "e008",
+   "tMs": 380738
+  },
+  {
+   "etapa": "visual",
+   "tipo": "WAIT",
+   "actor": "revisor humano",
+   "summary": "Espera revisión visual (0.6 min)",
+   "id": "e009",
+   "tMs": 415212
+  },
+  {
+   "etapa": "visual",
+   "tipo": "VISUAL",
+   "actor": "revisor humano",
+   "summary": "Revisión visual: FAIL · en móvil (390 px, devicePixelRatio 2) la etiqueta de la barrera dice \"GOBERNANZA Y ARQUITECTURA\"; el PRD §4.2 la fija literal como \"CAPA DE GOBERNANZA Y ARQUITECTURA\". Debe mostrarse el texto comp",
+   "candidato": 2,
+   "veredicto": "FAIL",
+   "id": "e010",
+   "tMs": 415223
+  },
+  {
+   "etapa": "acp",
+   "tipo": "REPAIR",
+   "actor": "carril",
+   "summary": "Sesión build-2 (claude, sonnet)",
+   "rol": "build-2",
+   "tokensDelta": 37534,
+   "usdDelta": 0.01069,
+   "id": "e011",
+   "tMs": 415267
+  },
+  {
+   "etapa": "acp",
+   "tipo": "SESSION",
+   "actor": "agent-canvas",
+   "summary": "build-2: POST /api/conversations (agente claude-agent-acp)",
+   "rol": "build-2",
+   "tokensDelta": 37534,
+   "usdDelta": 0.01069,
+   "id": "e012",
+   "tMs": 415423
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "CMD",
+   "actor": "claude:05378646",
+   "summary": "git grep -n -i \"GOBERNANZA\" -- . ':!*.md' ; ls; cat package.json | head -30; ls src",
+   "rol": "build-2",
+   "command": "git grep -n -i \"GOBERNANZA\" -- . ':!*.md' ; ls; cat package.json | head -30; ls src",
+   "tokensDelta": 37534,
+   "usdDelta": 0.01069,
+   "id": "e013",
+   "tMs": 421372
+  },
+  {
+   "etapa": "explorar",
+   "tipo": "TOOL",
+   "actor": "claude:05378646",
+   "summary": "Lee 2 archivos o salidas",
+   "rol": "build-2",
+   "tokensDelta": 37534,
+   "usdDelta": 0.01069,
+   "id": "e014",
+   "tMs": 423421
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:05378646",
+   "summary": "Edita archivos con un script Python",
+   "rol": "build-2",
+   "command": "python3 - <<'E'\nf='src/components/ParticleCanvas.tsx'\ns=open(f).read()\nold='''      ctx.fillText(small ? \"GOBERNANZA Y ARQUITECTURA\" : \"CAPA DE GOBERNANZA Y ARQUITECTURA\", bx, height * 0.05 + 4);'''\nnew='''      const barrierLabel = \"CAPA DE GOBERNANZA Y ARQUITECTURA\";\n      ctx.save();\n      let fs",
+   "tokensDelta": 37534,
+   "usdDelta": 0.01069,
+   "id": "e015",
+   "tMs": 429978
+  },
+  {
+   "etapa": "explorar",
+   "tipo": "TOOL",
+   "actor": "claude:05378646",
+   "summary": "Lee grep -rn \"BARRIER_X =\" src",
+   "rol": "build-2",
+   "command": "grep -rn \"BARRIER_X =\" src",
+   "tokensDelta": 37534,
+   "usdDelta": 0.01069,
+   "id": "e016",
+   "tMs": 461060
+  },
+  {
+   "etapa": "evaluador",
+   "tipo": "EVAL",
+   "actor": "evaluador",
+   "summary": "Evalúa candidato 3",
+   "candidato": 3,
+   "id": "e017",
+   "tMs": 477155
+  },
+  {
+   "etapa": "evaluador",
+   "tipo": "EVAL",
+   "actor": "evaluador",
+   "summary": "Candidato 3: todos los criterios en verde",
+   "candidato": 3,
+   "fallidos": [],
+   "id": "e018",
+   "tMs": 727355
+  },
+  {
+   "etapa": "evaluador",
+   "tipo": "EVAL",
+   "actor": "evaluador",
+   "summary": "Evalúa candidato 4",
+   "candidato": 4,
+   "id": "e019",
+   "tMs": 727720
+  },
+  {
+   "etapa": "evaluador",
+   "tipo": "EVAL",
+   "actor": "evaluador",
+   "summary": "Candidato 4: todos los criterios en verde",
+   "candidato": 4,
+   "fallidos": [],
+   "id": "e020",
+   "tMs": 973620
+  },
+  {
+   "etapa": "visual",
+   "tipo": "WAIT",
+   "actor": "revisor humano",
+   "summary": "Espera revisión visual (0.3 min)",
+   "id": "e021",
+   "tMs": 994031
+  },
+  {
+   "etapa": "visual",
+   "tipo": "VISUAL",
+   "actor": "revisor humano",
+   "summary": "Revisión visual: PASS",
+   "candidato": 4,
+   "veredicto": "PASS",
+   "id": "e022",
+   "tMs": 994040
+  }
+ ],
+ "resultado": {
+  "aceptada": true,
+  "curva": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "rechazosVisuales": 1,
+  "minutos": 3.7,
+  "usd": 0.37,
+  "tokens": 460695
+ }
+}

@@ -1,0 +1,203 @@
+{
+ "schema": "factory-replay/2",
+ "prd": {
+  "id": "02-simulador-caos",
+  "nombre": "Simulador de Caos: Datos vs. IA"
+ },
+ "factory": {
+  "id": "mini-swe",
+  "base": "mini-swe",
+  "nombre": "mini-SWE-agent",
+  "cliente": "claude",
+  "modelo": "sonnet",
+  "etapas": [
+   {
+    "id": "bucle",
+    "label": "Bucle bash",
+    "tipo": "SESSION"
+   },
+   {
+    "id": "explorar",
+    "label": "Paso · explora",
+    "tipo": "TOOL"
+   },
+   {
+    "id": "implementar",
+    "label": "Paso · escribe",
+    "tipo": "FILE"
+   },
+   {
+    "id": "gate",
+    "label": "Paso · gate",
+    "tipo": "GATE"
+   },
+   {
+    "id": "submit",
+    "label": "Submit",
+    "tipo": "CMD"
+   },
+   {
+    "id": "evaluador",
+    "label": "Evaluador independiente",
+    "tipo": "EVAL"
+   },
+   {
+    "id": "visual",
+    "label": "Revisión visual",
+    "tipo": "VISUAL"
+   }
+  ]
+ },
+ "startedAt": "2026-12-02T23:08:41-05:00",
+ "totalDurationMs": 689790,
+ "events": [
+  {
+   "etapa": "bucle",
+   "tipo": "SESSION",
+   "actor": "carril",
+   "summary": "Sesión build (claude, sonnet)",
+   "rol": "build",
+   "tokensDelta": 15430,
+   "usdDelta": 0.05479,
+   "id": "e000",
+   "tMs": 0
+  },
+  {
+   "etapa": "explorar",
+   "tipo": "TOOL",
+   "actor": "mini:build",
+   "summary": "Lee 2 archivos o salidas",
+   "rol": "build",
+   "tokensDelta": 15430,
+   "usdDelta": 0.05479,
+   "id": "e001",
+   "tMs": 11940
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "mini:build",
+   "summary": "Escribe 16 archivos por bash: package.json, vite.config.ts, postcss.config.js, tailwind.config.js…",
+   "rol": "build",
+   "command": "cd <repo>/pilotos/02-simulador-caos/rutas/mini-swe/producto && mkdir -p src/types src/utils src/components && cat .gitignore && cat > package.json <<'EOF'\n{\n  \"name\": \"simulador-caos-datos-ia\",\n  \"private\": true,\n  \"version\": \"1.1.0\",\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"",
+   "tokensDelta": 15430,
+   "usdDelta": 0.05479,
+   "id": "e002",
+   "tMs": 101038
+  },
+  {
+   "etapa": "gate",
+   "tipo": "GATE",
+   "actor": "mini:build",
+   "summary": "npm install",
+   "rol": "build",
+   "command": "cd <repo>/pilotos/02-simulador-caos/rutas/mini-swe/producto && (npm install 2>&1 | tail -3; echo \"install rc=${PIPESTATUS[0]}\"; npx tsc --noEmit; echo \"tsc rc=$?\"; npm run build 2>&1 | tail -8; echo \"build rc=${PIPESTATUS[0]}\") && git status --short",
+   "tokensDelta": 15430,
+   "usdDelta": 0.05479,
+   "id": "e003",
+   "tMs": 184716
+  },
+  {
+   "etapa": "gate",
+   "tipo": "GATE",
+   "actor": "mini:build",
+   "summary": "npm install",
+   "rol": "build",
+   "command": "cd <repo>/pilotos/02-simulador-caos/rutas/mini-swe/producto && bash -c 'npm install > /tmp/gate_install.log 2>&1; echo \"install rc=$?\"; npx tsc --noEmit > /tmp/gate_tsc.log 2>&1; echo \"tsc rc=$?\"; npm run build > /tmp/gate_build.log 2>&1; echo \"build rc=$?\"; tail -8 /tmp/gate_build",
+   "tokensDelta": 15430,
+   "usdDelta": 0.05479,
+   "id": "e004",
+   "tMs": 192408
+  },
+  {
+   "etapa": "explorar",
+   "tipo": "TOOL",
+   "actor": "mini:build",
+   "summary": "Lee echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT",
+   "rol": "build",
+   "command": "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT",
+   "tokensDelta": 15430,
+   "usdDelta": 0.05479,
+   "id": "e005",
+   "tMs": 234005
+  },
+  {
+   "etapa": "submit",
+   "tipo": "CMD",
+   "actor": "mini-swe-agent",
+   "summary": "build: Submitted",
+   "rol": "build",
+   "tokensDelta": 15430,
+   "usdDelta": 0.05479,
+   "id": "e006",
+   "tMs": 234011
+  },
+  {
+   "etapa": "evaluador",
+   "tipo": "EVAL",
+   "actor": "evaluador",
+   "summary": "Evalúa candidato 1",
+   "candidato": 1,
+   "id": "e007",
+   "tMs": 239773
+  },
+  {
+   "etapa": "evaluador",
+   "tipo": "EVAL",
+   "actor": "evaluador",
+   "summary": "Candidato 1: todos los criterios en verde",
+   "candidato": 1,
+   "fallidos": [],
+   "id": "e008",
+   "tMs": 510073
+  },
+  {
+   "etapa": "evaluador",
+   "tipo": "EVAL",
+   "actor": "evaluador",
+   "summary": "Evalúa candidato 2",
+   "candidato": 2,
+   "id": "e009",
+   "tMs": 510380
+  },
+  {
+   "etapa": "evaluador",
+   "tipo": "EVAL",
+   "actor": "evaluador",
+   "summary": "Candidato 2: todos los criterios en verde",
+   "candidato": 2,
+   "fallidos": [],
+   "id": "e010",
+   "tMs": 663880
+  },
+  {
+   "etapa": "visual",
+   "tipo": "WAIT",
+   "actor": "revisor humano",
+   "summary": "Espera revisión visual (0.4 min)",
+   "id": "e011",
+   "tMs": 688782
+  },
+  {
+   "etapa": "visual",
+   "tipo": "VISUAL",
+   "actor": "revisor humano",
+   "summary": "Revisión visual: PASS",
+   "candidato": 2,
+   "veredicto": "PASS",
+   "id": "e012",
+   "tMs": 688790
+  }
+ ],
+ "resultado": {
+  "aceptada": true,
+  "curva": [
+   0,
+   0
+  ],
+  "rechazosVisuales": 0,
+  "minutos": 4.0,
+  "usd": 0.38,
+  "tokens": 108012
+ }
+}

@@ -1,0 +1,204 @@
+:root {
+  color-scheme: dark;
+  font-family: system-ui, sans-serif;
+  color: #f6f1df;
+  background: #0b1322;
+  font-synthesis: none;
+  --espuma: #86f1d2;
+  --tenue: #a4bbcb;
+  --linea: #304758;
+  --mono: ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at 70% 0%, #172b3b, transparent 65%);
+  min-height: 100vh;
+}
+
+.pagina {
+  width: min(1100px, calc(100% - 64px));
+  margin-inline: auto;
+  padding-bottom: 32px;
+}
+
+.cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-block: 25px 20px;
+  border-bottom: 1px solid var(--linea);
+  font: 600 12px/1.3 var(--mono);
+  letter-spacing: 0.12em;
+}
+
+.firma { display: flex; align-items: center; gap: 12px; }
+.edicion { color: var(--tenue); }
+.edicion span { color: #b9b8f4; margin-right: 5px; }
+
+.baliza {
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  border: 1px solid var(--espuma);
+  transform: rotate(45deg);
+  position: relative;
+}
+
+.baliza::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  background: var(--espuma);
+  box-shadow: 0 0 9px #86f1d280;
+}
+
+.portada { padding-block: 28px 25px; }
+
+.rotulo {
+  margin: 0 0 5px;
+  color: var(--espuma);
+  font: 700 12px/1.4 var(--mono);
+  letter-spacing: 0.23em;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(42px, 6.4vw, 92px);
+  line-height: 1.02;
+  letter-spacing: -0.07em;
+}
+
+h1::after { content: "." / ""; color: var(--espuma); }
+.bajada { margin: 10px 0 0; color: var(--tenue); font-size: 15px; }
+
+.escena {
+  position: relative;
+  background: #12283a;
+  border-radius: 12px 12px 0 0;
+  overflow: hidden;
+}
+
+.escena::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid #85aaba44;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 1;
+  touch-action: none;
+  cursor: pointer;
+}
+
+.velo {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 10px 16px;
+  pointer-events: none;
+}
+
+.mensaje {
+  max-width: 100%;
+  padding: 11px 22px;
+  text-align: center;
+  background: #0b1322f0;
+  border: 1px solid #6fb6aa;
+  border-radius: 8px;
+  box-shadow: 0 5px 25px #0b13226e;
+}
+
+.mensaje h2 {
+  margin: 0;
+  font-size: clamp(14px, 2.4vw, 24px);
+  letter-spacing: -0.02em;
+}
+
+.mensaje p {
+  margin: 5px 0 0;
+  color: var(--espuma);
+  font: 600 13px/1.4 var(--mono);
+}
+
+.panel {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  background: #101f2d;
+  border: 1px solid var(--linea);
+  border-top: 0;
+  border-radius: 0 0 12px 12px;
+}
+
+.marcador { display: flex; }
+
+.dato {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  min-width: 132px;
+  padding: 10px 20px;
+  border-right: 1px solid var(--linea);
+}
+
+.dato span {
+  text-transform: uppercase;
+  color: var(--tenue);
+  font: 600 11px/1.4 var(--mono);
+  letter-spacing: 0.15em;
+}
+
+.dato strong { font: 700 27px/1 var(--mono); overflow-wrap: anywhere; }
+.dato:first-child strong { color: var(--espuma); }
+.acciones { display: flex; gap: 8px; padding: 12px; }
+
+button {
+  border: 1px solid #507085;
+  border-radius: 6px;
+  background: #1c3446;
+  color: #f6f1df;
+  padding: 10px 16px;
+  font: 600 14px/1.4 system-ui, sans-serif;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+button:hover:enabled { background: #28485d; }
+button.primario { background: var(--espuma); border-color: var(--espuma); color: #10232c; }
+button.primario:hover:enabled { background: #adffe8; }
+button:focus-visible { outline: 2px solid #b9b8f4; outline-offset: 3px; }
+button:disabled { background: #142533; color: #9ab0be; border-color: var(--linea); cursor: default; }
+
+.controles, .error {
+  margin: 14px 0 0;
+  color: var(--tenue);
+  font: 13px/1.5 var(--mono);
+}
+
+.error { color: #ffa88b; }
+
+@media (max-width: 680px) {
+  .pagina { width: 100%; }
+  .cabecera, .portada, .controles, .error { margin-inline: 16px; }
+  .cabecera { padding-block: 18px 14px; font-size: 10px; }
+  .portada { padding-block: 24px 21px; }
+  .escena { border-radius: 0; }
+  .panel { display: block; border-inline: 0; border-radius: 0; }
+  .dato { flex: 1; min-width: 0; padding-inline: 16px; }
+  .dato:last-child { border-right: 0; }
+  .acciones { flex-direction: column; border-top: 1px solid var(--linea); }
+  .acciones button { width: 100%; }
+  .controles { font-size: 11px; }
+}

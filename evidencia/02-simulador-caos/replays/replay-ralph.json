@@ -1,0 +1,611 @@
+{
+ "schema": "factory-replay/2",
+ "prd": {
+  "id": "02-simulador-caos",
+  "nombre": "Simulador de Caos: Datos vs. IA"
+ },
+ "factory": {
+  "id": "ralph",
+  "base": "ralph",
+  "nombre": "Ralph",
+  "cliente": "claude",
+  "modelo": "sonnet",
+  "etapas": [
+   {
+    "id": "prd",
+    "label": "prd.json",
+    "tipo": "FILE"
+   },
+   {
+    "id": "iteracion",
+    "label": "Iteración ralph.sh",
+    "tipo": "SESSION"
+   },
+   {
+    "id": "explorar",
+    "label": "Explora",
+    "tipo": "TOOL"
+   },
+   {
+    "id": "implementar",
+    "label": "Implementa",
+    "tipo": "FILE"
+   },
+   {
+    "id": "gate",
+    "label": "gate",
+    "tipo": "GATE"
+   },
+   {
+    "id": "progreso",
+    "label": "progress.txt + commit",
+    "tipo": "FILE"
+   },
+   {
+    "id": "evaluador",
+    "label": "Evaluador independiente",
+    "tipo": "EVAL"
+   },
+   {
+    "id": "visual",
+    "label": "Revisión visual",
+    "tipo": "VISUAL"
+   }
+  ]
+ },
+ "startedAt": "2026-12-02T22:53:15-05:00",
+ "totalDurationMs": 1212164,
+ "events": [
+  {
+   "etapa": "prd",
+   "tipo": "SESSION",
+   "actor": "carril",
+   "summary": "Sesión build (claude, sonnet)",
+   "rol": "build",
+   "tokensDelta": 26440,
+   "usdDelta": 0.01483,
+   "id": "e000",
+   "tMs": 0
+  },
+  {
+   "etapa": "iteracion",
+   "tipo": "SESSION",
+   "actor": "ralph.sh",
+   "summary": "build: ralph.sh --tool claude 3 · iteración 1",
+   "rol": "build",
+   "tokensDelta": 26440,
+   "usdDelta": 0.01483,
+   "id": "e001",
+   "tMs": 242
+  },
+  {
+   "etapa": "explorar",
+   "tipo": "TOOL",
+   "actor": "claude:f88254e5",
+   "summary": "Lee 4 archivos o salidas",
+   "rol": "build",
+   "tokensDelta": 26440,
+   "usdDelta": 0.01483,
+   "id": "e002",
+   "tMs": 3523
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:f88254e5",
+   "summary": "Escribe 10 archivos por bash: package.json, vite.config.ts, postcss.config.js, tailwind.config.js…",
+   "rol": "build",
+   "command": "mkdir -p src/types src/utils src/components\ncat > package.json <<'E'\n{\n  \"name\": \"simulador-caos-datos-ia\",\n  \"private\": true,\n  \"version\": \"1.1.0\",\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"build\": \"tsc --noEmit && vite build\",\n    \"preview\": \"vite preview\"\n  },\n  \"dependencies\": {",
+   "tokensDelta": 26440,
+   "usdDelta": 0.01483,
+   "id": "e003",
+   "tMs": 32664
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:f88254e5",
+   "summary": "Escribe package.json",
+   "rol": "build",
+   "filePath": "package.json",
+   "tokensDelta": 26440,
+   "usdDelta": 0.01483,
+   "id": "e004",
+   "tMs": 36849
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:f88254e5",
+   "summary": "Escribe vite.config.ts",
+   "rol": "build",
+   "filePath": "vite.config.ts",
+   "tokensDelta": 26440,
+   "usdDelta": 0.01483,
+   "id": "e005",
+   "tMs": 37644
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:f88254e5",
+   "summary": "Escribe postcss.config.js",
+   "rol": "build",
+   "filePath": "postcss.config.js",
+   "tokensDelta": 26440,
+   "usdDelta": 0.01483,
+   "id": "e006",
+   "tMs": 38193
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:f88254e5",
+   "summary": "Escribe tailwind.config.js",
+   "rol": "build",
+   "filePath": "tailwind.config.js",
+   "tokensDelta": 26440,
+   "usdDelta": 0.01483,
+   "id": "e007",
+   "tMs": 38994
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:f88254e5",
+   "summary": "Escribe tsconfig.json",
+   "rol": "build",
+   "filePath": "tsconfig.json",
+   "tokensDelta": 26440,
+   "usdDelta": 0.01483,
+   "id": "e008",
+   "tMs": 40301
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:f88254e5",
+   "summary": "Escribe index.html",
+   "rol": "build",
+   "filePath": "index.html",
+   "tokensDelta": 26440,
+   "usdDelta": 0.01483,
+   "id": "e009",
+   "tMs": 41514
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:f88254e5",
+   "summary": "Escribe src/main.tsx",
+   "rol": "build",
+   "filePath": "src/main.tsx",
+   "tokensDelta": 26440,
+   "usdDelta": 0.01483,
+   "id": "e010",
+   "tMs": 42454
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:f88254e5",
+   "summary": "Escribe src/index.css",
+   "rol": "build",
+   "filePath": "src/index.css",
+   "tokensDelta": 26440,
+   "usdDelta": 0.01483,
+   "id": "e011",
+   "tMs": 44301
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:f88254e5",
+   "summary": "Escribe src/types/simulation.ts",
+   "rol": "build",
+   "filePath": "src/types/simulation.ts",
+   "tokensDelta": 26440,
+   "usdDelta": 0.01483,
+   "id": "e012",
+   "tMs": 45898
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:f88254e5",
+   "summary": "Escribe src/utils/chaosEngine.ts",
+   "rol": "build",
+   "filePath": "src/utils/chaosEngine.ts",
+   "tokensDelta": 26440,
+   "usdDelta": 0.01483,
+   "id": "e013",
+   "tMs": 56109
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:f88254e5",
+   "summary": "Escribe src/components/ParticleCanvas.tsx",
+   "rol": "build",
+   "filePath": "src/components/ParticleCanvas.tsx",
+   "tokensDelta": 26440,
+   "usdDelta": 0.01483,
+   "id": "e014",
+   "tMs": 76134
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:f88254e5",
+   "summary": "Escribe src/components/ControlPanel.tsx",
+   "rol": "build",
+   "filePath": "src/components/ControlPanel.tsx",
+   "tokensDelta": 26440,
+   "usdDelta": 0.01483,
+   "id": "e015",
+   "tMs": 81010
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:f88254e5",
+   "summary": "Escribe src/components/LiveMetricsBar.tsx",
+   "rol": "build",
+   "filePath": "src/components/LiveMetricsBar.tsx",
+   "tokensDelta": 26440,
+   "usdDelta": 0.01483,
+   "id": "e016",
+   "tMs": 83999
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:f88254e5",
+   "summary": "Escribe src/App.tsx",
+   "rol": "build",
+   "filePath": "src/App.tsx",
+   "tokensDelta": 26440,
+   "usdDelta": 0.01483,
+   "id": "e017",
+   "tMs": 87390
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:f88254e5",
+   "summary": "Escribe src/utils/exportReportPng.ts",
+   "rol": "build",
+   "filePath": "src/utils/exportReportPng.ts",
+   "tokensDelta": 26440,
+   "usdDelta": 0.01483,
+   "id": "e018",
+   "tMs": 96048
+  },
+  {
+   "etapa": "gate",
+   "tipo": "GATE",
+   "actor": "claude:f88254e5",
+   "summary": "npm install",
+   "rol": "build",
+   "command": "cat .gitignore; (npm install && npx tsc --noEmit && npm run build) > /tmp/gate.log 2>&1; echo exit=$?; tail -25 /tmp/gate.log",
+   "tokensDelta": 26440,
+   "usdDelta": 0.01483,
+   "id": "e019",
+   "tMs": 98874
+  },
+  {
+   "etapa": "gate",
+   "tipo": "GATE",
+   "actor": "claude:f88254e5",
+   "summary": "npm install",
+   "rol": "build",
+   "command": "npm install > /tmp/gate.log 2>&1 && npx tsc --noEmit >> /tmp/gate.log 2>&1 && npm run build >> /tmp/gate.log 2>&1; echo exit=$?; tail -25 /tmp/gate.log; cat .gitignore",
+   "tokensDelta": 26440,
+   "usdDelta": 0.01483,
+   "id": "e020",
+   "tMs": 100747
+  },
+  {
+   "etapa": "gate",
+   "tipo": "GATE",
+   "actor": "claude:f88254e5",
+   "summary": "npm install",
+   "rol": "build",
+   "command": "npm install && npx tsc --noEmit && npm run build",
+   "tokensDelta": 26440,
+   "usdDelta": 0.01483,
+   "id": "e021",
+   "tMs": 102579
+  },
+  {
+   "etapa": "progreso",
+   "tipo": "FILE",
+   "actor": "claude:f88254e5",
+   "summary": "Escribe scripts/ralph/progress.txt por bash",
+   "rol": "build",
+   "command": "cat .gitignore; git status --short | head; sed -i 's/\"passes\": false/\"passes\": true/' scripts/ralph/prd.json\nprintf '\\n## US-001\\nImplementado PRD-02 completo (engine, canvas, panel, KPIs, export PNG, data-testid de ACEPTACION.md).\\nGate: npm install && npx tsc --noEmit && npm run build -> exit 0 (v",
+   "tokensDelta": 26440,
+   "usdDelta": 0.01483,
+   "id": "e022",
+   "tMs": 173253
+  },
+  {
+   "etapa": "progreso",
+   "tipo": "CMD",
+   "actor": "claude:f88254e5",
+   "summary": "ent evaluator can observe it.\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" && git log --oneline | head -2",
+   "rol": "build",
+   "command": "git add index.html package-lock.json package.json postcss.config.js tailwind.config.js tsconfig.json vite.config.ts src scripts/ralph/prd.json scripts/ralph/progress.txt && git commit -q -m \"Implement chaos simulator per PRD-02\n\nFull SPA with the deterministic engine, canvas particle simulation, con",
+   "tokensDelta": 26440,
+   "usdDelta": 0.01483,
+   "id": "e023",
+   "tMs": 176410
+  },
+  {
+   "etapa": "evaluador",
+   "tipo": "EVAL",
+   "actor": "evaluador",
+   "summary": "Evalúa candidato 1",
+   "candidato": 1,
+   "id": "e024",
+   "tMs": 188419
+  },
+  {
+   "etapa": "evaluador",
+   "tipo": "EVAL",
+   "actor": "evaluador",
+   "summary": "Candidato 1: todos los criterios en verde",
+   "candidato": 1,
+   "fallidos": [],
+   "id": "e025",
+   "tMs": 325819
+  },
+  {
+   "etapa": "evaluador",
+   "tipo": "EVAL",
+   "actor": "evaluador",
+   "summary": "Evalúa candidato 2",
+   "candidato": 2,
+   "id": "e026",
+   "tMs": 326178
+  },
+  {
+   "etapa": "evaluador",
+   "tipo": "EVAL",
+   "actor": "evaluador",
+   "summary": "Candidato 2: todos los criterios en verde",
+   "candidato": 2,
+   "fallidos": [],
+   "id": "e027",
+   "tMs": 535178
+  },
+  {
+   "etapa": "visual",
+   "tipo": "WAIT",
+   "actor": "revisor humano",
+   "summary": "Espera revisión visual (3.8 min)",
+   "id": "e028",
+   "tMs": 760465
+  },
+  {
+   "etapa": "visual",
+   "tipo": "VISUAL",
+   "actor": "revisor humano",
+   "summary": "Revisión visual: FAIL · la etiqueta del nodo de negocio queda cortada por el borde derecho del canvas, en escritorio (1440 px: se lee \"IMPACTO EN NEGOC\" / \"(ROI)\") y en móvil (390 px DPR 2: \"IMPACTO EN NEGOCI\" / \"(ROI)\")",
+   "candidato": 2,
+   "veredicto": "FAIL",
+   "id": "e029",
+   "tMs": 760475
+  },
+  {
+   "etapa": "prd",
+   "tipo": "REPAIR",
+   "actor": "carril",
+   "summary": "Sesión build-2 (claude, sonnet)",
+   "rol": "build-2",
+   "tokensDelta": 21251,
+   "usdDelta": 0.01887,
+   "id": "e030",
+   "tMs": 760496
+  },
+  {
+   "etapa": "prd",
+   "tipo": "FILE",
+   "actor": "ralph.sh",
+   "summary": "prd.json: historias de usuario",
+   "rol": "build-2",
+   "tokensDelta": 21251,
+   "usdDelta": 0.01887,
+   "id": "e031",
+   "tMs": 760522
+  },
+  {
+   "etapa": "iteracion",
+   "tipo": "SESSION",
+   "actor": "ralph.sh",
+   "summary": "build-2: ralph.sh --tool claude 3 · iteración 1",
+   "rol": "build-2",
+   "tokensDelta": 21251,
+   "usdDelta": 0.01887,
+   "id": "e032",
+   "tMs": 760710
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "CMD",
+   "actor": "claude:f51f07a2",
+   "summary": "git grep -n -i \"NEGOCIO\" -- . ':!*.md' ':!scripts/ralph' | head -20; git ls-files | head -50",
+   "rol": "build-2",
+   "command": "git grep -n -i \"NEGOCIO\" -- . ':!*.md' ':!scripts/ralph' | head -20; git ls-files | head -50",
+   "tokensDelta": 21251,
+   "usdDelta": 0.01887,
+   "id": "e033",
+   "tMs": 763806
+  },
+  {
+   "etapa": "explorar",
+   "tipo": "TOOL",
+   "actor": "claude:f51f07a2",
+   "summary": "Lee src/components/ParticleCanvas.tsx",
+   "rol": "build-2",
+   "filePath": "src/components/ParticleCanvas.tsx",
+   "tokensDelta": 21251,
+   "usdDelta": 0.01887,
+   "id": "e034",
+   "tMs": 766337
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:f51f07a2",
+   "summary": "Edita archivos con un script Python",
+   "rol": "build-2",
+   "command": "python3 - <<'E'\np='src/components/ParticleCanvas.tsx'\ns=open(p).read()\na=s.index('      ctx.fillText(\"IMPACTO EN NEGOCIO\"')\nb=s.index('// Partículas')\nnew='''      const ly = height / 2 + Math.min(34, width * 0.06) + fs + 6;\n      const half = ctx.measureText(\"IMPACTO EN NEGOCIO\").width / 2;\n      c",
+   "tokensDelta": 21251,
+   "usdDelta": 0.01887,
+   "id": "e035",
+   "tMs": 770851
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:f51f07a2",
+   "summary": "Escribe src/components/ParticleCanvas.tsx",
+   "rol": "build-2",
+   "filePath": "src/components/ParticleCanvas.tsx",
+   "tokensDelta": 21251,
+   "usdDelta": 0.01887,
+   "id": "e036",
+   "tMs": 789054
+  },
+  {
+   "etapa": "gate",
+   "tipo": "GATE",
+   "actor": "claude:f51f07a2",
+   "summary": "npx tsc",
+   "rol": "build-2",
+   "command": "npx tsc --noEmit 2>&1 | tail -5; echo tsc=$?; npx vite build 2>&1 | tail -4",
+   "tokensDelta": 21251,
+   "usdDelta": 0.01887,
+   "id": "e037",
+   "tMs": 789409
+  },
+  {
+   "etapa": "gate",
+   "tipo": "GATE",
+   "actor": "claude:f51f07a2",
+   "summary": "npx tsc",
+   "rol": "build-2",
+   "command": "npx tsc --noEmit > /tmp/tsc.txt 2>&1; echo tsc_exit=$?; tail -5 /tmp/tsc.txt",
+   "tokensDelta": 21251,
+   "usdDelta": 0.01887,
+   "id": "e038",
+   "tMs": 791222
+  },
+  {
+   "etapa": "gate",
+   "tipo": "GATE",
+   "actor": "claude:f51f07a2",
+   "summary": "npx vite",
+   "rol": "build-2",
+   "command": "npx vite build > /tmp/vb.txt 2>&1; echo build_exit=$?; tail -4 /tmp/vb.txt",
+   "tokensDelta": 21251,
+   "usdDelta": 0.01887,
+   "id": "e039",
+   "tMs": 791548
+  },
+  {
+   "etapa": "gate",
+   "tipo": "GATE",
+   "actor": "claude:f51f07a2",
+   "summary": "npx tsc",
+   "rol": "build-2",
+   "command": "npx tsc --noEmit",
+   "tokensDelta": 21251,
+   "usdDelta": 0.01887,
+   "id": "e040",
+   "tMs": 793873
+  },
+  {
+   "etapa": "gate",
+   "tipo": "GATE",
+   "actor": "claude:f51f07a2",
+   "summary": "npx vite",
+   "rol": "build-2",
+   "command": "npx vite build",
+   "tokensDelta": 21251,
+   "usdDelta": 0.01887,
+   "id": "e041",
+   "tMs": 794000
+  },
+  {
+   "etapa": "evaluador",
+   "tipo": "EVAL",
+   "actor": "evaluador",
+   "summary": "Evalúa candidato 3",
+   "candidato": 3,
+   "id": "e042",
+   "tMs": 892081
+  },
+  {
+   "etapa": "evaluador",
+   "tipo": "EVAL",
+   "actor": "evaluador",
+   "summary": "Candidato 3: todos los criterios en verde",
+   "candidato": 3,
+   "fallidos": [],
+   "id": "e043",
+   "tMs": 1013481
+  },
+  {
+   "etapa": "evaluador",
+   "tipo": "EVAL",
+   "actor": "evaluador",
+   "summary": "Evalúa candidato 4",
+   "candidato": 4,
+   "id": "e044",
+   "tMs": 1013857
+  },
+  {
+   "etapa": "evaluador",
+   "tipo": "EVAL",
+   "actor": "evaluador",
+   "summary": "Candidato 4: todos los criterios en verde",
+   "candidato": 4,
+   "fallidos": [],
+   "id": "e045",
+   "tMs": 1191857
+  },
+  {
+   "etapa": "visual",
+   "tipo": "WAIT",
+   "actor": "revisor humano",
+   "summary": "Espera revisión visual (0.3 min)",
+   "id": "e046",
+   "tMs": 1211156
+  },
+  {
+   "etapa": "visual",
+   "tipo": "VISUAL",
+   "actor": "revisor humano",
+   "summary": "Revisión visual: PASS",
+   "candidato": 4,
+   "veredicto": "PASS",
+   "id": "e047",
+   "tMs": 1211164
+  }
+ ],
+ "resultado": {
+  "aceptada": true,
+  "curva": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "rechazosVisuales": 1,
+  "minutos": 3.9,
+  "usd": 0.58,
+  "tokens": 889570
+ }
+}

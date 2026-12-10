@@ -1,0 +1,21 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #0B1020; color: #E6ECFF; font-family: system-ui, sans-serif; overflow-x: hidden; }
+.app { width: 100%; max-width: 1100px; margin: 0 auto; padding: 12px 0; }
+.juego {
+  display: block; width: 100%; aspect-ratio: 3 / 1; touch-action: none;
+  user-select: none; -webkit-user-select: none; background: #0B1020; cursor: pointer;
+}
+.marcador { display: flex; justify-content: space-between; gap: 12px; padding: 10px 12px 0; font-size: 1.1rem; font-weight: 700; }
+.record { color: #FFD23F; }
+.controles { margin: 8px 12px; color: #8FA3D9; font-size: 0.95rem; }
+.botones { display: flex; gap: 12px; padding: 0 12px; flex-wrap: wrap; }
+button {
+  font: inherit; font-weight: 700; padding: 12px 18px; border: 0; border-radius: 10px;
+  background: #FFD23F; color: #0B1020; cursor: pointer;
+}
+button:disabled { opacity: 0.4; cursor: not-allowed; }
+button:focus-visible { outline: 3px solid #7AE7C7; outline-offset: 2px; }
+@media (max-width: 600px) {
+  .botones { flex-direction: column; }
+  .botones button { width: 100%; }
+}

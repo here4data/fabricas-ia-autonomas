@@ -1,0 +1,46 @@
+{
+  "producto": "04-sin-conexion",
+  "metodo": "mini-swe",
+  "fase": "aceptada",
+  "intento": 1,
+  "candidato": 2,
+  "historial": [
+    {
+      "evento": "construccion",
+      "rol": "build",
+      "codigo": 0,
+      "segundos": 410.1,
+      "cambio_producto": true,
+      "ts": 1796310564.2962868
+    },
+    {
+      "evento": "evaluacion",
+      "candidato": 1,
+      "fallidos": [],
+      "segundos": 56.6,
+      "ts": 1796310621.196226
+    },
+    {
+      "evento": "evaluacion",
+      "candidato": 2,
+      "fallidos": [],
+      "segundos": 64.7,
+      "ts": 1796310686.2201264
+    },
+    {
+      "evento": "espera",
+      "motivo": "revisión visual",
+      "segundos": 35.4,
+      "ts": 1796310721.6386063
+    },
+    {
+      "evento": "revision_visual",
+      "candidato": 2,
+      "veredicto": "VEREDICTO VISUAL: PASS",
+      "ts": 1796310721.6474578
+    }
+  ],
+  "inicio": 1796310152.456574,
+  "repeticion_de": 1,
+  "fin": 1796310725.272083
+}

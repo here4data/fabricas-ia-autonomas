@@ -1,0 +1,87 @@
+{
+  "files": {
+    "e2e/apoyo.py": "2efff00ec7c6005c9d26ea2eda34f0fc15ae46750af7d778a739548e79162505",
+    "e2e/modelo.py": "259d8a0985f436b61b098e4d445c1232e490458991efe2967e527cf87e71fbf8",
+    "e2e/test_prd03v2.py": "ae532214e037f1b277209eac1ddf37cd944800f548ac647f39eefea8780042b6",
+    "unit/test_contrato.py": "0a7134bdf5a119397f6040ec65725d5a40946e0c5415ecd28198a4162e7ddcca"
+  },
+  "sellado": 1796306947.848948,
+  "validacion": {
+    "referencia": {
+      "AC01": "PASS",
+      "AC02": "PASS",
+      "AC03": "PASS",
+      "AC04": "PASS",
+      "AC05": "PASS",
+      "AC06": "PASS",
+      "AC07": "PASS",
+      "AC08": "PASS",
+      "AC09": "PASS"
+    },
+    "vacio": {
+      "AC01": "FAIL",
+      "AC02": "BLOCKED",
+      "AC03": "BLOCKED",
+      "AC04": "BLOCKED",
+      "AC05": "BLOCKED",
+      "AC06": "BLOCKED",
+      "AC07": "BLOCKED",
+      "AC08": "BLOCKED",
+      "AC09": "BLOCKED"
+    },
+    "fallan_con_referencia": [],
+    "pasan_con_vacio": [],
+    "mutantes_detectados_por": {
+      "archivos-por-evento": [
+        "AC04",
+        "AC05"
+      ],
+      "archivos-sin-ruta": [
+        "AC04"
+      ],
+      "barra-una-fila": [
+        "AC09"
+      ],
+      "compresion-30": [
+        "AC03",
+        "AC05"
+      ],
+      "etapa-primera": [
+        "AC04",
+        "AC06"
+      ],
+      "log-cronologico": [
+        "AC04",
+        "AC05"
+      ],
+      "prd-primero": [
+        "AC03",
+        "AC05"
+      ],
+      "recibo-sin-usd": [
+        "AC08"
+      ],
+      "sin-enlace": [
+        "AC01",
+        "AC02",
+        "AC03",
+        "AC04",
+        "AC05",
+        "AC06",
+        "AC07",
+        "AC08",
+        "AC09"
+      ],
+      "sin-validar-etapa": [
+        "AC07"
+      ],
+      "tiempo-normalizado": [
+        "AC06"
+      ],
+      "usd-final": [
+        "AC04"
+      ]
+    },
+    "mutantes_sobrevivientes": []
+  }
+}

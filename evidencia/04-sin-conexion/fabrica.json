@@ -1,0 +1,100 @@
+{
+  "id": "04-sin-conexion",
+  "nombre": "Sin Conexión",
+  "prd": "PRD-04.md",
+  "contrato": "ACEPTACION.md",
+  "idioma_ui": "español (textos literales del PRD)",
+  "gate": "npm install && npx tsc --noEmit && npm run build",
+  "criterios": [
+    "AC01",
+    "AC02",
+    "AC03",
+    "AC04",
+    "AC05",
+    "AC06",
+    "AC07",
+    "AC08"
+  ],
+  "mapa_criterios": {
+    "AC01": "DoD 1: build y tsc strict",
+    "AC02": "§1-§2, §5.3: stack sin motores, un bundle, DISENO.md",
+    "AC03": "§4.1, §4.3, §4.5-§4.7: motor exacto en modo manual",
+    "AC04": "§4.2, §4.4: colisión, fin, pausa y nueva partida",
+    "AC05": "§4.2: teclado, foco y bucle real",
+    "AC06": "§7: récord persistente",
+    "AC07": "§6: tarjeta PNG 1080x1080",
+    "AC08": "§5.1-§5.2: canvas 3:1 nítido, textos, plegado móvil, toque, sin red"
+  },
+  "etapas": [
+    {
+      "id": "install",
+      "host": "wsl",
+      "cmd": "npm install --no-audit --no-fund",
+      "timeout": 900,
+      "criterio": "AC01"
+    },
+    {
+      "id": "typecheck",
+      "host": "wsl",
+      "cmd": "npx tsc --noEmit",
+      "timeout": 300,
+      "criterio": "AC01"
+    },
+    {
+      "id": "build",
+      "host": "wsl",
+      "cmd": "npm run build",
+      "timeout": 300,
+      "criterio": "AC01"
+    },
+    {
+      "id": "unit",
+      "host": "windows",
+      "argv": [
+        "-m",
+        "unittest",
+        "discover",
+        "-v",
+        "-s",
+        "tests/unit",
+        "-p",
+        "test_*.py"
+      ],
+      "timeout": 120
+    },
+    {
+      "id": "e2e",
+      "host": "windows",
+      "argv": [
+        "-m",
+        "unittest",
+        "discover",
+        "-v",
+        "-s",
+        "tests/e2e",
+        "-p",
+        "test_*.py"
+      ],
+      "timeout": 2400
+    }
+  ],
+  "pruebas_producto": [
+    "tests"
+  ],
+  "capturas": "screenshots",
+  "claude_bash": [
+    "Bash(npm install:*)",
+    "Bash(npx tsc:*)",
+    "Bash(npm run build:*)",
+    "Bash(npm run:*)",
+    "Bash(ls:*)"
+  ],
+  "encargo_extra": "El aspecto visual es libre (PRD §5.3): elige personaje, tema y paleta originales y documéntalos en DISENO.md.",
+  "html_unico": {
+    "empezar": "",
+    "vista": "juego",
+    "condicion": "() => !!window.__juego && window.__juego.estado().fase === 'inicio'"
+  },
+  "reusar_arquitectura": {"spec-google-neon": "spec-google"},
+  "variantes": ["dark-gpt", "spec-gpt", "spec-openai", "spec-google", "spec-google-neon"]
+}

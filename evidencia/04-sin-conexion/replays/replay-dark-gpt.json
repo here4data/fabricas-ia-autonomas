@@ -1,0 +1,372 @@
+{
+ "schema": "factory-replay/2",
+ "prd": {
+  "id": "04-sin-conexion",
+  "nombre": "Sin Conexión"
+ },
+ "factory": {
+  "id": "dark-gpt",
+  "base": "dark",
+  "nombre": "Dark Factory · GPT",
+  "cliente": "copilot",
+  "modelo": "gpt-6.2-sol",
+  "etapas": [
+   {
+    "id": "pipeline",
+    "label": "Pipeline DOT (Dark)",
+    "tipo": "SESSION"
+   },
+   {
+    "id": "explorar",
+    "label": "Worker · explora",
+    "tipo": "TOOL"
+   },
+   {
+    "id": "implementar",
+    "label": "Worker · implementa",
+    "tipo": "FILE"
+   },
+   {
+    "id": "gate",
+    "label": "Worker · gate",
+    "tipo": "GATE"
+   },
+   {
+    "id": "evaluador",
+    "label": "Evaluador independiente",
+    "tipo": "EVAL"
+   },
+   {
+    "id": "visual",
+    "label": "Revisión visual",
+    "tipo": "VISUAL"
+   }
+  ]
+ },
+ "startedAt": "2026-12-03T10:11:01-05:00",
+ "totalDurationMs": 577691,
+ "events": [
+  {
+   "etapa": "pipeline",
+   "tipo": "SESSION",
+   "actor": "carril",
+   "summary": "Sesión build (copilot, gpt-6.2-sol)",
+   "rol": "build",
+   "tokensDelta": 19454,
+   "usdDelta": 0.01699,
+   "id": "e000",
+   "tMs": 0
+  },
+  {
+   "etapa": "pipeline",
+   "tipo": "SESSION",
+   "actor": "dark-factory",
+   "summary": "build: run_start",
+   "rol": "build",
+   "tokensDelta": 19454,
+   "usdDelta": 0.01699,
+   "id": "e001",
+   "tMs": 2001
+  },
+  {
+   "etapa": "pipeline",
+   "tipo": "SESSION",
+   "actor": "dark-factory",
+   "summary": "build: node_start start",
+   "rol": "build",
+   "tokensDelta": 19454,
+   "usdDelta": 0.01699,
+   "id": "e002",
+   "tMs": 2004
+  },
+  {
+   "etapa": "pipeline",
+   "tipo": "SESSION",
+   "actor": "dark-factory",
+   "summary": "build: node_complete start",
+   "rol": "build",
+   "tokensDelta": 19454,
+   "usdDelta": 0.01699,
+   "id": "e003",
+   "tMs": 2053
+  },
+  {
+   "etapa": "pipeline",
+   "tipo": "SESSION",
+   "actor": "dark-factory",
+   "summary": "build: node_start worker",
+   "rol": "build",
+   "tokensDelta": 19454,
+   "usdDelta": 0.01699,
+   "id": "e004",
+   "tMs": 2068
+  },
+  {
+   "etapa": "explorar",
+   "tipo": "TOOL",
+   "actor": "copilot:3ca53aa9",
+   "summary": "Lee 5 archivos o salidas",
+   "rol": "build",
+   "tokensDelta": 19454,
+   "usdDelta": 0.01699,
+   "id": "e005",
+   "tMs": 11844
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "copilot:3ca53aa9",
+   "summary": "Escribe archivo",
+   "rol": "build",
+   "filePath": "o.x",
+   "command": "*** Begin Patch\n*** Add File: package.json\n+{\n+  \"name\": \"sin-conexion\",\n+  \"version\": \"1.0.0\",\n+  \"private\": true,\n+  \"type\": \"module\",\n+  \"scripts\": {\n+    \"dev\": \"vite\",\n+    \"build\": \"vite build\",\n+    \"preview\": \"vite preview\"\n+  },\n+  \"dependencies\": {\n+    \"react\": \"18.3.1\",\n+    \"react-dom\":",
+   "tokensDelta": 19454,
+   "usdDelta": 0.01699,
+   "id": "e006",
+   "tMs": 81785
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "copilot:3ca53aa9",
+   "summary": "Escribe archivo",
+   "rol": "build",
+   "command": "*** Begin Patch\n*** Add File: src/juego.ts\n+import { nuevo, paso, type Entrada, type Estado } from './engine/runner';\n+\n+const claveRecord = 'sin-conexion:record';\n+\n+export function configuracion() {\n+  const parametros = new URLSearchParams(location.search);\n+  const semillaURL = Number.parseInt(p",
+   "tokensDelta": 19454,
+   "usdDelta": 0.01699,
+   "id": "e007",
+   "tMs": 141696
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "copilot:3ca53aa9",
+   "summary": "Escribe archivo",
+   "rol": "build",
+   "command": "*** Begin Patch\n*** Add File: src/render/arte.ts\n+import { JUGADOR, type Obstaculo } from '../engine/runner';\n+\n+export const color = {\n+  noche: '#0B1322',\n+  profundo: '#12283A',\n+  mar: '#1C4153',\n+  espuma: '#86F1D2',\n+  luna: '#B9B8F4',\n+  coral: '#FFA88B',\n+  crema: '#F6F1DF',\n+};\n+\n+type Pinc",
+   "tokensDelta": 19454,
+   "usdDelta": 0.01699,
+   "id": "e008",
+   "tMs": 206398
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "copilot:3ca53aa9",
+   "summary": "Escribe archivo",
+   "rol": "build",
+   "command": "*** Begin Patch\n*** Update File: src/render/arte.ts\n@@\n-export function disco(c: Pincel, x: number, y: number, radio: number, tinta: string) {\n+export function disco(c: Pincel, x: number, y: number, radio: number, tinta: string | CanvasGradient) {\n*** Update File: src/render/escena.ts\n@@\n-  disco(c,",
+   "tokensDelta": 19454,
+   "usdDelta": 0.01699,
+   "id": "e009",
+   "tMs": 252373
+  },
+  {
+   "etapa": "gate",
+   "tipo": "GATE",
+   "actor": "copilot:3ca53aa9",
+   "summary": "npm install",
+   "rol": "build",
+   "command": "npm install && npx tsc --noEmit && npm run build",
+   "tokensDelta": 19454,
+   "usdDelta": 0.01699,
+   "id": "e010",
+   "tMs": 257139
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "copilot:3ca53aa9",
+   "summary": "Escribe archivo",
+   "rol": "build",
+   "command": "*** Begin Patch\n*** Update File: src/juego.ts\n@@\n       if (key === 'arrowdown' || key === 's') {\n         event.preventDefault();\n         teclasAbajo.add(key);\n       } else if (key === ' ' || key === 'arrowup' || key === 'w') {\n-        if (key === ' ' && event.target instanceof HTMLButtonElement",
+   "tokensDelta": 19454,
+   "usdDelta": 0.01699,
+   "id": "e011",
+   "tMs": 314779
+  },
+  {
+   "etapa": "gate",
+   "tipo": "GATE",
+   "actor": "copilot:3ca53aa9",
+   "summary": "npx tsc",
+   "rol": "build",
+   "command": "salida=$(mktemp -d ./.pruebas-XXXXXX) && trap 'rm -f -- \"$salida/engine/random.js\" \"$salida/engine/runner.js\" \"$salida/juego.js\" \"$salida/render/arte.js\" \"$salida/share/card.js\"; rmdir -- \"$salida/engine\" \"$salida/render\" \"$salida/share\" \"$salida\"' EXIT && npx tsc --strict --target ES2022 --module c",
+   "tokensDelta": 19454,
+   "usdDelta": 0.01699,
+   "id": "e012",
+   "tMs": 361589
+  },
+  {
+   "etapa": "gate",
+   "tipo": "GATE",
+   "actor": "copilot:3ca53aa9",
+   "summary": "npx tsc",
+   "rol": "build",
+   "command": "salida=$(mktemp -d ./.pruebas-XXXXXX) && trap 'rm -f -- \"$salida/engine/random.js\" \"$salida/engine/runner.js\" \"$salida/juego.js\" \"$salida/render/arte.js\" \"$salida/share/card.js\"; rmdir -- \"$salida/engine\" \"$salida/render\" \"$salida/share\" \"$salida\"' EXIT && npx tsc --strict --target ES2022 --module c",
+   "tokensDelta": 19454,
+   "usdDelta": 0.01699,
+   "id": "e013",
+   "tMs": 404826
+  },
+  {
+   "etapa": "gate",
+   "tipo": "GATE",
+   "actor": "copilot:3ca53aa9",
+   "summary": "npm install",
+   "rol": "build",
+   "command": "npm install && npx tsc --noEmit && npm run build",
+   "tokensDelta": 19454,
+   "usdDelta": 0.01699,
+   "id": "e014",
+   "tMs": 418299
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "CMD",
+   "actor": "copilot:3ca53aa9",
+   "summary": "git --no-pager diff --check && git status --short --untracked-files=normal && git check-ignore dist/index.html node_modu",
+   "rol": "build",
+   "command": "git --no-pager diff --check && git status --short --untracked-files=normal && git check-ignore dist/index.html node_modules",
+   "tokensDelta": 19454,
+   "usdDelta": 0.01699,
+   "id": "e015",
+   "tMs": 418300
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "CMD",
+   "actor": "copilot:3ca53aa9",
+   "summary": "node --experimental-vm-modules --disable-warning=ExperimentalWarning --input-type=module <<'NODE'\nimport assert from 'no",
+   "rol": "build",
+   "command": "node --experimental-vm-modules --disable-warning=ExperimentalWarning --input-type=module <<'NODE'\nimport assert from 'node:assert/strict';\nimport { readFileSync, readdirSync } from 'node:fs';\nimport { SourceTextModule } from 'node:vm';\nconst html = readFileSync('dist/index.html', 'utf8');\nconst scri",
+   "tokensDelta": 19454,
+   "usdDelta": 0.01699,
+   "id": "e016",
+   "tMs": 433923
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "CMD",
+   "actor": "copilot:3ca53aa9",
+   "summary": "npm audit --omit=dev",
+   "rol": "build",
+   "command": "npm audit --omit=dev",
+   "tokensDelta": 19454,
+   "usdDelta": 0.01699,
+   "id": "e017",
+   "tMs": 433924
+  },
+  {
+   "etapa": "pipeline",
+   "tipo": "SESSION",
+   "actor": "dark-factory",
+   "summary": "build: node_complete worker",
+   "rol": "build",
+   "tokensDelta": 19454,
+   "usdDelta": 0.01699,
+   "id": "e018",
+   "tMs": 453091
+  },
+  {
+   "etapa": "pipeline",
+   "tipo": "SESSION",
+   "actor": "dark-factory",
+   "summary": "build: node_start exit",
+   "rol": "build",
+   "tokensDelta": 19454,
+   "usdDelta": 0.01699,
+   "id": "e019",
+   "tMs": 453105
+  },
+  {
+   "etapa": "pipeline",
+   "tipo": "SESSION",
+   "actor": "dark-factory",
+   "summary": "build: node_complete exit",
+   "rol": "build",
+   "tokensDelta": 19454,
+   "usdDelta": 0.01699,
+   "id": "e020",
+   "tMs": 453164
+  },
+  {
+   "etapa": "pipeline",
+   "tipo": "SESSION",
+   "actor": "dark-factory",
+   "summary": "build: run_end",
+   "rol": "build",
+   "tokensDelta": 19454,
+   "usdDelta": 0.01699,
+   "id": "e021",
+   "tMs": 453455
+  },
+  {
+   "etapa": "evaluador",
+   "tipo": "EVAL",
+   "actor": "evaluador",
+   "summary": "Evalúa candidato 1",
+   "candidato": 1,
+   "id": "e022",
+   "tMs": 454987
+  },
+  {
+   "etapa": "evaluador",
+   "tipo": "EVAL",
+   "actor": "evaluador",
+   "summary": "Candidato 1: todos los criterios en verde",
+   "candidato": 1,
+   "fallidos": [],
+   "id": "e023",
+   "tMs": 495487
+  },
+  {
+   "etapa": "evaluador",
+   "tipo": "EVAL",
+   "actor": "evaluador",
+   "summary": "Evalúa candidato 2",
+   "candidato": 2,
+   "id": "e024",
+   "tMs": 495811
+  },
+  {
+   "etapa": "evaluador",
+   "tipo": "EVAL",
+   "actor": "evaluador",
+   "summary": "Candidato 2: todos los criterios en verde",
+   "candidato": 2,
+   "fallidos": [],
+   "id": "e025",
+   "tMs": 535211
+  },
+  {
+   "etapa": "visual",
+   "tipo": "WAIT",
+   "actor": "revisor humano",
+   "summary": "Espera revisión visual (0.7 min)",
+   "id": "e026",
+   "tMs": 576681
+  },
+  {
+   "etapa": "visual",
+   "tipo": "VISUAL",
+   "actor": "revisor humano",
+   "summary": "Revisión visual: PASS",
+   "candidato": 2,
+   "veredicto": "PASS",
+   "id": "e027",
+   "tMs": 576691
+  }
+ ],
+ "resultado": {
+  "aceptada": true,
+  "curva": [
+   0,
+   0
+  ],
+  "rechazosVisuales": 0,
+  "minutos": 7.6,
+  "usd": 0.37,
+  "tokens": 427996
+ }
+}

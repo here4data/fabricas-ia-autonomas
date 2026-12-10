@@ -1,0 +1,46 @@
+{
+  "producto": "03v2-mission-control",
+  "metodo": "ralph",
+  "fase": "aceptada",
+  "intento": 1,
+  "candidato": 2,
+  "historial": [
+    {
+      "evento": "construccion",
+      "rol": "build",
+      "codigo": 0,
+      "segundos": 263.8,
+      "cambio_producto": true,
+      "ts": 1796305950.8659136
+    },
+    {
+      "evento": "evaluacion",
+      "candidato": 1,
+      "fallidos": [],
+      "segundos": 1204.1,
+      "ts": 1796307155.3668675
+    },
+    {
+      "evento": "evaluacion",
+      "candidato": 2,
+      "fallidos": [],
+      "segundos": 153.4,
+      "ts": 1796307309.1881275
+    },
+    {
+      "evento": "espera",
+      "motivo": "revisión visual",
+      "segundos": 22.6,
+      "ts": 1796307331.8168552
+    },
+    {
+      "evento": "revision_visual",
+      "candidato": 2,
+      "veredicto": "VEREDICTO VISUAL: PASS",
+      "ts": 1796307331.828891
+    }
+  ],
+  "inicio": 1796305684.454404,
+  "repeticion_de": 1,
+  "fin": 1796307339.9110372
+}

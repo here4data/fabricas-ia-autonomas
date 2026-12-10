@@ -1,0 +1,189 @@
+:root {
+  color-scheme: dark;
+  font-family: system-ui, sans-serif;
+  background: #101823;
+  color: #f6eddb;
+  font-synthesis: none;
+  --menta: #8de8cf;
+  --suave: #a6bcbf;
+  --linea: #344852;
+  --mono: ui-monospace, 'Courier New', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 92% 5%, #243045 0%, #101823 61%);
+}
+
+p, h1 { margin: 0; }
+
+.estacion {
+  width: min(1100px, calc(100% - 64px));
+  margin-inline: auto;
+  padding-block: 36px;
+}
+
+.cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--linea);
+}
+
+.marca, .senal, .rotulo, .visor, .dato span, .controles {
+  font: 600 0.75rem/1.35 var(--mono);
+  letter-spacing: 0.12em;
+}
+
+.marca, .senal {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-transform: uppercase;
+}
+
+.simbolo {
+  width: 15px;
+  height: 15px;
+  border: 1px solid var(--menta);
+  transform: rotate(45deg);
+  display: grid;
+  place-items: center;
+  margin-inline: 3px;
+}
+
+.simbolo::after {
+  content: '';
+  width: 5px;
+  height: 5px;
+  background: var(--menta);
+}
+
+.senal { color: var(--suave); }
+.senal span { width: 6px; height: 6px; border-radius: 50%; background: #ffae87; }
+
+.introduccion {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 20px;
+  padding-block: 33px 28px;
+}
+
+.rotulo { color: var(--menta); text-transform: uppercase; }
+.rotulo span, .visor span { color: #ffae87; }
+
+h1 {
+  font-size: clamp(2.35rem, 6.4vw, 5.2rem);
+  line-height: 1.03;
+  letter-spacing: -0.07em;
+  margin-top: 6px;
+  font-weight: 780;
+}
+
+h1 em { font-style: normal; color: var(--menta); }
+
+.lema {
+  color: var(--suave);
+  border-left: 1px solid #ffae87;
+  padding-left: 13px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin-bottom: 7px;
+}
+
+.escena { position: relative; }
+
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 1;
+  background: #26334a;
+  touch-action: none;
+  cursor: pointer;
+  user-select: none;
+}
+
+.visor {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  color: #d3dddb;
+  pointer-events: none;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  padding: 18px;
+}
+
+.mensaje {
+  text-align: center;
+  max-width: 100%;
+  padding: 0.65em 1.05em;
+  background: #101823;
+  border: 1px solid #708c91;
+  border-inline-start: 3px solid var(--menta);
+  font-size: clamp(0.82rem, 2.45vw, 1.45rem);
+  line-height: 1.25;
+  font-weight: 700;
+}
+
+.tablero {
+  min-height: 84px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 1px solid var(--linea);
+}
+
+.marcadores { display: flex; gap: 14px; min-width: 0; }
+.dato { display: grid; align-content: start; gap: 3px; min-width: 84px; }
+.dato + .dato { padding-left: 14px; border-left: 1px solid var(--linea); }
+.dato span { color: var(--suave); text-transform: uppercase; }
+.dato strong {
+  font: 700 1.45rem/1.1 var(--mono);
+  overflow-wrap: anywhere;
+}
+
+.acciones { display: flex; flex-wrap: wrap; gap: 8px; }
+
+button {
+  border: 1px solid #668688;
+  color: var(--menta);
+  background: #18272f;
+  min-height: 44px;
+  padding: 8px 18px;
+  font: 650 0.9rem system-ui, sans-serif;
+  cursor: pointer;
+}
+
+button.principal { color: #101823; background: var(--menta); border-color: var(--menta); }
+button:hover:enabled { border-color: #f6eddb; }
+button:focus-visible { outline: 2px solid #ffae87; outline-offset: 3px; }
+button:disabled { color: var(--suave); background: transparent; border-color: var(--linea); cursor: default; }
+.controles { color: var(--suave); padding-top: 16px; }
+
+@media (max-width: 640px) {
+  .estacion { width: 100%; padding-block: 18px; }
+  .margen { margin-inline: 16px; }
+  .introduccion { flex-wrap: wrap; gap: 12px; padding-block: 24px 18px; }
+  .lema { font-size: 0.8rem; margin-bottom: 0; }
+  .lema br { display: none; }
+  .visor { top: 7px; left: 9px; font-size: 0.58rem; }
+  .tablero { display: grid; grid-template-columns: minmax(0, 1fr); padding-block: 14px; }
+  .acciones { display: grid; grid-template-columns: minmax(0, 1fr); }
+  button { width: 100%; }
+  .controles { letter-spacing: 0; }
+}

@@ -1,0 +1,68 @@
+{
+  "files": {
+    "e2e/apoyo.py": "7b20089f0db0272cf34b43e79dcec4dcd322cffa08b36210ed40e1b64a967aaf",
+    "e2e/modelo.py": "133d6eed7d04c6ea01e706d4c1556142ac6245381a72ffaa9cf31fd8414e2353",
+    "e2e/test_prd02.py": "46677b4c74c2cb07d01b167182e04037a936337e2ea5debd7697cfc454c052fa",
+    "unit/test_contrato.py": "76daf8878b180c228ffe7ab3b3819586df4eab4949460f7130249571123bd69a"
+  },
+  "sellado": 1796268512.3212984,
+  "validacion": {
+    "referencia": {
+      "AC01": "PASS",
+      "AC02": "PASS",
+      "AC03": "PASS",
+      "AC04": "PASS",
+      "AC05": "PASS",
+      "AC06": "PASS",
+      "AC07": "PASS",
+      "AC08": "PASS",
+      "AC09": "PASS"
+    },
+    "vacio": {
+      "AC01": "FAIL",
+      "AC02": "BLOCKED",
+      "AC03": "BLOCKED",
+      "AC04": "BLOCKED",
+      "AC05": "BLOCKED",
+      "AC06": "BLOCKED",
+      "AC07": "BLOCKED",
+      "AC08": "BLOCKED",
+      "AC09": "BLOCKED"
+    },
+    "fallan_con_referencia": [],
+    "pasan_con_vacio": [],
+    "mutantes_detectados_por": {
+      "evalua-doble": [
+        "AC06"
+      ],
+      "formula": [
+        "AC03",
+        "AC04",
+        "AC05",
+        "AC08"
+      ],
+      "orden-regimen": [
+        "AC04"
+      ],
+      "particulas-120": [
+        "AC03",
+        "AC06"
+      ],
+      "png-color": [
+        "AC08"
+      ],
+      "preset-root": [
+        "AC05",
+        "AC08"
+      ],
+      "sin-dpr": [
+        "AC02",
+        "AC07"
+      ],
+      "vx-fija": [
+        "AC06"
+      ]
+    },
+    "mutantes_sobrevivientes": []
+  }
+}

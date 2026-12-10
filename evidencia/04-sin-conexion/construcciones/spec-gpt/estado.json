@@ -1,0 +1,46 @@
+{
+  "producto": "04-sin-conexion",
+  "metodo": "spec-gpt",
+  "fase": "aceptada",
+  "intento": 1,
+  "candidato": 2,
+  "historial": [
+    {
+      "evento": "construccion",
+      "rol": "build",
+      "codigo": 0,
+      "segundos": 432.4,
+      "cambio_producto": true,
+      "ts": 1796311631.38908
+    },
+    {
+      "evento": "evaluacion",
+      "candidato": 1,
+      "fallidos": [],
+      "segundos": 50.0,
+      "ts": 1796311681.7214043
+    },
+    {
+      "evento": "evaluacion",
+      "candidato": 2,
+      "fallidos": [],
+      "segundos": 49.8,
+      "ts": 1796311731.85931
+    },
+    {
+      "evento": "espera",
+      "motivo": "revisión visual",
+      "segundos": 89.7,
+      "ts": 1796311821.5279858
+    },
+    {
+      "evento": "revision_visual",
+      "candidato": 2,
+      "veredicto": "VEREDICTO VISUAL: PASS",
+      "ts": 1796311821.5342972
+    }
+  ],
+  "inicio": 1796311196.849996,
+  "repeticion_de": 1,
+  "fin": 1796311824.0494246
+}

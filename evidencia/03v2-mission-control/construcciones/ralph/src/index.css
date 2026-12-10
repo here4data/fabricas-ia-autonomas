@@ -1,0 +1,10 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root { min-height: 100%; }
+body { margin: 0; background: #050507; color: #E2E8F0; font-family: system-ui, sans-serif; overflow-x: hidden; }
+.panel { background: #0F1117; border: 1px solid #1E293B; border-radius: 8px; }
+.wrap-any { overflow-wrap: anywhere; }
+@keyframes pulso { 0%,100% { opacity: 1; } 50% { opacity: .45; } }
+.nodo-activo { animation: pulso 1.2s ease-in-out infinite; }

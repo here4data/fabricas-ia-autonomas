@@ -1,0 +1,46 @@
+{
+  "producto": "04-sin-conexion",
+  "metodo": "bmad",
+  "fase": "aceptada",
+  "intento": 1,
+  "candidato": 2,
+  "historial": [
+    {
+      "evento": "construccion",
+      "rol": "build",
+      "codigo": 0,
+      "segundos": 457.4,
+      "cambio_producto": true,
+      "ts": 1796310539.1499186
+    },
+    {
+      "evento": "evaluacion",
+      "candidato": 1,
+      "fallidos": [],
+      "segundos": 48.8,
+      "ts": 1796310588.227677
+    },
+    {
+      "evento": "evaluacion",
+      "candidato": 2,
+      "fallidos": [],
+      "segundos": 66.0,
+      "ts": 1796310654.5340087
+    },
+    {
+      "evento": "espera",
+      "motivo": "revisión visual",
+      "segundos": 30.0,
+      "ts": 1796310684.5290678
+    },
+    {
+      "evento": "revision_visual",
+      "candidato": 2,
+      "veredicto": "VEREDICTO VISUAL: PASS",
+      "ts": 1796310684.5358446
+    }
+  ],
+  "inicio": 1796310073.357955,
+  "repeticion_de": 1,
+  "fin": 1796310689.534061
+}

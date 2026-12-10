@@ -1,0 +1,80 @@
+{
+  "producto": "02-simulador-caos",
+  "metodo": "openhands",
+  "fase": "aceptada",
+  "intento": 2,
+  "candidato": 4,
+  "historial": [
+    {
+      "evento": "construccion",
+      "rol": "build",
+      "codigo": 0,
+      "segundos": 162.6,
+      "cambio_producto": true,
+      "ts": 1796270699.4864986
+    },
+    {
+      "evento": "evaluacion",
+      "candidato": 1,
+      "fallidos": [],
+      "segundos": 106.8,
+      "ts": 1796270806.6414583
+    },
+    {
+      "evento": "evaluacion",
+      "candidato": 2,
+      "fallidos": [],
+      "segundos": 110.6,
+      "ts": 1796270917.6241546
+    },
+    {
+      "evento": "espera",
+      "motivo": "revisión visual",
+      "segundos": 34.5,
+      "ts": 1796270952.0986376
+    },
+    {
+      "evento": "revision_visual",
+      "candidato": 2,
+      "veredicto": "VEREDICTO VISUAL: FAIL",
+      "ts": 1796270952.1090133
+    },
+    {
+      "evento": "construccion",
+      "rol": "build-2",
+      "codigo": 0,
+      "segundos": 61.5,
+      "cambio_producto": true,
+      "ts": 1796271013.653979
+    },
+    {
+      "evento": "evaluacion",
+      "candidato": 3,
+      "fallidos": [],
+      "segundos": 250.2,
+      "ts": 1796271264.24101
+    },
+    {
+      "evento": "evaluacion",
+      "candidato": 4,
+      "fallidos": [],
+      "segundos": 245.9,
+      "ts": 1796271510.5066593
+    },
+    {
+      "evento": "espera",
+      "motivo": "revisión visual",
+      "segundos": 20.4,
+      "ts": 1796271530.9175918
+    },
+    {
+      "evento": "revision_visual",
+      "candidato": 4,
+      "veredicto": "VEREDICTO VISUAL: PASS",
+      "ts": 1796271530.926432
+    }
+  ],
+  "inicio": 1796270530.6821766,
+  "repeticion_de": 3,
+  "fin": 1796271536.6076145
+}

@@ -1,0 +1,509 @@
+{
+ "schema": "factory-replay/2",
+ "prd": {
+  "id": "04-sin-conexion",
+  "nombre": "Sin Conexión"
+ },
+ "factory": {
+  "id": "ralph",
+  "base": "ralph",
+  "nombre": "Ralph",
+  "cliente": "claude",
+  "modelo": "sonnet",
+  "etapas": [
+   {
+    "id": "prd",
+    "label": "prd.json",
+    "tipo": "FILE"
+   },
+   {
+    "id": "iteracion",
+    "label": "Iteración ralph.sh",
+    "tipo": "SESSION"
+   },
+   {
+    "id": "explorar",
+    "label": "Explora",
+    "tipo": "TOOL"
+   },
+   {
+    "id": "implementar",
+    "label": "Implementa",
+    "tipo": "FILE"
+   },
+   {
+    "id": "gate",
+    "label": "gate",
+    "tipo": "GATE"
+   },
+   {
+    "id": "progreso",
+    "label": "progress.txt + commit",
+    "tipo": "FILE"
+   },
+   {
+    "id": "evaluador",
+    "label": "Evaluador independiente",
+    "tipo": "EVAL"
+   },
+   {
+    "id": "visual",
+    "label": "Revisión visual",
+    "tipo": "VISUAL"
+   }
+  ]
+ },
+ "startedAt": "2026-12-03T09:56:31-05:00",
+ "totalDurationMs": 389168,
+ "events": [
+  {
+   "etapa": "prd",
+   "tipo": "SESSION",
+   "actor": "carril",
+   "summary": "Sesión build (claude, sonnet)",
+   "rol": "build",
+   "tokensDelta": 37352,
+   "usdDelta": 0.01615,
+   "id": "e000",
+   "tMs": 0
+  },
+  {
+   "etapa": "iteracion",
+   "tipo": "SESSION",
+   "actor": "ralph.sh",
+   "summary": "build: ralph.sh --tool claude 3 · iteración 1",
+   "rol": "build",
+   "tokensDelta": 37352,
+   "usdDelta": 0.01615,
+   "id": "e001",
+   "tMs": 173
+  },
+  {
+   "etapa": "explorar",
+   "tipo": "TOOL",
+   "actor": "claude:eb51694e",
+   "summary": "Lee 5 archivos o salidas",
+   "rol": "build",
+   "tokensDelta": 37352,
+   "usdDelta": 0.01615,
+   "id": "e002",
+   "tMs": 3493
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:eb51694e",
+   "summary": "Escribe 6 archivos por bash: package.json, tsconfig.json, vite.config.ts, index.html…",
+   "rol": "build",
+   "filePath": "package.json",
+   "command": "mkdir -p src/engine src/render src/share\ncat > package.json <<'E'\n{\n  \"name\": \"sin-conexion\",\n  \"private\": true,\n  \"version\": \"1.0.0\",\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"build\": \"vite build\",\n    \"preview\": \"vite preview\"\n  },\n  \"dependencies\": {\n    \"react\": \"^18.3.1\",\n    \"",
+   "tokensDelta": 37352,
+   "usdDelta": 0.01615,
+   "id": "e003",
+   "tMs": 77434
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:eb51694e",
+   "summary": "Escribe package.json",
+   "rol": "build",
+   "filePath": "package.json",
+   "tokensDelta": 37352,
+   "usdDelta": 0.01615,
+   "id": "e004",
+   "tMs": 80479
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:eb51694e",
+   "summary": "Escribe tsconfig.json",
+   "rol": "build",
+   "filePath": "tsconfig.json",
+   "tokensDelta": 37352,
+   "usdDelta": 0.01615,
+   "id": "e005",
+   "tMs": 81805
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:eb51694e",
+   "summary": "Escribe vite.config.ts",
+   "rol": "build",
+   "filePath": "vite.config.ts",
+   "tokensDelta": 37352,
+   "usdDelta": 0.01615,
+   "id": "e006",
+   "tMs": 82843
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:eb51694e",
+   "summary": "Escribe index.html",
+   "rol": "build",
+   "filePath": "index.html",
+   "tokensDelta": 37352,
+   "usdDelta": 0.01615,
+   "id": "e007",
+   "tMs": 83886
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:eb51694e",
+   "summary": "Escribe src/engine/random.ts",
+   "rol": "build",
+   "filePath": "src/engine/random.ts",
+   "tokensDelta": 37352,
+   "usdDelta": 0.01615,
+   "id": "e008",
+   "tMs": 85538
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:eb51694e",
+   "summary": "Escribe src/engine/runner.ts",
+   "rol": "build",
+   "filePath": "src/engine/runner.ts",
+   "tokensDelta": 37352,
+   "usdDelta": 0.01615,
+   "id": "e009",
+   "tMs": 92675
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:eb51694e",
+   "summary": "Escribe src/render/dibujo.ts",
+   "rol": "build",
+   "filePath": "src/render/dibujo.ts",
+   "tokensDelta": 37352,
+   "usdDelta": 0.01615,
+   "id": "e010",
+   "tMs": 109775
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:eb51694e",
+   "summary": "Escribe src/share/card.ts",
+   "rol": "build",
+   "filePath": "src/share/card.ts",
+   "tokensDelta": 37352,
+   "usdDelta": 0.01615,
+   "id": "e011",
+   "tMs": 115336
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:eb51694e",
+   "summary": "Escribe src/juego.ts",
+   "rol": "build",
+   "filePath": "src/juego.ts",
+   "tokensDelta": 37352,
+   "usdDelta": 0.01615,
+   "id": "e012",
+   "tMs": 137272
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:eb51694e",
+   "summary": "Escribe src/juego.ts",
+   "rol": "build",
+   "filePath": "src/juego.ts",
+   "tokensDelta": 37352,
+   "usdDelta": 0.01615,
+   "id": "e013",
+   "tMs": 143616
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:eb51694e",
+   "summary": "Escribe src/main.tsx",
+   "rol": "build",
+   "filePath": "src/main.tsx",
+   "tokensDelta": 37352,
+   "usdDelta": 0.01615,
+   "id": "e014",
+   "tMs": 144386
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:eb51694e",
+   "summary": "Escribe src/App.tsx",
+   "rol": "build",
+   "filePath": "src/App.tsx",
+   "tokensDelta": 37352,
+   "usdDelta": 0.01615,
+   "id": "e015",
+   "tMs": 148136
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:eb51694e",
+   "summary": "Escribe src/estilos.css",
+   "rol": "build",
+   "filePath": "src/estilos.css",
+   "tokensDelta": 37352,
+   "usdDelta": 0.01615,
+   "id": "e016",
+   "tMs": 151068
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:eb51694e",
+   "summary": "Escribe DISENO.md",
+   "rol": "build",
+   "filePath": "DISENO.md",
+   "tokensDelta": 37352,
+   "usdDelta": 0.01615,
+   "id": "e017",
+   "tMs": 155860
+  },
+  {
+   "etapa": "gate",
+   "tipo": "GATE",
+   "actor": "claude:eb51694e",
+   "summary": "npm install",
+   "rol": "build",
+   "command": "(npm install && npx tsc --noEmit && npm run build) > /tmp/gate.log 2>&1; echo exit=$?; tail -25 /tmp/gate.log",
+   "tokensDelta": 37352,
+   "usdDelta": 0.01615,
+   "id": "e018",
+   "tMs": 159014
+  },
+  {
+   "etapa": "gate",
+   "tipo": "GATE",
+   "actor": "claude:eb51694e",
+   "summary": "npm install",
+   "rol": "build",
+   "command": "npm install > /tmp/gate.log 2>&1 && npx tsc --noEmit >> /tmp/gate.log 2>&1 && npm run build >> /tmp/gate.log 2>&1; echo exit=$?; tail -25 /tmp/gate.log",
+   "tokensDelta": 37352,
+   "usdDelta": 0.01615,
+   "id": "e019",
+   "tMs": 161746
+  },
+  {
+   "etapa": "gate",
+   "tipo": "GATE",
+   "actor": "claude:eb51694e",
+   "summary": "npm install",
+   "rol": "build",
+   "command": "npm install",
+   "tokensDelta": 37352,
+   "usdDelta": 0.01615,
+   "id": "e020",
+   "tMs": 163474
+  },
+  {
+   "etapa": "gate",
+   "tipo": "GATE",
+   "actor": "claude:eb51694e",
+   "summary": "npx tsc",
+   "rol": "build",
+   "command": "npx tsc --noEmit; echo tsc=$?",
+   "tokensDelta": 37352,
+   "usdDelta": 0.01615,
+   "id": "e021",
+   "tMs": 175372
+  },
+  {
+   "etapa": "gate",
+   "tipo": "GATE",
+   "actor": "claude:eb51694e",
+   "summary": "npm run",
+   "rol": "build",
+   "command": "npm run build",
+   "tokensDelta": 37352,
+   "usdDelta": 0.01615,
+   "id": "e022",
+   "tMs": 175516
+  },
+  {
+   "etapa": "gate",
+   "tipo": "GATE",
+   "actor": "claude:eb51694e",
+   "summary": "npx tsc",
+   "rol": "build",
+   "command": "npx tsc --noEmit",
+   "tokensDelta": 37352,
+   "usdDelta": 0.01615,
+   "id": "e023",
+   "tMs": 179307
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "CMD",
+   "actor": "claude:eb51694e",
+   "summary": "mkdir -p /tmp/chk && npx esbuild src/engine/runner.ts --bundle --format=esm --outfile=/tmp/chk/r.mjs --log-level=error &",
+   "rol": "build",
+   "command": "mkdir -p /tmp/chk && npx esbuild src/engine/runner.ts --bundle --format=esm --outfile=/tmp/chk/r.mjs --log-level=error && cat > /tmp/chk/t.mjs <<'E'\nimport { nuevo, paso } from './r.mjs';\nlet e = { ...nuevo(7, 0), fase: 'jugando' };\ne = paso(e, 16, { saltar: true });\nconsole.log(e.obstaculos[0].x, e",
+   "tokensDelta": 37352,
+   "usdDelta": 0.01615,
+   "id": "e024",
+   "tMs": 186263
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:eb51694e",
+   "summary": "Escribe /tmp/chk/t.mjs",
+   "rol": "build",
+   "filePath": "/tmp/chk/t.mjs",
+   "tokensDelta": 37352,
+   "usdDelta": 0.01615,
+   "id": "e025",
+   "tMs": 188753
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "CMD",
+   "actor": "claude:eb51694e",
+   "summary": "npx esbuild src/engine/runner.ts --bundle --format=esm --outfile=/tmp/chk/r.mjs --log-level=error; node /tmp/chk/t.mjs",
+   "rol": "build",
+   "command": "npx esbuild src/engine/runner.ts --bundle --format=esm --outfile=/tmp/chk/r.mjs --log-level=error; node /tmp/chk/t.mjs",
+   "tokensDelta": 37352,
+   "usdDelta": 0.01615,
+   "id": "e026",
+   "tMs": 189144
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:eb51694e",
+   "summary": "Escribe scripts/verificar-motor.mjs",
+   "rol": "build",
+   "filePath": "scripts/verificar-motor.mjs",
+   "tokensDelta": 37352,
+   "usdDelta": 0.01615,
+   "id": "e027",
+   "tMs": 194722
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "CMD",
+   "actor": "claude:eb51694e",
+   "summary": "npx esbuild src/engine/runner.ts --bundle --format=esm --outfile=node_modules/.cache/runner.mjs --log-level=error",
+   "rol": "build",
+   "command": "npx esbuild src/engine/runner.ts --bundle --format=esm --outfile=node_modules/.cache/runner.mjs --log-level=error",
+   "tokensDelta": 37352,
+   "usdDelta": 0.01615,
+   "id": "e028",
+   "tMs": 195057
+  },
+  {
+   "etapa": "progreso",
+   "tipo": "CMD",
+   "actor": "claude:eb51694e",
+   "summary": "l motor vive en\nsrc/engine sin DOM para poder compararlo contra el modelo del evaluador.\" && git log --oneline | head -3",
+   "rol": "build",
+   "command": "rm scripts/verificar-motor.mjs; git add DISENO.md index.html package.json package-lock.json tsconfig.json vite.config.ts src && git commit -q -m \"Implementa Sin Conexión: motor determinista, canvas, controles, tarjeta PNG\n\nEntrega la historia US-001 completa según PRD-04 y ACEPTACION. El motor vive ",
+   "tokensDelta": 37352,
+   "usdDelta": 0.01615,
+   "id": "e029",
+   "tMs": 200371
+  },
+  {
+   "etapa": "progreso",
+   "tipo": "FILE",
+   "actor": "claude:eb51694e",
+   "summary": "Escribe scripts/ralph/progress.txt por bash",
+   "rol": "build",
+   "filePath": "scripts/ralph/progress.txt",
+   "command": "sed -i 's/\"passes\": false/\"passes\": true/' scripts/ralph/prd.json && printf '\\n## US-001\\n- Implementado todo el PRD (motor, canvas, controles, tarjeta, record, DISENO.md).\\n- Gate: npm install OK; npx tsc --noEmit sin salida (OK); npm run build OK (dist/index.html, 1 CSS, 1 JS).\\n- No se probó en n",
+   "tokensDelta": 37352,
+   "usdDelta": 0.01615,
+   "id": "e030",
+   "tMs": 205037
+  },
+  {
+   "etapa": "prd",
+   "tipo": "FILE",
+   "actor": "ralph.sh",
+   "summary": "prd.json: historias de usuario",
+   "rol": "build",
+   "tokensDelta": 37352,
+   "usdDelta": 0.01615,
+   "id": "e031",
+   "tMs": 205243
+  },
+  {
+   "etapa": "evaluador",
+   "tipo": "EVAL",
+   "actor": "evaluador",
+   "summary": "Evalúa candidato 1",
+   "candidato": 1,
+   "id": "e032",
+   "tMs": 219023
+  },
+  {
+   "etapa": "evaluador",
+   "tipo": "EVAL",
+   "actor": "evaluador",
+   "summary": "Candidato 1: todos los criterios en verde",
+   "candidato": 1,
+   "fallidos": [],
+   "id": "e033",
+   "tMs": 314323
+  },
+  {
+   "etapa": "evaluador",
+   "tipo": "EVAL",
+   "actor": "evaluador",
+   "summary": "Evalúa candidato 2",
+   "candidato": 2,
+   "id": "e034",
+   "tMs": 314678
+  },
+  {
+   "etapa": "evaluador",
+   "tipo": "EVAL",
+   "actor": "evaluador",
+   "summary": "Candidato 2: todos los criterios en verde",
+   "candidato": 2,
+   "fallidos": [],
+   "id": "e035",
+   "tMs": 360578
+  },
+  {
+   "etapa": "visual",
+   "tipo": "WAIT",
+   "actor": "revisor humano",
+   "summary": "Espera revisión visual (0.5 min)",
+   "id": "e036",
+   "tMs": 388159
+  },
+  {
+   "etapa": "visual",
+   "tipo": "VISUAL",
+   "actor": "revisor humano",
+   "summary": "Revisión visual: PASS",
+   "candidato": 2,
+   "veredicto": "PASS",
+   "id": "e037",
+   "tMs": 388168
+  }
+ ],
+ "resultado": {
+  "aceptada": true,
+  "curva": [
+   0,
+   0
+  ],
+  "rechazosVisuales": 0,
+  "minutos": 3.6,
+  "usd": 0.52,
+  "tokens": 1195265
+ }
+}

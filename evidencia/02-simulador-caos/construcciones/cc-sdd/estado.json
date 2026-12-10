@@ -1,0 +1,46 @@
+{
+  "producto": "02-simulador-caos",
+  "metodo": "cc-sdd",
+  "fase": "aceptada",
+  "intento": 1,
+  "candidato": 2,
+  "historial": [
+    {
+      "evento": "construccion",
+      "rol": "build",
+      "codigo": 0,
+      "segundos": 559.4,
+      "cambio_producto": true,
+      "ts": 1796269764.4652503
+    },
+    {
+      "evento": "evaluacion",
+      "candidato": 1,
+      "fallidos": [],
+      "segundos": 110.1,
+      "ts": 1796269874.867672
+    },
+    {
+      "evento": "evaluacion",
+      "candidato": 2,
+      "fallidos": [],
+      "segundos": 117.0,
+      "ts": 1796269992.3458824
+    },
+    {
+      "evento": "espera",
+      "motivo": "revisión visual",
+      "segundos": 20.8,
+      "ts": 1796270013.111609
+    },
+    {
+      "evento": "revision_visual",
+      "candidato": 2,
+      "veredicto": "VEREDICTO VISUAL: PASS",
+      "ts": 1796270013.1214008
+    }
+  ],
+  "inicio": 1796269198.8834176,
+  "repeticion_de": 1,
+  "fin": 1796270020.9653144
+}

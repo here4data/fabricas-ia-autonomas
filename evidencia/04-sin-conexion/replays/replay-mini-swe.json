@@ -1,0 +1,327 @@
+{
+ "schema": "factory-replay/2",
+ "prd": {
+  "id": "04-sin-conexion",
+  "nombre": "Sin Conexión"
+ },
+ "factory": {
+  "id": "mini-swe",
+  "base": "mini-swe",
+  "nombre": "mini-SWE-agent",
+  "cliente": "claude",
+  "modelo": "sonnet",
+  "etapas": [
+   {
+    "id": "bucle",
+    "label": "Bucle bash",
+    "tipo": "SESSION"
+   },
+   {
+    "id": "explorar",
+    "label": "Paso · explora",
+    "tipo": "TOOL"
+   },
+   {
+    "id": "implementar",
+    "label": "Paso · escribe",
+    "tipo": "FILE"
+   },
+   {
+    "id": "gate",
+    "label": "Paso · gate",
+    "tipo": "GATE"
+   },
+   {
+    "id": "submit",
+    "label": "Submit",
+    "tipo": "CMD"
+   },
+   {
+    "id": "evaluador",
+    "label": "Evaluador independiente",
+    "tipo": "EVAL"
+   },
+   {
+    "id": "visual",
+    "label": "Revisión visual",
+    "tipo": "VISUAL"
+   }
+  ]
+ },
+ "startedAt": "2026-12-03T10:02:34-05:00",
+ "totalDurationMs": 568451,
+ "events": [
+  {
+   "etapa": "bucle",
+   "tipo": "SESSION",
+   "actor": "carril",
+   "summary": "Sesión build (claude, sonnet)",
+   "rol": "build",
+   "tokensDelta": 19780,
+   "usdDelta": 0.06639,
+   "id": "e000",
+   "tMs": 0
+  },
+  {
+   "etapa": "explorar",
+   "tipo": "TOOL",
+   "actor": "mini:build",
+   "summary": "Lee 2 archivos o salidas",
+   "rol": "build",
+   "tokensDelta": 19780,
+   "usdDelta": 0.06639,
+   "id": "e001",
+   "tMs": 10274
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "CMD",
+   "actor": "mini:build",
+   "summary": "cd <repo>/pilotos/04-sin-conexion/rutas/mini-swe/producto && awk '/^### 4.2/{f=1} /^## 5\\./{f=0} f' PR",
+   "rol": "build",
+   "command": "cd <repo>/pilotos/04-sin-conexion/rutas/mini-swe/producto && awk '/^### 4.2/{f=1} /^## 5\\./{f=0} f' PRD-04.md",
+   "tokensDelta": 19780,
+   "usdDelta": 0.06639,
+   "id": "e002",
+   "tMs": 21645
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "CMD",
+   "actor": "mini:build",
+   "summary": "cd <repo>/pilotos/04-sin-conexion/rutas/mini-swe/producto && node -v && npm -v && git status --short |",
+   "rol": "build",
+   "command": "cd <repo>/pilotos/04-sin-conexion/rutas/mini-swe/producto && node -v && npm -v && git status --short | head</parameter>",
+   "tokensDelta": 19780,
+   "usdDelta": 0.06639,
+   "id": "e003",
+   "tMs": 27528
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "CMD",
+   "actor": "mini:build",
+   "summary": "cd <repo>/pilotos/04-sin-conexion/rutas/mini-swe/producto && node -v && npm -v && git status --short |",
+   "rol": "build",
+   "command": "cd <repo>/pilotos/04-sin-conexion/rutas/mini-swe/producto && node -v && npm -v && git status --short | head",
+   "tokensDelta": 19780,
+   "usdDelta": 0.06639,
+   "id": "e004",
+   "tMs": 33459
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "mini:build",
+   "summary": "Escribe 4 archivos por bash: package.json, tsconfig.json, vite.config.ts, index.html",
+   "rol": "build",
+   "filePath": "package.json",
+   "command": "cd <repo>/pilotos/04-sin-conexion/rutas/mini-swe/producto && mkdir -p src/engine src/render src/share && cat > package.json <<'EOF'\n{\n  \"name\": \"sin-conexion\",\n  \"private\": true,\n  \"version\": \"1.0.0\",\n  \"type\": \"module\",\n  \"scripts\": {\n    \"dev\": \"vite\",\n    \"build\": \"tsc --noEmit ",
+   "tokensDelta": 19780,
+   "usdDelta": 0.06639,
+   "id": "e005",
+   "tMs": 47393
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "mini:build",
+   "summary": "Escribe 2 archivos por bash: src/engine/random.ts, src/engine/runner.ts",
+   "rol": "build",
+   "filePath": "src/engine/random.ts",
+   "command": "cd <repo>/pilotos/04-sin-conexion/rutas/mini-swe/producto && cat > src/engine/random.ts <<'EOF'\nexport function mulberry32(semilla: number): () => number {\n  let a = semilla >>> 0;\n  return () => {\n    a = (a + 0x6d2b79f5) >>> 0;\n    let z = Math.imul(a ^ (a >>> 15), a | 1);\n    z ",
+   "tokensDelta": 19780,
+   "usdDelta": 0.06639,
+   "id": "e006",
+   "tMs": 77752
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "mini:build",
+   "summary": "Escribe 2 archivos por bash: src/engine/random.ts, src/engine/runner.ts",
+   "rol": "build",
+   "filePath": "src/engine/random.ts",
+   "command": "cd <repo>/pilotos/04-sin-conexion/rutas/mini-swe/producto && cat > src/engine/random.ts <<'EOF'\nexport function mulberry32(semilla: number): () => number {\n  let a = semilla >>> 0;\n  return () => {\n    a = (a + 0x6d2b79f5) >>> 0;\n    let z = Math.imul(a ^ (a >>> 15), a | 1);\n    z ",
+   "tokensDelta": 19780,
+   "usdDelta": 0.06639,
+   "id": "e007",
+   "tMs": 96594
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "CMD",
+   "actor": "mini:build",
+   "summary": "cd <repo>/pilotos/04-sin-conexion/rutas/mini-swe/producto && T=$(mktemp -d) && cat > $T/t.ts <<'EOF'\ni",
+   "rol": "build",
+   "command": "cd <repo>/pilotos/04-sin-conexion/rutas/mini-swe/producto && T=$(mktemp -d) && cat > $T/t.ts <<'EOF'\nimport { crearMotor, pasoMotor } from '<repo>/pilotos/04-sin-conexion/rutas/mini-swe/producto/src/engine/runner';\nconst m = crearMotor(7, 0);\nm.estado.fase = 'juga",
+   "tokensDelta": 19780,
+   "usdDelta": 0.06639,
+   "id": "e008",
+   "tMs": 110629
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "mini:build",
+   "summary": "Escribe 9 archivos por bash: src/vite-env.d.ts, src/control.ts, src/render/texto.ts, src/render/escena.ts…",
+   "rol": "build",
+   "filePath": "src/vite-env.d.ts",
+   "command": "cd <repo>/pilotos/04-sin-conexion/rutas/mini-swe/producto && mkdir -p src/render src/share && cat > src/vite-env.d.ts <<'EOF'\n/// <reference types=\"vite/client\" />\nEOF\ncat > src/control.ts <<'EOF'\nimport { crearMotor, pasoMotor, reiniciar } from './engine/runner';\nimport type { Ent",
+   "tokensDelta": 19780,
+   "usdDelta": 0.06639,
+   "id": "e009",
+   "tMs": 330709
+  },
+  {
+   "etapa": "gate",
+   "tipo": "GATE",
+   "actor": "mini:build",
+   "summary": "npm install",
+   "rol": "build",
+   "command": "cd <repo>/pilotos/04-sin-conexion/rutas/mini-swe/producto && sed -i \"s/    if (this.motor.estado.fase === 'fin') {/    const faseFinal: Fase = this.motor.estado.fase;\\n    if (faseFinal === 'fin') {/\" src/control.ts && sed -i \"s/import type { Entrada, Estado, Motor } from/import ty",
+   "tokensDelta": 19780,
+   "usdDelta": 0.06639,
+   "id": "e010",
+   "tMs": 341286
+  },
+  {
+   "etapa": "gate",
+   "tipo": "GATE",
+   "actor": "mini:build",
+   "summary": "npx tsc",
+   "rol": "build",
+   "command": "cd <repo>/pilotos/04-sin-conexion/rutas/mini-swe/producto && sed -i \"s/    const faseFinal: Fase = this.motor.estado.fase;/    const faseFinal = this.faseActual();/\" src/control.ts && sed -i \"s/^  accionSaltar(): void {/  faseActual(): Fase {\\n    return this.motor.estado.fase;\\n  ",
+   "tokensDelta": 19780,
+   "usdDelta": 0.06639,
+   "id": "e011",
+   "tMs": 351285
+  },
+  {
+   "etapa": "gate",
+   "tipo": "GATE",
+   "actor": "mini:build",
+   "summary": "npm install",
+   "rol": "build",
+   "command": "cd <repo>/pilotos/04-sin-conexion/rutas/mini-swe/producto && (npm install && npx tsc --noEmit && npm run build) > /tmp/gate.log 2>&1; echo \"exit=$?\"; tail -15 /tmp/gate.log; git status --short",
+   "tokensDelta": 19780,
+   "usdDelta": 0.06639,
+   "id": "e012",
+   "tMs": 366956
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "CMD",
+   "actor": "mini:build",
+   "summary": "cd <repo>/pilotos/04-sin-conexion/rutas/mini-swe/producto && git add DISENO.md index.html package-lock",
+   "rol": "build",
+   "command": "cd <repo>/pilotos/04-sin-conexion/rutas/mini-swe/producto && git add DISENO.md index.html package-lock.json package.json tsconfig.json vite.config.ts src && git commit -q -m \"Implementa Sin Conexión según PRD-04\" -m \"El PRD fija el motor determinista (§4) y la interfaz observable d",
+   "tokensDelta": 19780,
+   "usdDelta": 0.06639,
+   "id": "e013",
+   "tMs": 391108
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "CMD",
+   "actor": "mini:build",
+   "summary": "cd <repo>/pilotos/04-sin-conexion/rutas/mini-swe/producto && git add DISENO.md index.html package-lock",
+   "rol": "build",
+   "command": "cd <repo>/pilotos/04-sin-conexion/rutas/mini-swe/producto && git add DISENO.md index.html package-lock.json package.json tsconfig.json vite.config.ts src && git commit -q -m \"Implementa Sin Conexión según PRD-04\" -m \"El PRD fija el motor determinista (§4) y la interfaz observable d",
+   "tokensDelta": 19780,
+   "usdDelta": 0.06639,
+   "id": "e014",
+   "tMs": 397579
+  },
+  {
+   "etapa": "explorar",
+   "tipo": "TOOL",
+   "actor": "mini:build",
+   "summary": "Lee echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT",
+   "rol": "build",
+   "command": "echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT",
+   "tokensDelta": 19780,
+   "usdDelta": 0.06639,
+   "id": "e015",
+   "tMs": 406379
+  },
+  {
+   "etapa": "submit",
+   "tipo": "CMD",
+   "actor": "mini-swe-agent",
+   "summary": "build: Submitted",
+   "rol": "build",
+   "tokensDelta": 19780,
+   "usdDelta": 0.06639,
+   "id": "e016",
+   "tMs": 406390
+  },
+  {
+   "etapa": "evaluador",
+   "tipo": "EVAL",
+   "actor": "evaluador",
+   "summary": "Evalúa candidato 1",
+   "candidato": 1,
+   "id": "e017",
+   "tMs": 410400
+  },
+  {
+   "etapa": "evaluador",
+   "tipo": "EVAL",
+   "actor": "evaluador",
+   "summary": "Candidato 1: todos los criterios en verde",
+   "candidato": 1,
+   "fallidos": [],
+   "id": "e018",
+   "tMs": 467000
+  },
+  {
+   "etapa": "evaluador",
+   "tipo": "EVAL",
+   "actor": "evaluador",
+   "summary": "Evalúa candidato 2",
+   "candidato": 2,
+   "id": "e019",
+   "tMs": 467324
+  },
+  {
+   "etapa": "evaluador",
+   "tipo": "EVAL",
+   "actor": "evaluador",
+   "summary": "Candidato 2: todos los criterios en verde",
+   "candidato": 2,
+   "fallidos": [],
+   "id": "e020",
+   "tMs": 532024
+  },
+  {
+   "etapa": "visual",
+   "tipo": "WAIT",
+   "actor": "revisor humano",
+   "summary": "Espera revisión visual (0.6 min)",
+   "id": "e021",
+   "tMs": 567442
+  },
+  {
+   "etapa": "visual",
+   "tipo": "VISUAL",
+   "actor": "revisor humano",
+   "summary": "Revisión visual: PASS",
+   "candidato": 2,
+   "veredicto": "PASS",
+   "id": "e022",
+   "tMs": 567451
+  }
+ ],
+ "resultado": {
+  "aceptada": true,
+  "curva": [
+   0,
+   0
+  ],
+  "rechazosVisuales": 0,
+  "minutos": 6.8,
+  "usd": 1.13,
+  "tokens": 336263
+ }
+}

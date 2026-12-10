@@ -1,0 +1,16 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root { min-height: 100%; }
+body {
+  margin: 0;
+  background: #050507;
+  color: #E2E8F0;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+}
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.panel { background: #0F1117; border: 1px solid #1E293B; border-radius: 8px; }
+.wrapany { overflow-wrap: anywhere; }
+@keyframes stagepulse { 0%, 100% { stroke-opacity: 1; } 50% { stroke-opacity: 0.3; } }
+.stage-active { animation: stagepulse 1.2s ease-in-out infinite; }

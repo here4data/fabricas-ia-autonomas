@@ -1,0 +1,679 @@
+{
+ "schema": "factory-replay/2",
+ "prd": {
+  "id": "02-simulador-caos",
+  "nombre": "Simulador de Caos: Datos vs. IA"
+ },
+ "factory": {
+  "id": "openspec",
+  "base": "openspec",
+  "nombre": "OpenSpec",
+  "cliente": "claude",
+  "modelo": "sonnet",
+  "etapas": [
+   {
+    "id": "init",
+    "label": "openspec init",
+    "tipo": "CMD"
+   },
+   {
+    "id": "explorar",
+    "label": "Lee PRD y contrato",
+    "tipo": "TOOL"
+   },
+   {
+    "id": "proposal",
+    "label": "proposal.md",
+    "tipo": "FILE"
+   },
+   {
+    "id": "design",
+    "label": "design.md",
+    "tipo": "FILE"
+   },
+   {
+    "id": "tasks",
+    "label": "tasks.md",
+    "tipo": "FILE"
+   },
+   {
+    "id": "specs",
+    "label": "specs/",
+    "tipo": "FILE"
+   },
+   {
+    "id": "implementar",
+    "label": "Implementa",
+    "tipo": "FILE"
+   },
+   {
+    "id": "gate",
+    "label": "gate",
+    "tipo": "GATE"
+   },
+   {
+    "id": "validate",
+    "label": "openspec validate",
+    "tipo": "CMD"
+   },
+   {
+    "id": "evaluador",
+    "label": "Evaluador independiente",
+    "tipo": "EVAL"
+   },
+   {
+    "id": "visual",
+    "label": "Revisión visual",
+    "tipo": "VISUAL"
+   }
+  ]
+ },
+ "startedAt": "2026-12-02T22:28:51-05:00",
+ "totalDurationMs": 687882,
+ "events": [
+  {
+   "etapa": "init",
+   "tipo": "SESSION",
+   "actor": "carril",
+   "summary": "Sesión build (claude, sonnet)",
+   "rol": "build",
+   "tokensDelta": 40925,
+   "usdDelta": 0.01725,
+   "id": "e000",
+   "tMs": 0
+  },
+  {
+   "etapa": "explorar",
+   "tipo": "TOOL",
+   "actor": "claude:42084e16",
+   "summary": "Lee 6 archivos o salidas",
+   "rol": "build",
+   "tokensDelta": 40925,
+   "usdDelta": 0.01725,
+   "id": "e001",
+   "tMs": 7913
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "CMD",
+   "actor": "claude:42084e16",
+   "summary": "command -v openspec npx; openspec --version; openspec context --json 2>&1 | head -30",
+   "rol": "build",
+   "command": "command -v openspec npx; openspec --version; openspec context --json 2>&1 | head -30",
+   "tokensDelta": 40925,
+   "usdDelta": 0.01725,
+   "id": "e002",
+   "tMs": 16001
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "CMD",
+   "actor": "claude:42084e16",
+   "summary": "openspec context --json",
+   "rol": "build",
+   "command": "openspec context --json",
+   "tokensDelta": 40925,
+   "usdDelta": 0.01725,
+   "id": "e003",
+   "tMs": 17387
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "CMD",
+   "actor": "claude:42084e16",
+   "summary": "which openspec",
+   "rol": "build",
+   "command": "which openspec",
+   "tokensDelta": 40925,
+   "usdDelta": 0.01725,
+   "id": "e004",
+   "tMs": 18904
+  },
+  {
+   "etapa": "explorar",
+   "tipo": "TOOL",
+   "actor": "claude:42084e16",
+   "summary": "Lee cat .agents/skills/openspec/references/without-skills.md | head -60",
+   "rol": "build",
+   "command": "cat .agents/skills/openspec/references/without-skills.md | head -60",
+   "tokensDelta": 40925,
+   "usdDelta": 0.01725,
+   "id": "e005",
+   "tMs": 21236
+  },
+  {
+   "etapa": "validate",
+   "tipo": "CMD",
+   "actor": "claude:42084e16",
+   "summary": "d=openspec/changes/02-simulador-caos; mkdir -p $d/specs/{spa-foundation,chaos-engine,particle-simulation,scenario-contro",
+   "rol": "build",
+   "command": "d=openspec/changes/02-simulador-caos; mkdir -p $d/specs/{spa-foundation,chaos-engine,particle-simulation,scenario-controls,live-metrics,radiography-export}\nprintf 'schema: spec-driven\\ncreated: 2026-12-02\\n' > $d/.openspec.yaml\ncat > $d/proposal.md <<'EOF'\n## Why\n\nPRD-02 asks for an interactive, ful",
+   "tokensDelta": 40925,
+   "usdDelta": 0.01725,
+   "id": "e006",
+   "tMs": 71489
+  },
+  {
+   "etapa": "validate",
+   "tipo": "CMD",
+   "actor": "claude:42084e16",
+   "summary": "d=openspec/changes/02-simulador-caos; mkdir -p $d/specs/spa-foundation $d/specs/chaos-engine $d/specs/particle-simulatio",
+   "rol": "build",
+   "command": "d=openspec/changes/02-simulador-caos; mkdir -p $d/specs/spa-foundation $d/specs/chaos-engine $d/specs/particle-simulation $d/specs/scenario-controls $d/specs/live-metrics $d/specs/radiography-export src/types src/utils src/components\nprintf 'schema: spec-driven\\ncreated: 2026-12-02\\n' > $d/.openspec",
+   "tokensDelta": 40925,
+   "usdDelta": 0.01725,
+   "id": "e007",
+   "tMs": 86600
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "CMD",
+   "actor": "claude:42084e16",
+   "summary": "mkdir -p openspec/changes/02-simulador-caos/specs/spa-foundation openspec/changes/02-simulador-caos/specs/chaos-engine o",
+   "rol": "build",
+   "command": "mkdir -p openspec/changes/02-simulador-caos/specs/spa-foundation openspec/changes/02-simulador-caos/specs/chaos-engine openspec/changes/02-simulador-caos/specs/particle-simulation openspec/changes/02-simulador-caos/specs/scenario-controls openspec/changes/02-simulador-caos/specs/live-metrics openspe",
+   "tokensDelta": 40925,
+   "usdDelta": 0.01725,
+   "id": "e008",
+   "tMs": 89141
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:42084e16",
+   "summary": "Escribe openspec/changes/02-simulador-caos/.openspec.yaml",
+   "rol": "build",
+   "filePath": "openspec/changes/02-simulador-caos/.openspec.yaml",
+   "tokensDelta": 40925,
+   "usdDelta": 0.01725,
+   "id": "e009",
+   "tMs": 92588
+  },
+  {
+   "etapa": "proposal",
+   "tipo": "FILE",
+   "actor": "claude:42084e16",
+   "summary": "Escribe openspec/changes/02-simulador-caos/proposal.md",
+   "rol": "build",
+   "filePath": "openspec/changes/02-simulador-caos/proposal.md",
+   "tokensDelta": 40925,
+   "usdDelta": 0.01725,
+   "id": "e010",
+   "tMs": 96907
+  },
+  {
+   "etapa": "design",
+   "tipo": "FILE",
+   "actor": "claude:42084e16",
+   "summary": "Escribe openspec/changes/02-simulador-caos/design.md",
+   "rol": "build",
+   "filePath": "openspec/changes/02-simulador-caos/design.md",
+   "tokensDelta": 40925,
+   "usdDelta": 0.01725,
+   "id": "e011",
+   "tMs": 103288
+  },
+  {
+   "etapa": "tasks",
+   "tipo": "FILE",
+   "actor": "claude:42084e16",
+   "summary": "Escribe openspec/changes/02-simulador-caos/tasks.md",
+   "rol": "build",
+   "filePath": "openspec/changes/02-simulador-caos/tasks.md",
+   "tokensDelta": 40925,
+   "usdDelta": 0.01725,
+   "id": "e012",
+   "tMs": 105538
+  },
+  {
+   "etapa": "specs",
+   "tipo": "FILE",
+   "actor": "claude:42084e16",
+   "summary": "Escribe openspec/changes/02-simulador-caos/specs/spa-foundation/spec.md",
+   "rol": "build",
+   "filePath": "openspec/changes/02-simulador-caos/specs/spa-foundation/spec.md",
+   "tokensDelta": 40925,
+   "usdDelta": 0.01725,
+   "id": "e013",
+   "tMs": 111208
+  },
+  {
+   "etapa": "specs",
+   "tipo": "FILE",
+   "actor": "claude:42084e16",
+   "summary": "Escribe openspec/changes/02-simulador-caos/specs/chaos-engine/spec.md",
+   "rol": "build",
+   "filePath": "openspec/changes/02-simulador-caos/specs/chaos-engine/spec.md",
+   "tokensDelta": 40925,
+   "usdDelta": 0.01725,
+   "id": "e014",
+   "tMs": 116358
+  },
+  {
+   "etapa": "specs",
+   "tipo": "FILE",
+   "actor": "claude:42084e16",
+   "summary": "Escribe openspec/changes/02-simulador-caos/specs/particle-simulation/spec.md",
+   "rol": "build",
+   "filePath": "openspec/changes/02-simulador-caos/specs/particle-simulation/spec.md",
+   "tokensDelta": 40925,
+   "usdDelta": 0.01725,
+   "id": "e015",
+   "tMs": 122695
+  },
+  {
+   "etapa": "specs",
+   "tipo": "FILE",
+   "actor": "claude:42084e16",
+   "summary": "Escribe openspec/changes/02-simulador-caos/specs/scenario-controls/spec.md",
+   "rol": "build",
+   "filePath": "openspec/changes/02-simulador-caos/specs/scenario-controls/spec.md",
+   "tokensDelta": 40925,
+   "usdDelta": 0.01725,
+   "id": "e016",
+   "tMs": 126400
+  },
+  {
+   "etapa": "specs",
+   "tipo": "FILE",
+   "actor": "claude:42084e16",
+   "summary": "Escribe openspec/changes/02-simulador-caos/specs/live-metrics/spec.md",
+   "rol": "build",
+   "filePath": "openspec/changes/02-simulador-caos/specs/live-metrics/spec.md",
+   "tokensDelta": 40925,
+   "usdDelta": 0.01725,
+   "id": "e017",
+   "tMs": 129109
+  },
+  {
+   "etapa": "specs",
+   "tipo": "FILE",
+   "actor": "claude:42084e16",
+   "summary": "Escribe openspec/changes/02-simulador-caos/specs/radiography-export/spec.md",
+   "rol": "build",
+   "filePath": "openspec/changes/02-simulador-caos/specs/radiography-export/spec.md",
+   "tokensDelta": 40925,
+   "usdDelta": 0.01725,
+   "id": "e018",
+   "tMs": 132122
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:42084e16",
+   "summary": "Escribe package.json",
+   "rol": "build",
+   "filePath": "package.json",
+   "tokensDelta": 40925,
+   "usdDelta": 0.01725,
+   "id": "e019",
+   "tMs": 138841
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:42084e16",
+   "summary": "Escribe vite.config.ts",
+   "rol": "build",
+   "filePath": "vite.config.ts",
+   "tokensDelta": 40925,
+   "usdDelta": 0.01725,
+   "id": "e020",
+   "tMs": 139357
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:42084e16",
+   "summary": "Escribe postcss.config.js",
+   "rol": "build",
+   "filePath": "postcss.config.js",
+   "tokensDelta": 40925,
+   "usdDelta": 0.01725,
+   "id": "e021",
+   "tMs": 140156
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:42084e16",
+   "summary": "Escribe tailwind.config.js",
+   "rol": "build",
+   "filePath": "tailwind.config.js",
+   "tokensDelta": 40925,
+   "usdDelta": 0.01725,
+   "id": "e022",
+   "tMs": 140956
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:42084e16",
+   "summary": "Escribe tsconfig.json",
+   "rol": "build",
+   "filePath": "tsconfig.json",
+   "tokensDelta": 40925,
+   "usdDelta": 0.01725,
+   "id": "e023",
+   "tMs": 142309
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:42084e16",
+   "summary": "Escribe index.html",
+   "rol": "build",
+   "filePath": "index.html",
+   "tokensDelta": 40925,
+   "usdDelta": 0.01725,
+   "id": "e024",
+   "tMs": 143611
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:42084e16",
+   "summary": "Escribe src/main.tsx",
+   "rol": "build",
+   "filePath": "src/main.tsx",
+   "tokensDelta": 40925,
+   "usdDelta": 0.01725,
+   "id": "e025",
+   "tMs": 144157
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:42084e16",
+   "summary": "Escribe src/index.css",
+   "rol": "build",
+   "filePath": "src/index.css",
+   "tokensDelta": 40925,
+   "usdDelta": 0.01725,
+   "id": "e026",
+   "tMs": 147128
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:42084e16",
+   "summary": "Escribe src/types/simulation.ts",
+   "rol": "build",
+   "filePath": "src/types/simulation.ts",
+   "tokensDelta": 40925,
+   "usdDelta": 0.01725,
+   "id": "e027",
+   "tMs": 149363
+  },
+  {
+   "etapa": "gate",
+   "tipo": "GATE",
+   "actor": "claude:42084e16",
+   "summary": "npm install",
+   "rol": "build",
+   "command": "npm install > /tmp/npm-install.log 2>&1; echo exit=$?; tail -5 /tmp/npm-install.log",
+   "tokensDelta": 40925,
+   "usdDelta": 0.01725,
+   "id": "e028",
+   "tMs": 152037
+  },
+  {
+   "etapa": "gate",
+   "tipo": "GATE",
+   "actor": "claude:42084e16",
+   "summary": "npm install",
+   "rol": "build",
+   "command": "npm install",
+   "tokensDelta": 40925,
+   "usdDelta": 0.01725,
+   "id": "e029",
+   "tMs": 153684
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:42084e16",
+   "summary": "Escribe src/utils/chaosEngine.ts",
+   "rol": "build",
+   "filePath": "src/utils/chaosEngine.ts",
+   "tokensDelta": 40925,
+   "usdDelta": 0.01725,
+   "id": "e030",
+   "tMs": 176390
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:42084e16",
+   "summary": "Escribe src/components/ParticleCanvas.tsx",
+   "rol": "build",
+   "filePath": "src/components/ParticleCanvas.tsx",
+   "tokensDelta": 40925,
+   "usdDelta": 0.01725,
+   "id": "e031",
+   "tMs": 204032
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:42084e16",
+   "summary": "Escribe src/components/ControlPanel.tsx",
+   "rol": "build",
+   "filePath": "src/components/ControlPanel.tsx",
+   "tokensDelta": 40925,
+   "usdDelta": 0.01725,
+   "id": "e032",
+   "tMs": 214003
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:42084e16",
+   "summary": "Escribe src/components/LiveMetricsBar.tsx",
+   "rol": "build",
+   "filePath": "src/components/LiveMetricsBar.tsx",
+   "tokensDelta": 40925,
+   "usdDelta": 0.01725,
+   "id": "e033",
+   "tMs": 217548
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:42084e16",
+   "summary": "Escribe src/App.tsx",
+   "rol": "build",
+   "filePath": "src/App.tsx",
+   "tokensDelta": 40925,
+   "usdDelta": 0.01725,
+   "id": "e034",
+   "tMs": 221293
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:42084e16",
+   "summary": "Escribe src/utils/exportReportPng.ts",
+   "rol": "build",
+   "filePath": "src/utils/exportReportPng.ts",
+   "tokensDelta": 40925,
+   "usdDelta": 0.01725,
+   "id": "e035",
+   "tMs": 232813
+  },
+  {
+   "etapa": "gate",
+   "tipo": "GATE",
+   "actor": "claude:42084e16",
+   "summary": "npm install",
+   "rol": "build",
+   "command": "npm install && npx tsc --noEmit && npm run build",
+   "tokensDelta": 40925,
+   "usdDelta": 0.01725,
+   "id": "e036",
+   "tMs": 235424
+  },
+  {
+   "etapa": "explorar",
+   "tipo": "TOOL",
+   "actor": "claude:42084e16",
+   "summary": "Lee cat > /tmp/check.mts <<'EOF'\nimport { calculateLiveKPIs, PRESETS, DEFAULT_PARAMS, createParticle, stepParticle } fro",
+   "rol": "build",
+   "command": "cat > /tmp/check.mts <<'EOF'\nimport { calculateLiveKPIs, PRESETS, DEFAULT_PARAMS, createParticle, stepParticle } from \"<repo>/pilotos/02-simulador-caos/rutas/openspec/producto/src/utils/chaosEngine.ts\";\nfor (const [n,p] of Object.entries({default:DEFAULT_PARAMS,...PRESETS})) { cons",
+   "tokensDelta": 40925,
+   "usdDelta": 0.01725,
+   "id": "e037",
+   "tMs": 278561
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:42084e16",
+   "summary": "Escribe /tmp/check.mts",
+   "rol": "build",
+   "filePath": "/tmp/check.mts",
+   "tokensDelta": 40925,
+   "usdDelta": 0.01725,
+   "id": "e038",
+   "tMs": 282993
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "claude:42084e16",
+   "summary": "Escribe scripts/check-engine.mts",
+   "rol": "build",
+   "filePath": "scripts/check-engine.mts",
+   "tokensDelta": 40925,
+   "usdDelta": 0.01725,
+   "id": "e039",
+   "tMs": 288254
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "CMD",
+   "actor": "claude:42084e16",
+   "summary": "node --experimental-strip-types scripts/check-engine.mts",
+   "rol": "build",
+   "command": "node --experimental-strip-types scripts/check-engine.mts",
+   "tokensDelta": 40925,
+   "usdDelta": 0.01725,
+   "id": "e040",
+   "tMs": 290731
+  },
+  {
+   "etapa": "specs",
+   "tipo": "FILE",
+   "actor": "claude:42084e16",
+   "summary": "Escribe openspec/changes/02-simulador-caos/specs/chaos-engine/spec.md",
+   "rol": "build",
+   "filePath": "openspec/changes/02-simulador-caos/specs/chaos-engine/spec.md",
+   "tokensDelta": 40925,
+   "usdDelta": 0.01725,
+   "id": "e041",
+   "tMs": 297111
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "CMD",
+   "actor": "claude:42084e16",
+   "summary": "sed -i 's/- \\[ \\]/- [x]/' openspec/changes/02-simulador-caos/tasks.md && grep -c '\\[x\\]' openspec/changes/02-simulador-c",
+   "rol": "build",
+   "command": "sed -i 's/- \\[ \\]/- [x]/' openspec/changes/02-simulador-caos/tasks.md && grep -c '\\[x\\]' openspec/changes/02-simulador-caos/tasks.md; git status --short",
+   "tokensDelta": 40925,
+   "usdDelta": 0.01725,
+   "id": "e042",
+   "tMs": 297366
+  },
+  {
+   "etapa": "tasks",
+   "tipo": "FILE",
+   "actor": "claude:42084e16",
+   "summary": "Escribe openspec/changes/02-simulador-caos/tasks.md",
+   "rol": "build",
+   "filePath": "openspec/changes/02-simulador-caos/tasks.md",
+   "tokensDelta": 40925,
+   "usdDelta": 0.01725,
+   "id": "e043",
+   "tMs": 301395
+  },
+  {
+   "etapa": "validate",
+   "tipo": "CMD",
+   "actor": "openspec",
+   "summary": "openspec validate --strict (falla)",
+   "rol": "build",
+   "tokensDelta": 40925,
+   "usdDelta": 0.01725,
+   "id": "e044",
+   "tMs": 312210
+  },
+  {
+   "etapa": "evaluador",
+   "tipo": "EVAL",
+   "actor": "evaluador",
+   "summary": "Evalúa candidato 1",
+   "candidato": 1,
+   "id": "e045",
+   "tMs": 317061
+  },
+  {
+   "etapa": "evaluador",
+   "tipo": "EVAL",
+   "actor": "evaluador",
+   "summary": "Candidato 1: todos los criterios en verde",
+   "candidato": 1,
+   "fallidos": [],
+   "id": "e046",
+   "tMs": 459961
+  },
+  {
+   "etapa": "evaluador",
+   "tipo": "EVAL",
+   "actor": "evaluador",
+   "summary": "Evalúa candidato 2",
+   "candidato": 2,
+   "id": "e047",
+   "tMs": 460312
+  },
+  {
+   "etapa": "evaluador",
+   "tipo": "EVAL",
+   "actor": "evaluador",
+   "summary": "Candidato 2: todos los criterios en verde",
+   "candidato": 2,
+   "fallidos": [],
+   "id": "e048",
+   "tMs": 667612
+  },
+  {
+   "etapa": "visual",
+   "tipo": "WAIT",
+   "actor": "revisor humano",
+   "summary": "Espera revisión visual (0.3 min)",
+   "id": "e049",
+   "tMs": 686874
+  },
+  {
+   "etapa": "visual",
+   "tipo": "VISUAL",
+   "actor": "revisor humano",
+   "summary": "Revisión visual: PASS",
+   "candidato": 2,
+   "veredicto": "PASS",
+   "id": "e050",
+   "tMs": 686882
+  }
+ ],
+ "resultado": {
+  "aceptada": true,
+  "curva": [
+   0,
+   0
+  ],
+  "rechazosVisuales": 0,
+  "minutos": 5.3,
+  "usd": 0.78,
+  "tokens": 1841617
+ }
+}

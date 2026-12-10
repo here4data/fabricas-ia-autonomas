@@ -1,0 +1,499 @@
+{
+ "schema": "factory-replay/2",
+ "prd": {
+  "id": "04-sin-conexion",
+  "nombre": "Sin Conexión"
+ },
+ "factory": {
+  "id": "spec",
+  "base": "spec",
+  "nombre": "Spec Kit",
+  "cliente": "copilot",
+  "modelo": "claude-sonnet-5.5",
+  "etapas": [
+   {
+    "id": "workflow",
+    "label": "specify workflow",
+    "tipo": "SESSION"
+   },
+   {
+    "id": "explorar",
+    "label": "Lee PRD y contrato",
+    "tipo": "TOOL"
+   },
+   {
+    "id": "spec",
+    "label": "spec.md",
+    "tipo": "FILE"
+   },
+   {
+    "id": "plan",
+    "label": "plan.md",
+    "tipo": "FILE"
+   },
+   {
+    "id": "tasks",
+    "label": "tasks.md",
+    "tipo": "FILE"
+   },
+   {
+    "id": "implementar",
+    "label": "implement",
+    "tipo": "FILE"
+   },
+   {
+    "id": "gate",
+    "label": "gate",
+    "tipo": "GATE"
+   },
+   {
+    "id": "evaluador",
+    "label": "Evaluador independiente",
+    "tipo": "EVAL"
+   },
+   {
+    "id": "visual",
+    "label": "Revisión visual",
+    "tipo": "VISUAL"
+   }
+  ]
+ },
+ "startedAt": "2026-12-03T09:54:42-05:00",
+ "totalDurationMs": 423020,
+ "events": [
+  {
+   "etapa": "workflow",
+   "tipo": "SESSION",
+   "actor": "carril",
+   "summary": "Sesión build (copilot, claude-sonnet-5.5)",
+   "rol": "build",
+   "tokensDelta": 26222,
+   "usdDelta": 0.0185,
+   "id": "e000",
+   "tMs": 0
+  },
+  {
+   "etapa": "workflow",
+   "tipo": "SESSION",
+   "actor": "specify",
+   "summary": "workflow step_started implement",
+   "rol": "build",
+   "tokensDelta": 26222,
+   "usdDelta": 0.0185,
+   "id": "e001",
+   "tMs": 636
+  },
+  {
+   "etapa": "explorar",
+   "tipo": "TOOL",
+   "actor": "copilot:00dbfaf3",
+   "summary": "Lee 4 archivos o salidas",
+   "rol": "build",
+   "tokensDelta": 26222,
+   "usdDelta": 0.0185,
+   "id": "e002",
+   "tMs": 8763
+  },
+  {
+   "etapa": "spec",
+   "tipo": "FILE",
+   "actor": "copilot:00dbfaf3",
+   "summary": "Escribe specs/04-sin-conexion/spec.md",
+   "rol": "build",
+   "filePath": "specs/04-sin-conexion/spec.md",
+   "tokensDelta": 26222,
+   "usdDelta": 0.0185,
+   "id": "e003",
+   "tMs": 75730
+  },
+  {
+   "etapa": "plan",
+   "tipo": "FILE",
+   "actor": "copilot:00dbfaf3",
+   "summary": "Escribe specs/04-sin-conexion/plan.md",
+   "rol": "build",
+   "filePath": "specs/04-sin-conexion/plan.md",
+   "tokensDelta": 26222,
+   "usdDelta": 0.0185,
+   "id": "e004",
+   "tMs": 75731
+  },
+  {
+   "etapa": "tasks",
+   "tipo": "FILE",
+   "actor": "copilot:00dbfaf3",
+   "summary": "Escribe specs/04-sin-conexion/tasks.md",
+   "rol": "build",
+   "filePath": "specs/04-sin-conexion/tasks.md",
+   "tokensDelta": 26222,
+   "usdDelta": 0.0185,
+   "id": "e005",
+   "tMs": 75731
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "CMD",
+   "actor": "copilot:00dbfaf3",
+   "summary": "cd <repo>/pilotos/04-sin-conexion/rutas/spec/producto && mkdir -p specs/04-sin-conexion src/engine src",
+   "rol": "build",
+   "command": "cd <repo>/pilotos/04-sin-conexion/rutas/spec/producto && mkdir -p specs/04-sin-conexion src/engine src/render src/share scripts",
+   "tokensDelta": 26222,
+   "usdDelta": 0.0185,
+   "id": "e006",
+   "tMs": 77432
+  },
+  {
+   "etapa": "spec",
+   "tipo": "FILE",
+   "actor": "copilot:00dbfaf3",
+   "summary": "Escribe specs/04-sin-conexion/spec.md",
+   "rol": "build",
+   "filePath": "specs/04-sin-conexion/spec.md",
+   "tokensDelta": 26222,
+   "usdDelta": 0.0185,
+   "id": "e007",
+   "tMs": 95888
+  },
+  {
+   "etapa": "plan",
+   "tipo": "FILE",
+   "actor": "copilot:00dbfaf3",
+   "summary": "Escribe specs/04-sin-conexion/plan.md",
+   "rol": "build",
+   "filePath": "specs/04-sin-conexion/plan.md",
+   "tokensDelta": 26222,
+   "usdDelta": 0.0185,
+   "id": "e008",
+   "tMs": 95889
+  },
+  {
+   "etapa": "tasks",
+   "tipo": "FILE",
+   "actor": "copilot:00dbfaf3",
+   "summary": "Escribe specs/04-sin-conexion/tasks.md",
+   "rol": "build",
+   "filePath": "specs/04-sin-conexion/tasks.md",
+   "tokensDelta": 26222,
+   "usdDelta": 0.0185,
+   "id": "e009",
+   "tMs": 95889
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "copilot:00dbfaf3",
+   "summary": "Escribe package.json",
+   "rol": "build",
+   "filePath": "package.json",
+   "tokensDelta": 26222,
+   "usdDelta": 0.0185,
+   "id": "e010",
+   "tMs": 104120
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "copilot:00dbfaf3",
+   "summary": "Escribe tsconfig.json",
+   "rol": "build",
+   "filePath": "tsconfig.json",
+   "tokensDelta": 26222,
+   "usdDelta": 0.0185,
+   "id": "e011",
+   "tMs": 104120
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "copilot:00dbfaf3",
+   "summary": "Escribe vite.config.ts",
+   "rol": "build",
+   "filePath": "vite.config.ts",
+   "tokensDelta": 26222,
+   "usdDelta": 0.0185,
+   "id": "e012",
+   "tMs": 104121
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "copilot:00dbfaf3",
+   "summary": "Escribe index.html",
+   "rol": "build",
+   "filePath": "index.html",
+   "tokensDelta": 26222,
+   "usdDelta": 0.0185,
+   "id": "e013",
+   "tMs": 104122
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "copilot:00dbfaf3",
+   "summary": "Escribe src/engine/random.ts",
+   "rol": "build",
+   "filePath": "src/engine/random.ts",
+   "tokensDelta": 26222,
+   "usdDelta": 0.0185,
+   "id": "e014",
+   "tMs": 104123
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "copilot:00dbfaf3",
+   "summary": "Escribe src/engine/runner.ts",
+   "rol": "build",
+   "filePath": "src/engine/runner.ts",
+   "tokensDelta": 26222,
+   "usdDelta": 0.0185,
+   "id": "e015",
+   "tMs": 117567
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "copilot:00dbfaf3",
+   "summary": "Escribe src/engine/controlador.ts",
+   "rol": "build",
+   "filePath": "src/engine/controlador.ts",
+   "tokensDelta": 26222,
+   "usdDelta": 0.0185,
+   "id": "e016",
+   "tMs": 134319
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "copilot:00dbfaf3",
+   "summary": "Escribe src/render/dibujo.ts",
+   "rol": "build",
+   "filePath": "src/render/dibujo.ts",
+   "tokensDelta": 26222,
+   "usdDelta": 0.0185,
+   "id": "e017",
+   "tMs": 165018
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "copilot:00dbfaf3",
+   "summary": "Escribe src/share/card.ts",
+   "rol": "build",
+   "filePath": "src/share/card.ts",
+   "tokensDelta": 26222,
+   "usdDelta": 0.0185,
+   "id": "e018",
+   "tMs": 165018
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "copilot:00dbfaf3",
+   "summary": "Escribe src/main.tsx",
+   "rol": "build",
+   "filePath": "src/main.tsx",
+   "tokensDelta": 26222,
+   "usdDelta": 0.0185,
+   "id": "e019",
+   "tMs": 209062
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "copilot:00dbfaf3",
+   "summary": "Escribe src/App.tsx",
+   "rol": "build",
+   "filePath": "src/App.tsx",
+   "tokensDelta": 26222,
+   "usdDelta": 0.0185,
+   "id": "e020",
+   "tMs": 209062
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "copilot:00dbfaf3",
+   "summary": "Escribe src/index.css",
+   "rol": "build",
+   "filePath": "src/index.css",
+   "tokensDelta": 26222,
+   "usdDelta": 0.0185,
+   "id": "e021",
+   "tMs": 209063
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "copilot:00dbfaf3",
+   "summary": "Escribe DISENO.md",
+   "rol": "build",
+   "filePath": "DISENO.md",
+   "tokensDelta": 26222,
+   "usdDelta": 0.0185,
+   "id": "e022",
+   "tMs": 209063
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "copilot:00dbfaf3",
+   "summary": "Escribe scripts/verificar-motor.mjs",
+   "rol": "build",
+   "filePath": "scripts/verificar-motor.mjs",
+   "tokensDelta": 26222,
+   "usdDelta": 0.0185,
+   "id": "e023",
+   "tMs": 225794
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "CMD",
+   "actor": "copilot:00dbfaf3",
+   "summary": "cd <repo>/pilotos/04-sin-conexion/rutas/spec/producto && node scripts/verificar-motor.mjs 2>&1 | tail ",
+   "rol": "build",
+   "command": "cd <repo>/pilotos/04-sin-conexion/rutas/spec/producto && node scripts/verificar-motor.mjs 2>&1 | tail -15",
+   "tokensDelta": 26222,
+   "usdDelta": 0.0185,
+   "id": "e024",
+   "tMs": 225796
+  },
+  {
+   "etapa": "explorar",
+   "tipo": "TOOL",
+   "actor": "copilot:00dbfaf3",
+   "summary": "Lee cd <repo>/pilotos/04-sin-conexion/rutas/spec/producto && ls scripts && node scripts/verificar-moto",
+   "rol": "build",
+   "command": "cd <repo>/pilotos/04-sin-conexion/rutas/spec/producto && ls scripts && node scripts/verificar-motor.mjs 2>&1 | tail -15",
+   "tokensDelta": 26222,
+   "usdDelta": 0.0185,
+   "id": "e025",
+   "tMs": 227559
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "FILE",
+   "actor": "copilot:00dbfaf3",
+   "summary": "Escribe scripts/verificar-motor.mjs",
+   "rol": "build",
+   "filePath": "scripts/verificar-motor.mjs",
+   "tokensDelta": 26222,
+   "usdDelta": 0.0185,
+   "id": "e026",
+   "tMs": 234940
+  },
+  {
+   "etapa": "gate",
+   "tipo": "GATE",
+   "actor": "copilot:00dbfaf3",
+   "summary": "npm install",
+   "rol": "build",
+   "command": "cd <repo>/pilotos/04-sin-conexion/rutas/spec/producto && node scripts/verificar-motor.mjs 2>&1 | tail -15 && (npm install 2>&1 | tail -5) && npx tsc --noEmit && npm run build 2>&1 | tail -12",
+   "tokensDelta": 26222,
+   "usdDelta": 0.0185,
+   "id": "e027",
+   "tMs": 234942
+  },
+  {
+   "etapa": "implementar",
+   "tipo": "CMD",
+   "actor": "copilot:00dbfaf3",
+   "summary": "cd <repo>/pilotos/04-sin-conexion/rutas/spec/producto && sed -i 's/^- \\[ \\] T/- [x] T/' specs/04-sin-c",
+   "rol": "build",
+   "command": "cd <repo>/pilotos/04-sin-conexion/rutas/spec/producto && sed -i 's/^- \\[ \\] T/- [x] T/' specs/04-sin-conexion/tasks.md && grep -c '#[0-9A-Fa-f]\\{6\\}' DISENO.md && git status --short",
+   "tokensDelta": 26222,
+   "usdDelta": 0.0185,
+   "id": "e028",
+   "tMs": 256343
+  },
+  {
+   "etapa": "workflow",
+   "tipo": "SESSION",
+   "actor": "specify",
+   "summary": "workflow step_completed implement",
+   "rol": "build",
+   "tokensDelta": 26222,
+   "usdDelta": 0.0185,
+   "id": "e029",
+   "tMs": 262672
+  },
+  {
+   "etapa": "workflow",
+   "tipo": "SESSION",
+   "actor": "specify",
+   "summary": "workflow workflow_finished",
+   "rol": "build",
+   "tokensDelta": 26222,
+   "usdDelta": 0.0185,
+   "id": "e030",
+   "tMs": 262680
+  },
+  {
+   "etapa": "evaluador",
+   "tipo": "EVAL",
+   "actor": "evaluador",
+   "summary": "Evalúa candidato 1",
+   "candidato": 1,
+   "id": "e031",
+   "tMs": 265431
+  },
+  {
+   "etapa": "evaluador",
+   "tipo": "EVAL",
+   "actor": "evaluador",
+   "summary": "Candidato 1: todos los criterios en verde",
+   "candidato": 1,
+   "fallidos": [],
+   "id": "e032",
+   "tMs": 326131
+  },
+  {
+   "etapa": "evaluador",
+   "tipo": "EVAL",
+   "actor": "evaluador",
+   "summary": "Evalúa candidato 2",
+   "candidato": 2,
+   "id": "e033",
+   "tMs": 326430
+  },
+  {
+   "etapa": "evaluador",
+   "tipo": "EVAL",
+   "actor": "evaluador",
+   "summary": "Candidato 2: todos los criterios en verde",
+   "candidato": 2,
+   "fallidos": [],
+   "id": "e034",
+   "tMs": 391030
+  },
+  {
+   "etapa": "visual",
+   "tipo": "WAIT",
+   "actor": "revisor humano",
+   "summary": "Espera revisión visual (0.5 min)",
+   "id": "e035",
+   "tMs": 422010
+  },
+  {
+   "etapa": "visual",
+   "tipo": "VISUAL",
+   "actor": "revisor humano",
+   "summary": "Revisión visual: PASS",
+   "candidato": 2,
+   "veredicto": "PASS",
+   "id": "e036",
+   "tMs": 422020
+  }
+ ],
+ "resultado": {
+  "aceptada": true,
+  "curva": [
+   0,
+   0
+  ],
+  "rechazosVisuales": 0,
+  "minutos": 4.4,
+  "usd": 0.57,
+  "tokens": 812876
+ }
+}

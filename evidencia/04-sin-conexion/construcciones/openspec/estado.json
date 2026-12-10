@@ -1,0 +1,46 @@
+{
+  "producto": "04-sin-conexion",
+  "metodo": "openspec",
+  "fase": "aceptada",
+  "intento": 1,
+  "candidato": 2,
+  "historial": [
+    {
+      "evento": "construccion",
+      "rol": "build",
+      "codigo": 0,
+      "segundos": 331.8,
+      "cambio_producto": true,
+      "ts": 1796309699.405945
+    },
+    {
+      "evento": "evaluacion",
+      "candidato": 1,
+      "fallidos": [],
+      "segundos": 45.4,
+      "ts": 1796309745.125126
+    },
+    {
+      "evento": "evaluacion",
+      "candidato": 2,
+      "fallidos": [],
+      "segundos": 43.9,
+      "ts": 1796309789.4592345
+    },
+    {
+      "evento": "espera",
+      "motivo": "revisión visual",
+      "segundos": 31.9,
+      "ts": 1796309821.413294
+    },
+    {
+      "evento": "revision_visual",
+      "candidato": 2,
+      "veredicto": "VEREDICTO VISUAL: PASS",
+      "ts": 1796309821.4221153
+    }
+  ],
+  "inicio": 1796309365.7074945,
+  "repeticion_de": 1,
+  "fin": 1796309825.017003
+}

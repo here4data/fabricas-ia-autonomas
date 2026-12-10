@@ -1,0 +1,46 @@
+{
+  "producto": "03v2-mission-control",
+  "metodo": "mini-swe",
+  "fase": "aceptada",
+  "intento": 1,
+  "candidato": 2,
+  "historial": [
+    {
+      "evento": "construccion",
+      "rol": "build",
+      "codigo": 0,
+      "segundos": 344.2,
+      "cambio_producto": true,
+      "ts": 1796307656.1782243
+    },
+    {
+      "evento": "evaluacion",
+      "candidato": 1,
+      "fallidos": [],
+      "segundos": 88.7,
+      "ts": 1796307745.2099009
+    },
+    {
+      "evento": "evaluacion",
+      "candidato": 2,
+      "fallidos": [],
+      "segundos": 90.1,
+      "ts": 1796307835.6591291
+    },
+    {
+      "evento": "espera",
+      "motivo": "revisión visual",
+      "segundos": 23.2,
+      "ts": 1796307858.877146
+    },
+    {
+      "evento": "revision_visual",
+      "candidato": 2,
+      "veredicto": "VEREDICTO VISUAL: PASS",
+      "ts": 1796307858.886241
+    }
+  ],
+  "inicio": 1796307309.3929408,
+  "repeticion_de": 1,
+  "fin": 1796307865.4891598
+}

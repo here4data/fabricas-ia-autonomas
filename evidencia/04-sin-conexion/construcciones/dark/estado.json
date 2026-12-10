@@ -1,0 +1,46 @@
+{
+  "producto": "04-sin-conexion",
+  "metodo": "dark",
+  "fase": "aceptada",
+  "intento": 1,
+  "candidato": 2,
+  "historial": [
+    {
+      "evento": "construccion",
+      "rol": "build",
+      "codigo": 0,
+      "segundos": 212.8,
+      "cambio_producto": true,
+      "ts": 1796309578.4529817
+    },
+    {
+      "evento": "evaluacion",
+      "candidato": 1,
+      "fallidos": [],
+      "segundos": 56.2,
+      "ts": 1796309635.1955411
+    },
+    {
+      "evento": "evaluacion",
+      "candidato": 2,
+      "fallidos": [],
+      "segundos": 44.8,
+      "ts": 1796309680.312638
+    },
+    {
+      "evento": "espera",
+      "motivo": "revisión visual",
+      "segundos": 37.9,
+      "ts": 1796309718.1872962
+    },
+    {
+      "evento": "revision_visual",
+      "candidato": 2,
+      "veredicto": "VEREDICTO VISUAL: PASS",
+      "ts": 1796309718.1956975
+    }
+  ],
+  "inicio": 1796309363.7223358,
+  "repeticion_de": 1,
+  "fin": 1796309721.7766054
+}

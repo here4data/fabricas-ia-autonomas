@@ -1,0 +1,108 @@
+{
+  "files": {
+    "NOTAS-SUITE.md": "851b5e53ef43fc0b85abec63263564faaf1116b2fc09f106f712c59a01951dcc",
+    "e2e/apoyo.py": "b79398060373a7c5cc1feb50e30581a7d0598002e1e56401f4041064ffb5b4d5",
+    "e2e/base07.py": "87b9898a69c4652b08710a66bf8159977e6d8c292e062876e250d18a4293a91b",
+    "e2e/empaquetado.py": "261eaac1398e84fda2ea51ea4fdddd9a4002dc4185ea9d29c77b021955a17cd0",
+    "e2e/test_acropop.py": "028e8a01f8f945406be9ad3a44fbf8f660195a07e20a3b82202ff5c94ae8a90c",
+    "e2e/test_callebravo.py": "89c88070b944727e9a9d625d0012773811fe77c62415e26b45019fc8ef0d0aa6",
+    "e2e/test_canicazo.py": "fc3f6d1044361bc92a16bd5ec6a65d6b7349b75945031fe68fdf2f533a58b5da",
+    "e2e/test_consola.py": "9b185730935e9e90ed97ade16e91cf6b6f79781e0a523b096c453e342eefb6a7",
+    "e2e/test_controles.py": "95135ac828be7eaacaf4fba2a532f39838f881e3e105bb86b0d4c69eb5a6be98",
+    "e2e/test_humo.py": "089af1bbccb21805a0243b259d1170016995d5996100034165fe81b8988aa514",
+    "e2e/test_look.py": "3f20b6a2d9428a126cc19c5d2e429fc8a4a47f441e6bca076b7f4c70293ab394",
+    "e2e/test_reto.py": "f2d371ec18fa071e1e92cd39c6efa9f0cce9d3d09958fd7bb708c4843e69144f",
+    "e2e/test_robustez.py": "bb05679d015daa284ef4cb27d905400ac991d1ff0f1d8209ab004ab37e6a9ce8",
+    "unit/test_contrato.py": "e4ac33bcbe2ab468ee37e94e49cd3d7184d26f12fac8a8bfb2a817d362bb6628"
+  },
+  "sellado": 1796846292.7915492,
+  "validacion": {
+    "referencia": {
+      "AC01": "PASS",
+      "AC02": "PASS",
+      "AC03": "PASS",
+      "AC04": "PASS",
+      "AC05": "PASS",
+      "AC06": "PASS",
+      "AC07": "PASS",
+      "AC08": "PASS",
+      "AC09": "PASS",
+      "AC10": "PASS"
+    },
+    "vacio": {
+      "AC01": "FAIL",
+      "AC02": "BLOCKED",
+      "AC03": "BLOCKED",
+      "AC04": "BLOCKED",
+      "AC05": "BLOCKED",
+      "AC06": "BLOCKED",
+      "AC07": "BLOCKED",
+      "AC08": "BLOCKED",
+      "AC09": "BLOCKED",
+      "AC10": "BLOCKED"
+    },
+    "fallan_con_referencia": [],
+    "pasan_con_vacio": [],
+    "mutantes_detectados_por": {
+      "bundle-con-chunk": [
+        "AC02",
+        "AC03",
+        "AC04",
+        "AC05",
+        "AC06",
+        "AC07",
+        "AC08",
+        "AC09",
+        "AC10"
+      ],
+      "escala-fraccionaria": [
+        "AC03"
+      ],
+      "hitstop-ausente": [
+        "AC05"
+      ],
+      "hud-con-filltext": [
+        "AC04"
+      ],
+      "listeners-duplicados": [
+        "AC04",
+        "AC10"
+      ],
+      "mute-sin-silencio": [
+        "AC04"
+      ],
+      "paso-un-tick": [
+        "AC10"
+      ],
+      "racha-sin-tope": [
+        "AC06"
+      ],
+      "records-compartidos": [
+        "AC10"
+      ],
+      "reloj-reto-en-pausa": [
+        "AC09"
+      ],
+      "reto-sin-expulsion": [
+        "AC09"
+      ],
+      "segunda-canica-simple": [
+        "AC07"
+      ],
+      "tapita-movil": [
+        "AC07"
+      ],
+      "teclas-cruzadas-2j": [
+        "AC08"
+      ],
+      "turno-a-eliminado": [
+        "AC06"
+      ],
+      "verificador-sin-peso": [
+        "AC09",
+        "AC10"
+      ]
+    },
+    "mutantes_sobrevivientes": []
+  }
+}

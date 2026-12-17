@@ -3,13 +3,11 @@
 Un experimento personal, contado en público: varias **fábricas autónomas de software con IA** reciben exactamente el mismo
 requerimiento y se evalúan con una suite de pruebas que no pueden ver.
 
-> ### 📦 Entrega 2 · Las 8 fábricas y el runner con libertad creativa
+> ### 📦 Entrega 3 · Prueba final: Retro Arcade y Las Maquinitas del Barrio
 >
-> - **Resultados de los 2 encargos** con las 8 fábricas, jugables en la **[galería](https://here4data.github.io/fabricas-ia-autonomas/)**.
-> - **Un producto nuevo:** el runner *Sin Conexión*, con libertad creativa, en 13 versiones (8 fábricas con Claude Sonnet,
->   2 con GPT y 3 con tema fijo de OpenAI y Google).
-> - **Las suites reveladas** (`evaluador/`): su huella coincide con la publicada en `SELLOS.md` en la entrega 1.
-> - **Réplicas paso a paso** de cada construcción (`evidencia/<prd>/replays/`).
+> Cuatro configuraciones de fábrica y modelo construyen dos productos en un solo HTML offline: tres juegos retro con un
+> hub, y una consola de 8 bits con tres cartuchos originales. Además, el piloto de mejora continua Harness². Ver
+> [Prueba final](#prueba-final-retro-arcade).
 
 ## Propósito
 
@@ -82,13 +80,36 @@ El PRD 04 dejó libres el personaje, el tema y los colores.
 
 Las 13 versiones se juegan en la [galería](https://here4data.github.io/fabricas-ia-autonomas/).
 
+## Prueba final: Retro Arcade
+
+Las cuatro configuraciones que más variaron en el runner (Spec Kit con GPT-6.2 Sol, Spec Kit con Gemini 4 Carbon → Neon,
+Dark Factory con GPT-6.2 Sol y Spec Kit con GPT-6.2 Astra → Sol) construyen el PRD `06-retro-arcade`: tres juegos retro
+originales (circo con balancín, pinball espacial y galería de tiro con compañero propio) y un hub, en **un solo HTML
+offline**, con física, sonido sintetizado y récords. 4 de 4 aceptadas; rúbrica de 100 puntos: OpenAI 98, las dos GPT
+92 y Google 88. Resultados, costos, reintentos y fallas en `evidencia/06-retro-arcade/`.
+
+### Las Maquinitas del Barrio
+
+Las mismas cuatro configuraciones construyen el PRD `07-maquinitas-del-barrio`: una consola de 8 bits ficticia con tres
+cartuchos originales (CALLE BRAVO, pelea por tramos; ACRO-POP, globos que suben; CANICAZO, canicas en un círculo de
+tiza), 2 jugadores en el mismo teclado y un reto por enlace. El PRD pasó por 7 rondas de revisión adversarial antes de
+construir, y el evaluador por 2. 4 de 4 aceptadas; rúbrica: Spec Kit · GPT 96, Dark Factory · GPT 94, OpenAI 92 y
+Google 88. El evaluador volvió a fallar una vez (defecto 13, en la bitácora) y la alarma de sospecha lo detectó.
+Detalle en `evidencia/07-maquinitas-del-barrio/`, con la animación de las cuatro fábricas construyendo.
+
+### Mejora continua: piloto Harness²
+
+Se probó el ciclo de proponer, probar y componer ediciones al harness de las fábricas (2 de proceso, 2 de dominio)
+contra una base, con una métrica de costo preregistrada. Ninguna edición superó a la base: **KEEP_BASE**. Más texto en
+los prompts no corrigió el error que los agentes no detectan solos. Detalle en `orquestador/harness/`.
+
 ## Calendario
 
 | Entrega | Fecha | Qué agrega |
 |---|---|---|
 | 1 · El encargo y las reglas | disponible | Las 3 fábricas, los 2 PRD, las reglas y los sellos de las pruebas |
 | 2 · Resultados | disponible | Las 8 fábricas en los 2 encargos, el runner con libertad creativa y las suites reveladas |
-| 3 · Prueba final | jueves 17 de diciembre | Tres juegos retro en un solo HTML con 4 configuraciones de fábrica y modelo, bitácora y lecciones |
+| 3 · Prueba final | disponible | Retro Arcade, Las Maquinitas del Barrio, piloto Harness², bitácora, lecciones, analítica completa y orquestador |
 
 ## Límites
 

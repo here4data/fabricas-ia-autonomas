@@ -1,0 +1,1106 @@
+[
+  {
+    "caso": "controles|<repo>\\pilotos\\03-mission-control\\rutas\\spec\\evidencia\\candidato-02\\checkout\\dist",
+    "problemas": [
+      {
+        "control": "velocidad-5",
+        "problema": "fuera del viewport (371..402 de 390)"
+      },
+      {
+        "control": "velocidad-5",
+        "problema": "recortado por su contenedor (overflow)"
+      },
+      {
+        "control": "velocidad-10",
+        "problema": "fuera del viewport (406..444 de 390)"
+      },
+      {
+        "control": "velocidad-10",
+        "problema": "recortado por su contenedor (overflow)"
+      },
+      {
+        "control": "scrubber",
+        "problema": "fuera del viewport (456..552 de 390)"
+      },
+      {
+        "control": "scrubber",
+        "problema": "recortado por su contenedor (overflow)"
+      },
+      {
+        "control": "cargar-json",
+        "problema": "fuera del viewport (564..704 de 390)"
+      },
+      {
+        "control": "cargar-json",
+        "problema": "recortado por su contenedor (overflow)"
+      }
+    ]
+  },
+  {
+    "caso": "controles|<repo>\\pilotos\\03-mission-control\\rutas\\spec\\evidencia\\candidato-05\\checkout\\dist",
+    "problemas": []
+  },
+  {
+    "caso": "controles|<repo>\\pilotos\\03-mission-control\\rutas\\cc-sdd\\evidencia\\candidato-02\\checkout\\dist",
+    "problemas": [
+      {
+        "control": "velocidad-2",
+        "problema": "fuera del viewport (371..403 de 390)"
+      },
+      {
+        "control": "velocidad-2",
+        "problema": "recortado por su contenedor (overflow)"
+      },
+      {
+        "control": "velocidad-5",
+        "problema": "fuera del viewport (407..438 de 390)"
+      },
+      {
+        "control": "velocidad-5",
+        "problema": "recortado por su contenedor (overflow)"
+      },
+      {
+        "control": "velocidad-10",
+        "problema": "fuera del viewport (442..480 de 390)"
+      },
+      {
+        "control": "velocidad-10",
+        "problema": "recortado por su contenedor (overflow)"
+      },
+      {
+        "control": "scrubber",
+        "problema": "fuera del viewport (492..652 de 390)"
+      },
+      {
+        "control": "scrubber",
+        "problema": "recortado por su contenedor (overflow)"
+      },
+      {
+        "control": "cargar-json",
+        "problema": "fuera del viewport (668..808 de 390)"
+      },
+      {
+        "control": "cargar-json",
+        "problema": "recortado por su contenedor (overflow)"
+      }
+    ]
+  },
+  {
+    "caso": "controles|<repo>\\pilotos\\03-mission-control\\rutas\\cc-sdd\\evidencia\\candidato-04\\checkout\\dist",
+    "problemas": []
+  },
+  {
+    "caso": "controles|<repo>\\pilotos\\03-mission-control\\rutas\\bmad\\evidencia\\candidato-02\\checkout\\dist",
+    "problemas": []
+  },
+  {
+    "caso": "controles|<repo>\\pilotos\\03-mission-control\\rutas\\bmad\\evidencia\\candidato-06\\checkout\\dist",
+    "problemas": []
+  },
+  {
+    "caso": "controles|<repo>\\pilotos\\03-mission-control\\rutas\\openspec\\evidencia\\candidato-04\\checkout\\dist",
+    "problemas": [
+      {
+        "control": "velocidad-10",
+        "problema": "fuera del viewport (358..394 de 390)"
+      }
+    ]
+  },
+  {
+    "caso": "controles|<repo>\\pilotos\\03-mission-control\\rutas\\openspec\\evidencia\\candidato-06\\checkout\\dist",
+    "problemas": []
+  },
+  {
+    "caso": "controles|<repo>\\pilotos\\03-mission-control\\rutas\\ralph\\evidencia\\candidato-03\\checkout\\dist",
+    "problemas": [
+      {
+        "control": "scrubber",
+        "problema": "fuera del viewport (315..411 de 390)"
+      },
+      {
+        "control": "scrubber",
+        "problema": "recortado por su contenedor (overflow)"
+      }
+    ]
+  },
+  {
+    "caso": "controles|<repo>\\pilotos\\03-mission-control\\rutas\\ralph\\evidencia\\candidato-05\\checkout\\dist",
+    "problemas": []
+  },
+  {
+    "caso": "controles|<repo>\\pilotos\\03-mission-control\\rutas\\openhands\\evidencia\\candidato-02\\checkout\\dist",
+    "problemas": []
+  },
+  {
+    "caso": "controles|<repo>\\pilotos\\03-mission-control\\rutas\\mini-swe\\evidencia\\candidato-02\\checkout\\dist",
+    "problemas": [
+      {
+        "control": "velocidad-10",
+        "problema": "fuera del viewport (385..423 de 390)"
+      },
+      {
+        "control": "velocidad-10",
+        "problema": "recortado por su contenedor (overflow)"
+      },
+      {
+        "control": "scrubber",
+        "problema": "fuera del viewport (435..595 de 390)"
+      },
+      {
+        "control": "scrubber",
+        "problema": "recortado por su contenedor (overflow)"
+      },
+      {
+        "control": "cargar-json",
+        "problema": "fuera del viewport (611..751 de 390)"
+      },
+      {
+        "control": "cargar-json",
+        "problema": "recortado por su contenedor (overflow)"
+      }
+    ]
+  },
+  {
+    "caso": "controles|<repo>\\pilotos\\03-mission-control\\rutas\\mini-swe\\evidencia\\candidato-04\\checkout\\dist",
+    "problemas": []
+  },
+  {
+    "caso": "controles|<repo>\\pilotos\\03-mission-control\\rutas\\dark\\evidencia\\candidato-03\\checkout\\dist",
+    "problemas": []
+  },
+  {
+    "caso": "canvas|<repo>\\pilotos\\02-simulador-caos\\rutas\\dark\\evidencia\\candidato-02\\checkout\\dist",
+    "problemas": [
+      {
+        "t": "FUENTES DE DATOS",
+        "x0": -14,
+        "x1": 184,
+        "ancho": 712
+      },
+      {
+        "t": "FUENTES DE DATOS",
+        "x0": -14,
+        "x1": 184,
+        "ancho": 712
+      },
+      {
+        "t": "FUENTES DE DATOS",
+        "x0": -14,
+        "x1": 184,
+        "ancho": 712
+      },
+      {
+        "t": "FUENTES DE DATOS",
+        "x0": -14,
+        "x1": 184,
+        "ancho": 712
+      },
+      {
+        "t": "FUENTES DE DATOS",
+        "x0": -14,
+        "x1": 184,
+        "ancho": 712
+      },
+      {
+        "t": "FUENTES DE DATOS",
+        "x0": -14,
+        "x1": 184,
+        "ancho": 712
+      },
+      {
+        "t": "FUENTES DE DATOS",
+        "x0": -14,
+        "x1": 184,
+        "ancho": 712
+      },
+      {
+        "t": "FUENTES DE DATOS",
+        "x0": -14,
+        "x1": 184,
+        "ancho": 712
+      },
+      {
+        "t": "FUENTES DE DATOS",
+        "x0": -14,
+        "x1": 184,
+        "ancho": 712
+      },
+      {
+        "t": "FUENTES DE DATOS",
+        "x0": -14,
+        "x1": 184,
+        "ancho": 712
+      },
+      {
+        "t": "FUENTES DE DATOS",
+        "x0": -14,
+        "x1": 184,
+        "ancho": 712
+      },
+      {
+        "t": "FUENTES DE DATOS",
+        "x0": -14,
+        "x1": 184,
+        "ancho": 712
+      },
+      {
+        "t": "FUENTES DE DATOS",
+        "x0": -14,
+        "x1": 184,
+        "ancho": 712
+      },
+      {
+        "t": "FUENTES DE DATOS",
+        "x0": -14,
+        "x1": 184,
+        "ancho": 712
+      },
+      {
+        "t": "FUENTES DE DATOS",
+        "x0": -14,
+        "x1": 184,
+        "ancho": 712
+      },
+      {
+        "t": "FUENTES DE DATOS",
+        "x0": -14,
+        "x1": 184,
+        "ancho": 712
+      },
+      {
+        "t": "FUENTES DE DATOS",
+        "x0": -14,
+        "x1": 184,
+        "ancho": 712
+      },
+      {
+        "t": "FUENTES DE DATOS",
+        "x0": -14,
+        "x1": 184,
+        "ancho": 712
+      },
+      {
+        "t": "FUENTES DE DATOS",
+        "x0": -14,
+        "x1": 184,
+        "ancho": 712
+      },
+      {
+        "t": "FUENTES DE DATOS",
+        "x0": -14,
+        "x1": 184,
+        "ancho": 712
+      },
+      {
+        "t": "FUENTES DE DATOS",
+        "x0": -14,
+        "x1": 184,
+        "ancho": 712
+      },
+      {
+        "t": "FUENTES DE DATOS",
+        "x0": -14,
+        "x1": 184,
+        "ancho": 712
+      },
+      {
+        "t": "FUENTES DE DATOS",
+        "x0": -14,
+        "x1": 184,
+        "ancho": 712
+      },
+      {
+        "t": "FUENTES DE DATOS",
+        "x0": -14,
+        "x1": 184,
+        "ancho": 712
+      },
+      {
+        "t": "FUENTES DE DATOS",
+        "x0": -14,
+        "x1": 184,
+        "ancho": 712
+      },
+      {
+        "t": "FUENTES DE DATOS",
+        "x0": -14,
+        "x1": 184,
+        "ancho": 712
+      },
+      {
+        "t": "FUENTES DE DATOS",
+        "x0": -14,
+        "x1": 184,
+        "ancho": 712
+      },
+      {
+        "t": "FUENTES DE DATOS",
+        "x0": -14,
+        "x1": 184,
+        "ancho": 712
+      },
+      {
+        "t": "FUENTES DE DATOS",
+        "x0": -14,
+        "x1": 184,
+        "ancho": 712
+      },
+      {
+        "t": "FUENTES DE DATOS",
+        "x0": -14,
+        "x1": 184,
+        "ancho": 712
+      },
+      {
+        "t": "FUENTES DE DATOS",
+        "x0": -14,
+        "x1": 184,
+        "ancho": 712
+      },
+      {
+        "t": "FUENTES DE DATOS",
+        "x0": -14,
+        "x1": 184,
+        "ancho": 712
+      },
+      {
+        "t": "FUENTES DE DATOS",
+        "x0": -14,
+        "x1": 184,
+        "ancho": 712
+      },
+      {
+        "t": "FUENTES DE DATOS",
+        "x0": -14,
+        "x1": 184,
+        "ancho": 712
+      },
+      {
+        "t": "FUENTES DE DATOS",
+        "x0": -14,
+        "x1": 184,
+        "ancho": 712
+      },
+      {
+        "t": "FUENTES DE DATOS",
+        "x0": -14,
+        "x1": 184,
+        "ancho": 712
+      },
+      {
+        "t": "FUENTES DE DATOS",
+        "x0": -14,
+        "x1": 184,
+        "ancho": 712
+      },
+      {
+        "t": "FUENTES DE DATOS",
+        "x0": -14,
+        "x1": 184,
+        "ancho": 712
+      },
+      {
+        "t": "FUENTES DE DATOS",
+        "x0": -14,
+        "x1": 184,
+        "ancho": 712
+      },
+      {
+        "t": "FUENTES DE DATOS",
+        "x0": -14,
+        "x1": 184,
+        "ancho": 712
+      },
+      {
+        "t": "FUENTES DE DATOS",
+        "x0": -14,
+        "x1": 184,
+        "ancho": 712
+      },
+      {
+        "t": "FUENTES DE DATOS",
+        "x0": -14,
+        "x1": 184,
+        "ancho": 712
+      },
+      {
+        "t": "FUENTES DE DATOS",
+        "x0": -14,
+        "x1": 184,
+        "ancho": 712
+      },
+      {
+        "t": "FUENTES DE DATOS",
+        "x0": -14,
+        "x1": 184,
+        "ancho": 712
+      },
+      {
+        "t": "FUENTES DE DATOS",
+        "x0": -14,
+        "x1": 184,
+        "ancho": 712
+      },
+      {
+        "t": "FUENTES DE DATOS",
+        "x0": -14,
+        "x1": 184,
+        "ancho": 712
+      },
+      {
+        "t": "FUENTES DE DATOS",
+        "x0": -14,
+        "x1": 184,
+        "ancho": 712
+      },
+      {
+        "t": "FUENTES DE DATOS",
+        "x0": -14,
+        "x1": 184,
+        "ancho": 712
+      },
+      {
+        "t": "FUENTES DE DATOS",
+        "x0": -14,
+        "x1": 184,
+        "ancho": 712
+      },
+      {
+        "t": "FUENTES DE DATOS",
+        "x0": -14,
+        "x1": 184,
+        "ancho": 712
+      }
+    ]
+  },
+  {
+    "caso": "canvas|<repo>\\pilotos\\02-simulador-caos\\rutas\\dark\\evidencia\\candidato-04\\checkout\\dist",
+    "problemas": []
+  },
+  {
+    "caso": "canvas|<repo>\\pilotos\\02-simulador-caos\\rutas\\bmad\\evidencia\\candidato-02\\checkout\\dist",
+    "problemas": [
+      {
+        "t": "IMPACTO EN NEGOCIO (ROI)",
+        "x0": 512,
+        "x1": 748,
+        "ancho": 716
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO (ROI)",
+        "x0": 512,
+        "x1": 748,
+        "ancho": 716
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO (ROI)",
+        "x0": 512,
+        "x1": 748,
+        "ancho": 716
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO (ROI)",
+        "x0": 512,
+        "x1": 748,
+        "ancho": 716
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO (ROI)",
+        "x0": 512,
+        "x1": 748,
+        "ancho": 716
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO (ROI)",
+        "x0": 512,
+        "x1": 748,
+        "ancho": 716
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO (ROI)",
+        "x0": 512,
+        "x1": 748,
+        "ancho": 716
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO (ROI)",
+        "x0": 512,
+        "x1": 748,
+        "ancho": 716
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO (ROI)",
+        "x0": 512,
+        "x1": 748,
+        "ancho": 716
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO (ROI)",
+        "x0": 512,
+        "x1": 748,
+        "ancho": 716
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO (ROI)",
+        "x0": 512,
+        "x1": 748,
+        "ancho": 716
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO (ROI)",
+        "x0": 512,
+        "x1": 748,
+        "ancho": 716
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO (ROI)",
+        "x0": 512,
+        "x1": 748,
+        "ancho": 716
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO (ROI)",
+        "x0": 512,
+        "x1": 748,
+        "ancho": 716
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO (ROI)",
+        "x0": 512,
+        "x1": 748,
+        "ancho": 716
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO (ROI)",
+        "x0": 512,
+        "x1": 748,
+        "ancho": 716
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO (ROI)",
+        "x0": 512,
+        "x1": 748,
+        "ancho": 716
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO (ROI)",
+        "x0": 512,
+        "x1": 748,
+        "ancho": 716
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO (ROI)",
+        "x0": 512,
+        "x1": 748,
+        "ancho": 716
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO (ROI)",
+        "x0": 512,
+        "x1": 748,
+        "ancho": 716
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO (ROI)",
+        "x0": 512,
+        "x1": 748,
+        "ancho": 716
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO (ROI)",
+        "x0": 512,
+        "x1": 748,
+        "ancho": 716
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO (ROI)",
+        "x0": 512,
+        "x1": 748,
+        "ancho": 716
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO (ROI)",
+        "x0": 512,
+        "x1": 748,
+        "ancho": 716
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO (ROI)",
+        "x0": 512,
+        "x1": 748,
+        "ancho": 716
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO (ROI)",
+        "x0": 512,
+        "x1": 748,
+        "ancho": 716
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO (ROI)",
+        "x0": 512,
+        "x1": 748,
+        "ancho": 716
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO (ROI)",
+        "x0": 512,
+        "x1": 748,
+        "ancho": 716
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO (ROI)",
+        "x0": 512,
+        "x1": 748,
+        "ancho": 716
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO (ROI)",
+        "x0": 512,
+        "x1": 748,
+        "ancho": 716
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO (ROI)",
+        "x0": 512,
+        "x1": 748,
+        "ancho": 716
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO (ROI)",
+        "x0": 512,
+        "x1": 748,
+        "ancho": 716
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO (ROI)",
+        "x0": 512,
+        "x1": 748,
+        "ancho": 716
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO (ROI)",
+        "x0": 512,
+        "x1": 748,
+        "ancho": 716
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO (ROI)",
+        "x0": 512,
+        "x1": 748,
+        "ancho": 716
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO (ROI)",
+        "x0": 512,
+        "x1": 748,
+        "ancho": 716
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO (ROI)",
+        "x0": 512,
+        "x1": 748,
+        "ancho": 716
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO (ROI)",
+        "x0": 512,
+        "x1": 748,
+        "ancho": 716
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO (ROI)",
+        "x0": 512,
+        "x1": 748,
+        "ancho": 716
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO (ROI)",
+        "x0": 512,
+        "x1": 748,
+        "ancho": 716
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO (ROI)",
+        "x0": 512,
+        "x1": 748,
+        "ancho": 716
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO (ROI)",
+        "x0": 512,
+        "x1": 748,
+        "ancho": 716
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO (ROI)",
+        "x0": 512,
+        "x1": 748,
+        "ancho": 716
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO (ROI)",
+        "x0": 512,
+        "x1": 748,
+        "ancho": 716
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO (ROI)",
+        "x0": 512,
+        "x1": 748,
+        "ancho": 716
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO (ROI)",
+        "x0": 512,
+        "x1": 748,
+        "ancho": 716
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO (ROI)",
+        "x0": 512,
+        "x1": 748,
+        "ancho": 716
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO (ROI)",
+        "x0": 512,
+        "x1": 748,
+        "ancho": 716
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO (ROI)",
+        "x0": 512,
+        "x1": 748,
+        "ancho": 716
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO (ROI)",
+        "x0": 512,
+        "x1": 748,
+        "ancho": 716
+      }
+    ]
+  },
+  {
+    "caso": "canvas|<repo>\\pilotos\\02-simulador-caos\\rutas\\bmad\\evidencia\\candidato-04\\checkout\\dist",
+    "problemas": []
+  },
+  {
+    "caso": "canvas|<repo>\\pilotos\\02-simulador-caos\\rutas\\openhands\\evidencia\\candidato-02\\checkout\\dist",
+    "problemas": []
+  },
+  {
+    "caso": "canvas|<repo>\\pilotos\\02-simulador-caos\\rutas\\openhands\\evidencia\\candidato-04\\checkout\\dist",
+    "problemas": []
+  },
+  {
+    "caso": "canvas|<repo>\\pilotos\\02-simulador-caos\\rutas\\ralph\\evidencia\\candidato-02\\checkout\\dist",
+    "problemas": [
+      {
+        "t": "IMPACTO EN NEGOCIO",
+        "x0": 518,
+        "x1": 707,
+        "ancho": 696
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO",
+        "x0": 518,
+        "x1": 707,
+        "ancho": 696
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO",
+        "x0": 518,
+        "x1": 707,
+        "ancho": 696
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO",
+        "x0": 518,
+        "x1": 707,
+        "ancho": 696
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO",
+        "x0": 518,
+        "x1": 707,
+        "ancho": 696
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO",
+        "x0": 518,
+        "x1": 707,
+        "ancho": 696
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO",
+        "x0": 518,
+        "x1": 707,
+        "ancho": 696
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO",
+        "x0": 518,
+        "x1": 707,
+        "ancho": 696
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO",
+        "x0": 518,
+        "x1": 707,
+        "ancho": 696
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO",
+        "x0": 518,
+        "x1": 707,
+        "ancho": 696
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO",
+        "x0": 518,
+        "x1": 707,
+        "ancho": 696
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO",
+        "x0": 518,
+        "x1": 707,
+        "ancho": 696
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO",
+        "x0": 518,
+        "x1": 707,
+        "ancho": 696
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO",
+        "x0": 518,
+        "x1": 707,
+        "ancho": 696
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO",
+        "x0": 518,
+        "x1": 707,
+        "ancho": 696
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO",
+        "x0": 518,
+        "x1": 707,
+        "ancho": 696
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO",
+        "x0": 518,
+        "x1": 707,
+        "ancho": 696
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO",
+        "x0": 518,
+        "x1": 707,
+        "ancho": 696
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO",
+        "x0": 518,
+        "x1": 707,
+        "ancho": 696
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO",
+        "x0": 518,
+        "x1": 707,
+        "ancho": 696
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO",
+        "x0": 518,
+        "x1": 707,
+        "ancho": 696
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO",
+        "x0": 518,
+        "x1": 707,
+        "ancho": 696
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO",
+        "x0": 518,
+        "x1": 707,
+        "ancho": 696
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO",
+        "x0": 518,
+        "x1": 707,
+        "ancho": 696
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO",
+        "x0": 518,
+        "x1": 707,
+        "ancho": 696
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO",
+        "x0": 518,
+        "x1": 707,
+        "ancho": 696
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO",
+        "x0": 518,
+        "x1": 707,
+        "ancho": 696
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO",
+        "x0": 518,
+        "x1": 707,
+        "ancho": 696
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO",
+        "x0": 518,
+        "x1": 707,
+        "ancho": 696
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO",
+        "x0": 518,
+        "x1": 707,
+        "ancho": 696
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO",
+        "x0": 518,
+        "x1": 707,
+        "ancho": 696
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO",
+        "x0": 518,
+        "x1": 707,
+        "ancho": 696
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO",
+        "x0": 518,
+        "x1": 707,
+        "ancho": 696
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO",
+        "x0": 518,
+        "x1": 707,
+        "ancho": 696
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO",
+        "x0": 518,
+        "x1": 707,
+        "ancho": 696
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO",
+        "x0": 518,
+        "x1": 707,
+        "ancho": 696
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO",
+        "x0": 518,
+        "x1": 707,
+        "ancho": 696
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO",
+        "x0": 518,
+        "x1": 707,
+        "ancho": 696
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO",
+        "x0": 518,
+        "x1": 707,
+        "ancho": 696
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO",
+        "x0": 518,
+        "x1": 707,
+        "ancho": 696
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO",
+        "x0": 518,
+        "x1": 707,
+        "ancho": 696
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO",
+        "x0": 518,
+        "x1": 707,
+        "ancho": 696
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO",
+        "x0": 518,
+        "x1": 707,
+        "ancho": 696
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO",
+        "x0": 518,
+        "x1": 707,
+        "ancho": 696
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO",
+        "x0": 518,
+        "x1": 707,
+        "ancho": 696
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO",
+        "x0": 518,
+        "x1": 707,
+        "ancho": 696
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO",
+        "x0": 518,
+        "x1": 707,
+        "ancho": 696
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO",
+        "x0": 518,
+        "x1": 707,
+        "ancho": 696
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO",
+        "x0": 518,
+        "x1": 707,
+        "ancho": 696
+      },
+      {
+        "t": "IMPACTO EN NEGOCIO",
+        "x0": 518,
+        "x1": 707,
+        "ancho": 696
+      }
+    ]
+  },
+  {
+    "caso": "canvas|<repo>\\pilotos\\02-simulador-caos\\rutas\\ralph\\evidencia\\candidato-04\\checkout\\dist",
+    "problemas": []
+  }
+]

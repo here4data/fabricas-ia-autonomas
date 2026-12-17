@@ -1,0 +1,92 @@
+{
+ "producto": "07-maquinitas-del-barrio",
+ "metodo": "spec-google-neon",
+ "fase": "aceptada",
+ "intento": 3,
+ "candidato": 4,
+ "historial": [
+  {
+   "evento": "construccion",
+   "rol": "build",
+   "codigo": 0,
+   "segundos": 2439.2,
+   "cambio_producto": true,
+   "ts": 1796843376.7548687
+  },
+  {
+   "evento": "evaluacion",
+   "candidato": 1,
+   "fallidos": [
+    "AC05",
+    "AC07",
+    "AC08",
+    "AC10"
+   ],
+   "segundos": 265.0,
+   "ts": 1796843641.880921
+  },
+  {
+   "evento": "construccion",
+   "rol": "repair-1",
+   "codigo": 0,
+   "segundos": 503.6,
+   "cambio_producto": true,
+   "ts": 1796844145.5163453
+  },
+  {
+   "evento": "evaluacion",
+   "candidato": 2,
+   "fallidos": [
+    "AC08"
+   ],
+   "segundos": 275.0,
+   "ts": 1796844420.5965862
+  },
+  {
+   "evento": "construccion",
+   "rol": "repair-2",
+   "codigo": 0,
+   "segundos": 257.1,
+   "cambio_producto": true,
+   "ts": 1796844677.7289546
+  },
+  {
+   "evento": "evaluacion",
+   "candidato": 3,
+   "fallidos": [],
+   "segundos": 443.2,
+   "ts": 1796845121.099718
+  },
+  {
+   "evento": "evaluacion",
+   "candidato": 4,
+   "fallidos": [],
+   "segundos": 603.2,
+   "ts": 1796845724.3436015
+  },
+  {
+   "evento": "espera",
+   "motivo": "revisión visual",
+   "segundos": 42.7,
+   "ts": 1796845773.1038237
+  },
+  {
+   "evento": "revision_visual",
+   "candidato": 4,
+   "veredicto": "VEREDICTO VISUAL: PASS",
+   "ts": 1796845773.115976
+  },
+  {
+   "evento": "defecto_evaluador",
+   "ts": 1796845819.3761077,
+   "descartados": [],
+   "pruebas": [
+    "test_ac05_fixture_bajas_solo_cuenta"
+   ],
+   "motivo": "suite (defecto 13): exigía que fixture bajas no disparara el jefe; la regla normal del PRD también admite verlo al contar bajas"
+  }
+ ],
+ "inicio": 1796840935.6908529,
+ "repeticion_de": 3,
+ "fin": 1796845776.3795373
+}

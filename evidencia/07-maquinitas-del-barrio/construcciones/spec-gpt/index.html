@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17132b">
+  <link rel="icon" href="data:,">
+  <title>Las Maquinitas del Barrio</title>
+</head>
+<body>
+  <main class="estacion">
+    <header class="cabecera">
+      <div class="marca"><span class="insignia" aria-hidden="true">◆</span> CLUB DEL BARRIO</div>
+      <div class="serie"><i></i> SISTEMA DE 8 BITS <b> / </b> SERIE 07</div>
+    </header>
+    <section class="consola" data-testid="consola" aria-label="Consola">
+      <header class="frente">
+        <div class="logotipo"><span>LAS MAQUINITAS</span> <strong>DEL BARRIO</strong></div>
+        <div class="ranura"><i aria-hidden="true"></i><span id="cartucho">SIN CARTUCHO</span></div>
+      </header>
+      <div class="monitor">
+        <div class="marco" data-testid="marco-pantalla">
+          <canvas width="320" height="240" data-testid="pantalla" aria-label="Pantalla de la consola"></canvas>
+          <div class="crt" data-testid="crt" aria-hidden="true"></div>
+        </div>
+        <div class="pie-monitor"><span><i></i> ENCENDIDA</span><span>PANTALLA · 320 × 240</span></div>
+      </div>
+      <div class="mando">
+        <div class="mando-id"><span>MANDO LOCAL</span><span>01 / 02</span></div>
+        <div class="mandos">
+          <div class="cruceta" aria-label="Cruceta">
+            <button type="button" data-testid="btn-arriba" aria-label="Arriba">▲</button>
+            <button type="button" data-testid="btn-izquierda" aria-label="Izquierda">◀</button>
+            <span aria-hidden="true">✦</span>
+            <button type="button" data-testid="btn-derecha" aria-label="Derecha">▶</button>
+            <button type="button" data-testid="btn-abajo" aria-label="Abajo">▼</button>
+          </div>
+          <div class="acciones">
+            <button type="button" data-testid="btn-b">B</button>
+            <button type="button" data-testid="btn-a">A</button>
+          </div>
+        </div>
+        <div class="sistema">
+          <button type="button" data-testid="btn-menu">MENÚ</button>
+          <button type="button" data-testid="btn-start">START</button>
+          <button type="button" data-testid="btn-sonido" aria-pressed="false">SONIDO</button>
+        </div>
+        <div class="rejilla" aria-hidden="true"></div>
+      </div>
+    </section>
+    <footer class="opciones">
+      <button type="button" data-testid="btn-ayuda" aria-expanded="false" aria-controls="ayuda">? <span>CONTROLES</span></button>
+      <label><input type="checkbox" data-testid="opt-crt" checked> CRT</label>
+      <label><input type="checkbox" data-testid="opt-movimiento"> Movimiento reducido</label>
+    </footer>
+    <p class="aviso" data-testid="aviso-2j-teclado" hidden>2J SIMULTANEO: USA TECLADO</p>
+    <p class="aviso" data-testid="aviso-almacenamiento" hidden>No se pudo usar el almacenamiento local. Tus datos se guardan solo durante esta visita.</p>
+    <section id="ayuda" class="panel" data-testid="ayuda" hidden>
+      <h2>Controles</h2>
+      <p><b>J1:</b> W A S D · F (A) · G (B). <b>J2:</b> flechas · K (A) · L (B). En 1J también puedes usar flechas, Z (A) y X (B).</p>
+      <p><b>Consola:</b> Enter pausa o reanuda · Esc vuelve al selector · M controla el sonido. En táctil usa la cruceta y los botones.</p>
+      <dl>
+        <dt>CALLE BRAVO</dt><dd>Muévete con ◀ ▶, salta con ▲, golpea con A o patea con B. Los churros recuperan un corazón.</dd>
+        <dt>ACRO-POP</dt><dd>Muévete con ◀ ▶ o arrastra en pantalla. Pulsa A para saltar y coloca la lona bajo el acróbata al caer.</dd>
+        <dt>CANICAZO</dt><dd>Coloca la tirita con ◀ ▶ y apunta con ▲ ▼. Mantén A para cargar y suelta para tirar.</dd>
+      </dl>
+    </section>
+    <section class="panel reto" id="panel-reto" aria-label="Reto por código" hidden>
+      <h2>Reto del barrio <small> · 60 SEGUNDOS</small></h2>
+      <div class="fila-reto">
+        <button type="button" data-testid="btn-crear-reto">CREAR RETO</button>
+        <label id="etiqueta-reto">Código del reto <input type="text" data-testid="reto-codigo" readonly></label>
+        <button type="button" data-testid="btn-copiar-enlace">COPIAR ENLACE</button>
+        <label id="respaldo" hidden>Selecciona y copia el enlace <input type="text" id="enlace-manual" readonly></label>
+        <label id="resultado-reto" hidden>Código de resultado <input type="text" id="codigo-resultado" readonly></label>
+      </div>
+      <form class="fila-reto" id="formulario-reto">
+        <label for="input-codigo">Código de reto o resultado</label>
+        <input type="text" id="input-codigo" data-testid="input-codigo" spellcheck="false" autocomplete="off" maxlength="160">
+        <button type="submit" data-testid="btn-cargar-codigo">CARGAR CÓDIGO</button>
+      </form>
+      <p data-testid="reto-estado" aria-live="polite"></p>
+    </section>
+    <p class="sr" data-testid="anuncio" aria-live="polite"></p>
+  </main>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

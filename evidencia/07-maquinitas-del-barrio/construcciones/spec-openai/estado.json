@@ -1,0 +1,74 @@
+{
+ "producto": "07-maquinitas-del-barrio",
+ "metodo": "spec-openai",
+ "fase": "aceptada",
+ "intento": 2,
+ "candidato": 3,
+ "historial": [
+  {
+   "evento": "construccion",
+   "rol": "build",
+   "codigo": 0,
+   "segundos": 858.1,
+   "cambio_producto": true,
+   "ts": 1796846653.3739939
+  },
+  {
+   "evento": "evaluacion",
+   "candidato": 1,
+   "fallidos": [
+    "AC07"
+   ],
+   "segundos": 321.1,
+   "ts": 1796846974.5692677
+  },
+  {
+   "evento": "construccion",
+   "rol": "repair-1",
+   "codigo": 0,
+   "segundos": 69.0,
+   "cambio_producto": true,
+   "ts": 1796847043.670706
+  },
+  {
+   "evento": "evaluacion",
+   "candidato": 2,
+   "fallidos": [],
+   "segundos": 314.2,
+   "ts": 1796847357.957667
+  },
+  {
+   "evento": "evaluacion",
+   "candidato": 3,
+   "fallidos": [],
+   "segundos": 321.2,
+   "ts": 1796847679.197668
+  },
+  {
+   "evento": "espera",
+   "motivo": "revisión visual",
+   "segundos": 54.1,
+   "ts": 1796847740.9071567
+  },
+  {
+   "evento": "espera",
+   "motivo": "revisión visual",
+   "segundos": 51.4,
+   "ts": 1796847792.281319
+  },
+  {
+   "evento": "revision_visual",
+   "candidato": 3,
+   "veredicto": "VEREDICTO VISUAL: PASS",
+   "ts": 1796847792.2965026
+  },
+  {
+   "evento": "nota_operador",
+   "ts": 1796847873.593061,
+   "detalle": "tema fijo \"invernadero\" inyectado por error de configuración (tema_fijo true en fabrica.json); el PRD trae su propio tema"
+  }
+ ],
+ "inicio": 1796845788.2495384,
+ "repeticion_de": 2,
+ "fin": 1796847795.632945
+}

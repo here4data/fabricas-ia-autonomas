@@ -1,0 +1,33 @@
+{
+  "archive_sha256": "e93239145b122908c64db4695ae06c68913a20693925c5e0a25915fe118b1775",
+  "automated_all_pass": true,
+  "outcomes": {
+    "build": {
+      "code": 0,
+      "host": "wsl",
+      "seconds": 0.77
+    },
+    "e2e": {
+      "code": 0,
+      "host": "windows",
+      "seconds": 314.42
+    },
+    "install": {
+      "code": 0,
+      "host": "wsl",
+      "seconds": 0.87
+    },
+    "typecheck": {
+      "code": 0,
+      "host": "wsl",
+      "seconds": 1.72
+    },
+    "unit": {
+      "code": 0,
+      "host": "windows",
+      "seconds": 1.52
+    }
+  },
+  "source_changed": [],
+  "visual_review": "PENDING"
+}

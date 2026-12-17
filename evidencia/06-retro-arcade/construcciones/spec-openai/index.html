@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#09131e">
+    <link rel="icon" href="data:,">
+    <title>Retro Arcade · Taller de la Última Luz</title>
+  </head>
+  <body>
+    <main class="gabinete">
+      <header class="cabecera">
+        <h1>RETRO <span>ARCADE</span></h1>
+        <nav aria-label="Controles del arcade">
+          <button data-testid="btn-menu">Menú</button>
+          <button data-testid="btn-mute" aria-pressed="false">Silenciar</button>
+          <button data-testid="btn-pausa" aria-pressed="false">Pausa</button>
+          <button data-testid="btn-reiniciar">Reiniciar</button>
+          <button data-testid="btn-ayuda" aria-controls="ayuda" aria-expanded="false">Ayuda</button>
+        </nav>
+      </header>
+      <p class="aviso" data-testid="aviso-almacenamiento" role="status" hidden>Récord temporal: no se puede guardar en este dispositivo.</p>
+      <p class="aviso" id="aviso-audio" role="status" hidden>Audio no disponible. Puedes seguir jugando.</p>
+      <section id="ayuda" data-testid="ayuda" aria-label="Ayuda y accesibilidad" hidden>
+        <h2 id="ayuda-titulo">Cómo jugar</h2>
+        <p id="ayuda-texto"></p>
+        <div class="opciones">
+          <label><input type="checkbox" data-testid="opt-destellos" checked> Reducir destellos</label>
+          <label><input type="checkbox" data-testid="opt-movimiento"> Reducir movimiento</label>
+          <label><input type="checkbox" id="detalles" checked> Detalles de feria</label>
+        </div>
+      </section>
+      <div class="marco" id="marco">
+        <canvas width="800" height="600" data-testid="pantalla" tabindex="0" aria-label="Pantalla del arcade" aria-describedby="controles"></canvas>
+      </div>
+      <section id="panel-tactil" aria-label="Controles táctiles" hidden>
+        <div class="acciones" id="tacto-circo" hidden>
+          <button data-testid="tactil-izq" data-accion="izq">← Izquierda</button>
+          <button data-testid="tactil-girar" data-accion="girar">Girar</button>
+          <button data-testid="tactil-der" data-accion="der">Derecha →</button>
+        </div>
+        <div class="acciones" id="tacto-pinball" hidden>
+          <button data-testid="tactil-flipper-izq" data-accion="izq">Flipper izq.</button>
+          <button data-testid="tactil-flipper-der" data-accion="der">Flipper der.</button>
+          <button data-testid="tactil-embolo" data-accion="cargar">Émbolo</button>
+          <button data-testid="tactil-tilt" data-accion="tilt">Tilt</button>
+        </div>
+      </section>
+      <footer id="controles"></footer>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

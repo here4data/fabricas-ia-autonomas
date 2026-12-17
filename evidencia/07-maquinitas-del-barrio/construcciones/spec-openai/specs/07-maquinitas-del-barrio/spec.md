@@ -1,0 +1,41 @@
+# Las Maquinitas del Barrio · Especificación de producto
+
+**Resultado esperado:** abrir una consola ficticia, elegir un cartucho y estar jugando en menos de un minuto, sin instalación ni conexión. En compañía: teclado local para dos personas, o reto asíncrono que cada persona juega en su propia copia. No hay un cuarto cartucho ni servicios remotos.
+
+**Autoridad:** PRD-07 v2.0 §0.1 y §§4–7 fijan el producto; `ACEPTACION.md` (en adelante **C**) fija la observación, no una variante de las reglas. `TEMA.md` rige el espacio visual libre. Los números de sección de la última columna son del contrato C. Los requisitos son obligatorios salvo F-15, que es una exclusión.
+
+## Trazabilidad de las familias de aceptación
+
+| F / PRD | AC | Comportamiento que debe pasar | Evidencia observable (C) |
+|---|---|---|---|
+| F-01 §4.1 | 01 | Nombre visible `LAS MAQUINITAS DEL BARRIO`, título documental con el nombre, sin marca anterior. Marco, ranura etiquetada, cruceta y mandos físicos. | §7 `consola`, `pantalla`, botones reales; título y revisión visual. |
+| F-01 §4.2 | 02 | En 1440×900, 1280×720, 800×600, 390×844 y 375×667: máximo múltiplo entero que cabe, mínimo 1, al menos 2 en el primero. Sin solapes ni mandos fuera de vista; vertical en móvil. | §§7,9 tamaño independiente de `marco-pantalla`, canvas 320×240, CSS pixelado, `crt` hermano conmutado por `opt-crt`. |
+| F-02 §4.6 | 03 | Logo 1,5 s saltable, tres cartuchos navegables, inserción 0,4–0,8 s, modo, PREPARADOS 1,4 s, partida, resultado con récord, repetir o volver. Ayuda accesible; menú/ESC desde cualquier estado. | §§1,2,7 `estado`, `abrir`, `menu`, `paso`, `ayuda`, `anuncio`. Recorrer también con mandos, no solo por API. |
+| F-03 §4.3–4.4 | 04 | 16 colores fijos, cada sprite ≤3 más transparente, personajes de ancho 16 y alto 24–32; alfabeto bitmap propio, español sin tildes en canvas. | §§2,9 `paleta()` contra píxeles de selector y juegos, sin `fillText`/`strokeText`. |
+| F-03 §4.5 | 05 | Dos pulsos, triángulo y ruido blanco sintetizados. Música distinta ≥8 compases por juego y efectos de evento sin exceder cuatro fuentes. | §§2,9 `voces` y nodos efectivamente iniciados, sin archivos de sonido. |
+| F-04 §§4.7,5.1 | 06 | Verificar alcance y diferencia de suelo, daño, empuje, congelación de 4 ticks, protección 78 ticks, jefatura por bajas y curación. | §3 `fixture` enemigo/bajas/churro/herir; `estado` de jugadores, enemigos, hitstop y cuadros. |
+| F-04 §§5.1,5.5 | 07 | Tres tramos cíclicos, transición al octavo derribo; 60 s de acción guionada con puntos positivos y repetibles en 1J/2J. En cooperativo el superviviente sigue; solo acaban todos a cero. | §§1–3 tramos, fase, corazones, acciones y puntaje individual; §7 resultados. |
+| F-05 §5.2 | 08 | Apogeo centrado 150–190 px sobre lona; racha hasta ×8, trío de color, pesado de dos impactos, escape, pérdida de vida por público, cuota/bono y extras personales. | §4 fixtures lanzarCentro/globo/escape/cuota/oleada/puntaje; comparar altura y contadores. |
+| F-05 §§5.2,5.5 | 09 | Seguidor de lona 60 s con puntaje positivo reproducible. Una vida perdida entrega turno solo a quien vive; oleada común no se congela. Fin con ambos fuera en cualquiera de los órdenes. | §§2,4,7 turno, vidas, racha, puntajes y ganador anunciado. |
+| F-06 §5.3 | 10 | Choques por masa, tapita inmóvil, reposo de todos a rapidez <2; puntuar solo entonces, por id, 100/200 para dos normales; penalizar tirita dentro sin bajar de cero. | §5 fixtures tirar/canicas/ronda; velocidades, posiciones, fase y puntos. |
+| F-06 §§5.3,5.5 | 11 | Ronda inicial 6 canicas/7 tiros por participante. Alternar por tiro, saltar al agotado, bonificar tiros propios al limpiar; primero de ronda siguiente distinto del último tirador en 2J; fin por agotamiento colectivo. | §§5,7 ronda, turno, tiros, puntajes y ganador. |
+| F-07 §6 | 12 | Teclas simultáneas independientes en 2J; flechas alternativas en 1J. Solo cooperativo simultáneo inhabilitado en táctil mientras no se detecte teclado. | §§2,7,9 `entrada`, `modosDisponibles`, `aviso-2j-teclado`, posición de ambos jugadores. |
+| F-08 §5.4 | 13 | Mismo reto y entradas → mismos puntos y resultado en dos orígenes sin almacén compartido. Llegar tanto por enlace como por campo; comparar en ambos sentidos. En archivo solo código. | §§1,6,7,9 `?reto`, API reto y controles, enlace real o `null`, `COMPARTE EL CODIGO`. |
+| F-08 §5.4 | 14 | Normalizar espacios, guiones y caja; rechazar marcado, formato, alfabeto, rango o control incorrectos sin inyectar HTML. Diferenciar otro reto de falta de oficial propio. | §§6,7,9 `cargar`, `reto-estado`, `aviso` y `comparacion`, vectores de §5.4 del PRD. |
+| F-08 §5.4 | 15 | Contar exactamente 3600 ticks jugados o detenerse en el tick de derrota con puntos definitivos. Pausa no consume. Primero oficial, repetición práctica; recarga conserva oficiales; al insertar el 201.º, expulsar el más viejo sin rastro ni aviso. | §§1,2,6,8,9 `tickReto`, `oficial`, código final y FIFO bajo `maquinitas.v1.retos`. |
+| F-09 §§4.5,7 | 16 | SONIDO/M alterna mute persistente; con silencio no arranca ningún nodo. | §§2,7–9 `btn-sonido`, `mute`, `voces`, clave mute. |
+| F-10 §7, §5.5 | 17 | Guardar solo si mejora el récord individual del cartucho (máximo de ambos en 2J). Ignorar datos corruptos; sin almacenamiento, seguir en memoria y avisar. | §§2,7,8 `records`, `almacenamiento`, `aviso-almacenamiento`, `anuncio` tras finalizar. |
+| F-11 §6 | 18 | START alterna pausa; pérdida de foco/visibilidad pausa y limpia entradas sin reanudar automáticamente. | §§2–6,9 fase `pausa`, posiciones y reloj de reto fijos. |
+| F-12 §6 | 19 | Botones físicos accionables por tacto para J1/activo; arrastre lógico sobre pantalla guía la lona. | §§2,4,7 botones y desplazamiento de `lona.x`. |
+| F-13 §§4.7,9.3 | 20 | Movimiento reducido sin temblor, nunca más de tres destellos completos por segundo; foco visible y HUD legible. | §§2,7 `opt-movimiento`, `reducirMovimiento`, inspección de la imagen y del foco. |
+| F-14 §§0.1,5,7,9 | 21 | Misma semilla/entradas, mismo estado lógico independientemente del fraccionamiento del tiempo. Treinta entradas y salidas por cartucho sin multiplicar listeners, juegos ni relojes; sin red ni errores. | Preámbulo y §§1,2,9: `?seed`, `?manual=1`, `simulaciones`, `tick`, humo `file:` contra `dist/`. |
+| F-14 §§1,9.3 | 22 | Ninguna marca comercial ni copia de personajes, niveles, motivos sonoros o estructuras reconocibles. Solo inspiración de género y época. | Inspección de bundle y textos más revisión visual a ciegas; C preámbulo identifica el artefacto evaluado. |
+| F-15 §§1,3,13 | — | Excluir juego en red/en vivo, servidor, cuentas, tienda, anuncios, analítica, chat, matchmaking, gamepad, >2J y niveles extra. | Superficie cerrada de modos, tres cartuchos y API C §§2–6; sin transporte. |
+
+## Invariantes de entrega
+
+- **Un solo producto:** TypeScript estricto, Vite 5 y TypeScript 5 como únicas dependencias de desarrollo; ninguna de ejecución. Sin motores, assets descargados, fuentes externas, `fetch`, workers separados ni carga dinámica. Arte y sonido propios por código. Navegadores evergreen desde 2024.
+- **Un solo modelo:** la API presente al terminar la carga usa las mismas acciones que teclado/tacto y fixtures que preparan el mundo real. El modo manual solo sustituye al reloj. C §§2–7 son esquemas literales (nombres, fases, unidades, nulos, arrays y testids); no se traduce la API a etiquetas de UI.
+- **Medida:** origen superior izquierdo, unidades lógicas, 60 Hz. Posiciones ±2 px y tiempos ±1 tick en la suite; reglas discretas, umbrales, comparaciones y códigos exactos. El reloj de reto no tiene margen en los límites de AC-15.
+- **Aceptación de fábrica:** gate exacto `npm install && npx tsc --noEmit && npm run build`. El orquestador congela y empaqueta el único JS de `dist/` en un HTML ≤200 KB. La suite sellada ajena a la fábrica debe pasar dos veces seguidas, incluido humo en archivo sin recursos aparte, más revisión visual de consola y tres juegos según PRD §9.3. No sustituirla por pruebas del propio constructor.
+- **Evidencia del constructor:** `docs/DECISIONS.md`, `docs/QA_REPORT.md`, `docs/ORIGINALIDAD.md`, `docs/FACTORY_RUN.md`. Distinguir resultados propios y verificación independiente pendiente; la rúbrica de §9.2 no rebaja requisitos.

@@ -1,0 +1,143 @@
+:root {
+  color-scheme: dark;
+  --fondo: #0b1020;
+  --borde: #3d5470;
+  --menta: #a0fbe1;
+  --crema: #fff0cc;
+  color: #e9edf8;
+  background: var(--fondo);
+  font-family: ui-monospace, Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  min-width: 0;
+  margin: 0;
+  background: radial-gradient(ellipse at 50% 30%, #203047, #101829 65%, var(--fondo));
+}
+
+.cabina {
+  width: min(100%, 956px);
+  margin: auto;
+  padding: 10px 10px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.marca, .marco, .barra, .opciones, .tactil, #ayuda {
+  width: min(100%, 920px, max(280px, calc((100svh - 156px) * 4 / 3)));
+}
+
+.marca {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  color: #b7cce0;
+  font-size: clamp(10px, 2.55vw, 14px);
+  min-height: 20px;
+}
+
+.marca strong { color: var(--crema); font-size: 1.2em; letter-spacing: .09em; white-space: nowrap; }
+.marca strong span { color: var(--menta); }
+#ubicacion { text-align: right; }
+.marco { position: relative; outline: 1px solid #536782; border-radius: 7px; background: var(--fondo); }
+
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  border-radius: inherit;
+  touch-action: none;
+}
+
+canvas.mira { cursor: none; }
+#juegos { position: absolute; inset: 0; pointer-events: none; container-type: inline-size; }
+
+button {
+  border: 1px solid var(--borde);
+  border-radius: 5px;
+  background: linear-gradient(#23344b, #17243a);
+  color: #edf4fc;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button:not(:disabled):hover, button:not(:disabled):active, button[aria-pressed="true"] {
+  background: #2d4959;
+  border-color: var(--menta);
+  color: var(--crema);
+}
+
+:focus-visible { outline: 2px solid #ffe3a9; outline-offset: 2px; }
+button:disabled { color: #a6b4c8; opacity: .74; cursor: default; }
+
+.tarjeta {
+  position: absolute;
+  pointer-events: auto;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 2.1cqw;
+  padding: 0 2.1cqw;
+  text-align: left;
+  background: #18263cec;
+  border-color: #597188;
+}
+
+.tarjeta[aria-current="true"] {
+  background: #294253;
+  border-color: var(--menta);
+  box-shadow: inset 3px 0 var(--menta);
+}
+
+.indice { color: var(--menta); font-size: 2.6cqw; }
+.juego-nombre { display: block; color: var(--crema); font-size: 3.05cqw; white-space: nowrap; }
+.juego-genero { display: block; color: #c1d0e2; margin-top: .55cqw; font-size: 1.86cqw; }
+.juego-record { color: #aceddf; text-align: right; font-size: 1.84cqw; white-space: nowrap; }
+
+.barra, .tactil {
+  display: flex;
+  gap: clamp(4px, 1vw, 9px);
+}
+
+.barra button, .tactil button {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 42px;
+  padding: 3px 2px;
+  font-size: clamp(11px, 2.9vw, 15px);
+  overflow-wrap: anywhere;
+}
+
+.tactil { display: none; }
+.tactil button { min-height: 46px; touch-action: none; user-select: none; }
+.tactil button[data-presionado] { color: var(--crema); background: #3c5664; border-color: var(--menta); }
+@media (any-pointer: coarse), (max-width: 600px) {
+  .tactil:not([hidden]) { display: flex; }
+}
+
+.opciones {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  column-gap: 20px;
+  row-gap: 1px;
+  color: #edf4fc;
+  font-size: clamp(11px, 3.2vw, 14px);
+}
+
+.opciones label { min-height: 29px; display: inline-flex; align-items: center; gap: 6px; }
+.opciones input { accent-color: #86edd4; width: 17px; height: 17px; margin: 0; }
+#ayuda { border: 1px solid var(--borde); padding: 9px 13px; background: #17243a; border-radius: 5px; }
+#ayuda h2 { font-size: 15px; margin: 0 0 5px; color: var(--crema); }
+#ayuda p { font: 14px/1.45 system-ui, sans-serif; margin: 0; }
+.credito, [data-testid="aviso-almacenamiento"] { margin: 0; text-align: center; font-size: 11px; color: #b6cce2; }
+[data-testid="aviso-almacenamiento"] { color: #ffdfaa; }

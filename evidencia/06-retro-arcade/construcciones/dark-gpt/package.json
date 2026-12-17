@@ -1,0 +1,16 @@
+{
+  "name": "retro-arcade",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "build:offline": "npm run build && node scripts/inline.mjs",
+    "pretest": "node scripts/inline.mjs",
+    "test": "node --disable-warning=ExperimentalWarning --experimental-transform-types --test tests/*.test.*"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.3",
+    "vite": "^5.4.0"
+  }
+}

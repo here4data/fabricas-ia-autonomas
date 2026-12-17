@@ -1,0 +1,103 @@
+{
+  "producto": "06-retro-arcade",
+  "metodo": "dark-gpt",
+  "fase": "aceptada",
+  "intento": 3,
+  "candidato": 4,
+  "historial": [
+    {
+      "evento": "construccion",
+      "rol": "build",
+      "codigo": 0,
+      "segundos": 725.0,
+      "cambio_producto": true,
+      "ts": 1796444114.6145854
+    },
+    {
+      "evento": "evaluacion",
+      "candidato": 1,
+      "fallidos": [
+        "AC02",
+        "AC07",
+        "AC08",
+        "AC09"
+      ],
+      "segundos": 209.1,
+      "ts": 1796444324.085125
+    },
+    {
+      "evento": "construccion",
+      "rol": "repair-1",
+      "codigo": 0,
+      "segundos": 301.4,
+      "cambio_producto": true,
+      "ts": 1796444625.5584745
+    },
+    {
+      "evento": "evaluacion",
+      "candidato": 2,
+      "fallidos": [
+        "AC08"
+      ],
+      "segundos": 213.6,
+      "ts": 1796444839.5342433
+    },
+    {
+      "evento": "construccion",
+      "rol": "repair-2",
+      "codigo": 0,
+      "segundos": 82.1,
+      "cambio_producto": true,
+      "ts": 1796444921.69271
+    },
+    {
+      "evento": "evaluacion",
+      "candidato": 3,
+      "fallidos": [],
+      "segundos": 211.4,
+      "ts": 1796445133.4280088
+    },
+    {
+      "evento": "evaluacion",
+      "candidato": 4,
+      "fallidos": [],
+      "segundos": 214.4,
+      "ts": 1796445348.0958571
+    },
+    {
+      "evento": "defecto_evaluador",
+      "ts": 1796793877.3542023,
+      "descartados": [
+        2
+      ],
+      "pruebas": [
+        "test_ac08_tres_balas_por_oleada_y_cuarto_disparo"
+      ],
+      "motivo": "suite: tercer disparo leído sin tick (ACEPTACION §9) y flipper con umbral absoluto y estado contaminado"
+    },
+    {
+      "evento": "defecto_evaluador",
+      "ts": 1796794801.8975108,
+      "descartados": [],
+      "pruebas": [
+        "test_ac07_tilt_2s_sin_flippers_ni_puntos_y_enfriamiento"
+      ],
+      "motivo": "suite: montaje del tilt con tolerancia de 1,5 px muestreada por tick; el tilt del candidato 01 era correcto (reparación gastada en complacer la prueba)"
+    },
+    {
+      "evento": "espera",
+      "motivo": "revisión visual",
+      "segundos": 373674.6,
+      "ts": 1796819022.737652
+    },
+    {
+      "evento": "revision_visual",
+      "candidato": 4,
+      "veredicto": "VEREDICTO VISUAL: PASS",
+      "ts": 1796819022.761429
+    }
+  ],
+  "inicio": 1796443383.4230971,
+  "repeticion_de": 3,
+  "fin": 1796819027.052159
+}

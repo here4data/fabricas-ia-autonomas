@@ -1,0 +1,143 @@
+{
+  "producto": "07-maquinitas-del-barrio",
+  "metodo": "dark-gpt",
+  "fase": "aceptada",
+  "intento": 4,
+  "candidato": 6,
+  "historial": [
+    {
+      "evento": "construccion",
+      "rol": "build",
+      "codigo": 0,
+      "segundos": 393.0,
+      "cambio_producto": true,
+      "ts": 1796844569.0118241
+    },
+    {
+      "evento": "evaluacion",
+      "candidato": 1,
+      "fallidos": [
+        "AC05"
+      ],
+      "segundos": 290.7,
+      "ts": 1796844859.8256066
+    },
+    {
+      "evento": "construccion",
+      "rol": "repair-1",
+      "codigo": 0,
+      "segundos": 115.7,
+      "cambio_producto": true,
+      "ts": 1796844975.5574162
+    },
+    {
+      "evento": "evaluacion",
+      "candidato": 2,
+      "fallidos": [
+        "AC05"
+      ],
+      "segundos": 481.6,
+      "ts": 1796845457.2374034
+    },
+    {
+      "evento": "construccion",
+      "rol": "repair-2",
+      "codigo": 0,
+      "segundos": 78.9,
+      "cambio_producto": true,
+      "ts": 1796845536.1437316
+    },
+    {
+      "evento": "evaluacion",
+      "candidato": 3,
+      "fallidos": [
+        "AC05"
+      ],
+      "segundos": 1111.3,
+      "ts": 1796846647.5917952
+    },
+    {
+      "evento": "espera",
+      "motivo": "pausa por no convergencia",
+      "segundos": 1093.1,
+      "ts": 1796847740.6890328
+    },
+    {
+      "evento": "defecto_evaluador",
+      "ts": 1796847805.9139738,
+      "descartados": [
+        1,
+        2
+      ],
+      "pruebas": [
+        "test_ac05_fixture_bajas_solo_cuenta"
+      ],
+      "motivo": "suite (defecto 13): los candidatos 1 y 2 fallaron por una prueba que exigía algo que el contrato no fija; la pausa por no convergencia es consecuencia del evaluador"
+    },
+    {
+      "evento": "intervencion_operador",
+      "tipo": "operativa",
+      "detalle": "aclaración tras pausa",
+      "ts": 1796847806.032969
+    },
+    {
+      "evento": "construccion",
+      "rol": "repair-3",
+      "codigo": 0,
+      "segundos": 113.8,
+      "cambio_producto": true,
+      "ts": 1796847919.8480086
+    },
+    {
+      "evento": "evaluacion",
+      "candidato": 4,
+      "fallidos": [
+        "AC05"
+      ],
+      "segundos": 298.1,
+      "ts": 1796848217.989808
+    },
+    {
+      "evento": "intervencion_operador",
+      "tipo": "evaluador",
+      "ts": 1796848315.9759579,
+      "detalle": "se restaura el producto del candidato 2 (99/99 con la suite corregida): las reparaciones 2 y 3 y la regresión del jefe las indujo el defecto 13 del evaluador",
+      "apartado": "evidencia/interrumpido/producto-c4-1796848314"
+    },
+    {
+      "evento": "espera",
+      "motivo": "pausa por no convergencia",
+      "segundos": 98.1,
+      "ts": 1796848316.0914836
+    },
+    {
+      "evento": "evaluacion",
+      "candidato": 5,
+      "fallidos": [],
+      "segundos": 286.1,
+      "ts": 1796848609.7354953
+    },
+    {
+      "evento": "evaluacion",
+      "candidato": 6,
+      "fallidos": [],
+      "segundos": 288.5,
+      "ts": 1796848898.3724585
+    },
+    {
+      "evento": "espera",
+      "motivo": "revisión visual",
+      "segundos": 25.3,
+      "ts": 1796848930.3944767
+    },
+    {
+      "evento": "revision_visual",
+      "candidato": 6,
+      "veredicto": "VEREDICTO VISUAL: PASS",
+      "ts": 1796848930.4114878
+    }
+  ],
+  "inicio": 1796844168.139771,
+  "repeticion_de": 5,
+  "fin": 1796848932.9262424
+}

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1a1b28">
+  <link rel="icon" href="data:,">
+  <title>Las Maquinitas del Barrio</title>
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+  <main class="station">
+    <header class="mast">
+      <div><span class="mast-mark" aria-hidden="true">◆</span> CLUB DE LA ESQUINA <span class="mast-divider">/</span> <span class="mast-edition">EDICIÓN 01</span></div>
+      <div class="mast-system"><span></span> SISTEMA DE 8 BITS</div>
+    </header>
+    <section class="console" data-testid="consola" aria-label="Consola">
+      <div class="chassis-top">
+        <div class="plate"><span class="plate-icon" aria-hidden="true">◆</span><h1>LAS MAQUINITAS DEL BARRIO</h1></div>
+        <span class="serial">MQ–08 <i></i></span>
+      </div>
+      <div class="console-grid">
+        <div class="monitor">
+          <div class="bezel">
+            <div class="screen" data-testid="marco-pantalla">
+              <canvas data-testid="pantalla" width="320" height="240" aria-label="Pantalla de la consola"></canvas>
+              <div class="crt" data-testid="crt" aria-hidden="true"></div>
+            </div>
+            <div class="bezel-strip"><span><b></b> SEÑAL</span><span>320 × 240 <i></i></span></div>
+          </div>
+        </div>
+        <div class="console-side">
+          <div class="bay">
+            <div class="bay-caption"><span>RANURA DE CARTUCHO</span><span>01—03</span></div>
+            <div class="slot"><div class="cassette" id="cassette"><span id="slot-index">01</span><strong id="slot-name">CALLE BRAVO</strong><b aria-hidden="true">▤</b></div></div>
+          </div>
+          <div class="board">
+            <div class="board-caption"><span>MANDO 01</span><span>CONTROL LOCAL</span></div>
+            <div class="play-controls">
+              <div class="dpad" aria-label="Cruceta">
+                <button type="button" data-testid="btn-arriba" aria-label="Arriba">▲</button>
+                <button type="button" data-testid="btn-izquierda" aria-label="Izquierda">◀</button>
+                <span aria-hidden="true"></span>
+                <button type="button" data-testid="btn-derecha" aria-label="Derecha">▶</button>
+                <button type="button" data-testid="btn-abajo" aria-label="Abajo">▼</button>
+              </div>
+              <div class="actions">
+                <button type="button" data-testid="btn-b">B</button>
+                <button type="button" data-testid="btn-a">A</button>
+              </div>
+            </div>
+            <div class="control-utility">
+              <button type="button" data-testid="btn-start">START</button>
+              <button type="button" data-testid="btn-sonido" aria-pressed="false">SONIDO</button>
+              <button type="button" data-testid="btn-menu">MENÚ</button>
+            </div>
+          </div>
+          <div class="speaker" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="side-foot"><span>JUEGO DE BARRIO</span><span>◈ ◈ ◈</span></div>
+        </div>
+      </div>
+      <div class="chassis-bottom">
+        <button type="button" data-testid="btn-ayuda" aria-expanded="false" aria-controls="ayuda">? <span>CONTROLES</span></button>
+        <div class="options">
+          <label><input type="checkbox" data-testid="opt-crt" checked> CRT</label>
+          <label><input type="checkbox" data-testid="opt-movimiento"> Movimiento reducido</label>
+        </div>
+      </div>
+    </section>
+    <div class="info" data-testid="aviso-2j-teclado" hidden>2J SIMULTANEO: USA TECLADO</div>
+    <div class="info" data-testid="aviso-almacenamiento" hidden>Almacenamiento no disponible. Los récords y retos se guardan solo mientras esta página esté abierta.</div>
+    <section class="panel" data-testid="ayuda" id="ayuda" hidden>
+      <h2>Controles y reglas</h2>
+      <p><strong>J1:</strong> W A S D para moverse, F para A, G para B. <strong>J2:</strong> flechas, K para A, L para B. En 1J también puedes usar flechas, Z y X. En los turnos táctiles los botones controlan a quien está jugando.</p>
+      <p><strong>Enter / START:</strong> pausa. <strong>Esc:</strong> menú. <strong>M:</strong> sonido. En los menús usa las flechas, A para confirmar y B para volver.</p>
+      <p><strong>CALLE BRAVO:</strong> arriba para saltar, A para dar un puñetazo y B para patear. Come churros para recuperar corazones.</p>
+      <p><strong>ACRO-POP:</strong> A lanza; mueve la lona a izquierda o derecha o arrástrala en la pantalla. Rebota y revienta globos antes de que escapen.</p>
+      <p><strong>CANICAZO:</strong> izquierda y derecha mueven la tirita; arriba y abajo giran la mira. Mantén A para cargar y suéltalo para tirar.</p>
+      <p><strong>RETO:</strong> comparte el código o el enlace. Cada quien juega hasta 60 segundos. Luego pega el código de resultado de tu rival; solo cuenta el primer intento.</p>
+    </section>
+    <section class="panel challenge" id="reto-panel" hidden aria-label="Reto por enlace">
+      <div class="reto-top"><h2>Reto de barrio</h2><button type="button" data-testid="btn-crear-reto">CREAR RETO</button></div>
+      <div class="form-row" id="reto-compartir" hidden>
+        <label for="reto-codigo" id="reto-etiqueta">Código del reto</label>
+        <input id="reto-codigo" data-testid="reto-codigo" type="text" readonly spellcheck="false">
+        <button type="button" data-testid="btn-copiar-enlace">COPIAR ENLACE</button>
+      </div>
+      <div class="form-row" id="reto-resultado" hidden>
+        <label for="codigo-resultado">Tu resultado</label><input id="codigo-resultado" type="text" readonly spellcheck="false">
+      </div>
+      <form class="form-row" id="cargar-reto">
+        <label for="input-codigo">Código de reto o resultado</label>
+        <input id="input-codigo" data-testid="input-codigo" type="text" spellcheck="false" autocomplete="off" placeholder="MQ-…">
+        <button type="submit" data-testid="btn-cargar-codigo">CARGAR CÓDIGO</button>
+      </form>
+      <p data-testid="reto-estado" role="status"></p>
+    </section>
+    <p data-testid="anuncio" class="sr-only" aria-live="polite"></p>
+    <footer class="under"><span>COLECCIÓN DE BARRIO <i></i> 3 CARTUCHOS ORIGINALES</span><span>01 / SERIE LOCAL</span></footer>
+  </main>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

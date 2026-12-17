@@ -1,0 +1,121 @@
+{
+  "producto": "06-retro-arcade",
+  "metodo": "spec-gpt",
+  "fase": "aceptada",
+  "intento": 4,
+  "candidato": 5,
+  "historial": [
+    {
+      "evento": "construccion",
+      "rol": "build",
+      "codigo": 0,
+      "segundos": 474.3,
+      "cambio_producto": true,
+      "ts": 1796435130.0508356
+    },
+    {
+      "evento": "evaluacion",
+      "candidato": 1,
+      "fallidos": [
+        "AC02",
+        "AC06",
+        "AC07",
+        "AC08"
+      ],
+      "segundos": 179.0,
+      "ts": 1796435309.5416644
+    },
+    {
+      "evento": "construccion",
+      "rol": "repair-1",
+      "codigo": 0,
+      "segundos": 144.6,
+      "cambio_producto": true,
+      "ts": 1796435454.2080472
+    },
+    {
+      "evento": "evaluacion",
+      "candidato": 2,
+      "fallidos": [
+        "AC08"
+      ],
+      "segundos": 192.6,
+      "ts": 1796435647.1168613
+    },
+    {
+      "evento": "construccion",
+      "rol": "repair-2",
+      "codigo": 0,
+      "segundos": 72.4,
+      "cambio_producto": true,
+      "ts": 1796435719.6048179
+    },
+    {
+      "evento": "evaluacion",
+      "candidato": 3,
+      "fallidos": [
+        "AC08"
+      ],
+      "segundos": 178.8,
+      "ts": 1796435898.787918
+    },
+    {
+      "evento": "construccion",
+      "rol": "repair-3",
+      "codigo": 0,
+      "segundos": 83.4,
+      "cambio_producto": true,
+      "ts": 1796435982.2620761
+    },
+    {
+      "evento": "evaluacion",
+      "candidato": 4,
+      "fallidos": [],
+      "segundos": 173.0,
+      "ts": 1796436155.716667
+    },
+    {
+      "evento": "evaluacion",
+      "candidato": 5,
+      "fallidos": [],
+      "segundos": 177.8,
+      "ts": 1796436333.8551838
+    },
+    {
+      "evento": "defecto_evaluador",
+      "ts": 1796793877.3183815,
+      "descartados": [
+        2,
+        3
+      ],
+      "pruebas": [
+        "test_ac08_tres_balas_por_oleada_y_cuarto_disparo"
+      ],
+      "motivo": "suite: tercer disparo leído sin tick (ACEPTACION §9) y flipper con umbral absoluto y estado contaminado"
+    },
+    {
+      "evento": "defecto_evaluador",
+      "ts": 1796794801.860466,
+      "descartados": [],
+      "pruebas": [
+        "test_ac07_tilt_2s_sin_flippers_ni_puntos_y_enfriamiento"
+      ],
+      "motivo": "suite: montaje del tilt con tolerancia de 1,5 px muestreada por tick; el tilt del candidato 01 era correcto (reparación gastada en complacer la prueba)"
+    },
+    {
+      "evento": "espera",
+      "motivo": "revisión visual",
+      "segundos": 382686.8,
+      "ts": 1796819020.7043674
+    },
+    {
+      "evento": "revision_visual",
+      "candidato": 5,
+      "veredicto": "VEREDICTO VISUAL: PASS",
+      "ts": 1796819020.7313852
+    }
+  ],
+  "inicio": 1796434641.952835,
+  "repeticion_de": 4,
+  "fin": 1796819024.8314385
+}

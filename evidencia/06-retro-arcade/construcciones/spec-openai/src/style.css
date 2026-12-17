@@ -1,0 +1,82 @@
+:root {
+  color-scheme: dark;
+  background: #09131e;
+  color: #fff2cb;
+  font: 15px/1.4 system-ui, sans-serif;
+  --acento: #ffd166;
+  --borde: #39536b;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+[hidden] { display: none !important; }
+.gabinete {
+  height: 100dvh;
+  min-height: 0;
+  width: min(100%, 1200px);
+  margin: auto;
+  padding: clamp(6px, 1.2vw, 16px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px 12px;
+}
+h1 { margin: 0; font: 800 clamp(16px, 2vw, 24px)/1.2 monospace; letter-spacing: .15em; }
+h1 span { color: var(--acento); }
+nav, .acciones, .opciones { display: flex; flex-wrap: wrap; gap: 6px; }
+button {
+  min-height: 34px;
+  font: inherit;
+  font-weight: 650;
+  background: #182a3c;
+  color: inherit;
+  border: 1px solid var(--borde);
+  padding: 4px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  white-space: nowrap;
+  touch-action: manipulation;
+}
+button:hover:not(:disabled), button[aria-pressed=true] { border-color: var(--acento); }
+button:disabled { opacity: .53; cursor: default; }
+:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+.marco {
+  flex: 1 1 0;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #070e17;
+  border-radius: 8px;
+}
+canvas { display: block; touch-action: none; aspect-ratio: 4 / 3; }
+canvas:focus-visible { outline-offset: -3px; }
+#ayuda {
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  background: #15263b;
+  padding: 8px 12px;
+  overflow: auto;
+  flex: 0 1 auto;
+  max-height: 35dvh;
+}
+#ayuda h2 { font-size: 1rem; margin: 0; color: var(--acento); }
+#ayuda p { margin: 4px 0 7px; }
+.opciones { gap: 4px 14px; }
+.opciones label { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; }
+input { accent-color: var(--acento); }
+.acciones { justify-content: center; }
+.acciones button { min-width: 44px; min-height: 44px; touch-action: none; }
+footer, .aviso { margin: 0; text-align: center; color: #bdd0dd; font-size: .86rem; }
+.aviso { color: var(--acento); }
+@media (max-width: 580px) {
+  .cabecera { justify-content: center; }
+  nav { justify-content: center; }
+  button { font-size: .84rem; padding-inline: 7px; min-height: 44px; }
+}

@@ -1,0 +1,74 @@
+{
+ "producto": "07-maquinitas-del-barrio",
+ "metodo": "spec-gpt",
+ "fase": "aceptada",
+ "intento": 2,
+ "candidato": 3,
+ "historial": [
+  {
+   "evento": "construccion",
+   "rol": "build",
+   "codigo": 0,
+   "segundos": 488.9,
+   "cambio_producto": true,
+   "ts": 1796840853.9547303
+  },
+  {
+   "evento": "evaluacion",
+   "candidato": 1,
+   "fallidos": [
+    "AC03",
+    "AC05",
+    "AC09"
+   ],
+   "segundos": 300.6,
+   "ts": 1796841154.693869
+  },
+  {
+   "evento": "construccion",
+   "rol": "repair-1",
+   "codigo": 0,
+   "segundos": 145.4,
+   "cambio_producto": true,
+   "ts": 1796841300.1711483
+  },
+  {
+   "evento": "evaluacion",
+   "candidato": 2,
+   "fallidos": [],
+   "segundos": 325.0,
+   "ts": 1796841625.3580742
+  },
+  {
+   "evento": "evaluacion",
+   "candidato": 3,
+   "fallidos": [],
+   "segundos": 345.3,
+   "ts": 1796841970.7012963
+  },
+  {
+   "evento": "espera",
+   "motivo": "revisión visual",
+   "segundos": 314.7,
+   "ts": 1796842285.4953148
+  },
+  {
+   "evento": "revision_visual",
+   "candidato": 3,
+   "veredicto": "VEREDICTO VISUAL: PASS",
+   "ts": 1796842285.5074434
+  },
+  {
+   "evento": "defecto_evaluador",
+   "ts": 1796845819.3713136,
+   "descartados": [],
+   "pruebas": [
+    "test_ac05_fixture_bajas_solo_cuenta"
+   ],
+   "motivo": "suite (defecto 13): exigía que fixture bajas no disparara el jefe; la regla normal del PRD también admite verlo al contar bajas"
+  }
+ ],
+ "inicio": 1796840362.8549197,
+ "repeticion_de": 2,
+ "fin": 1796842288.42779
+}

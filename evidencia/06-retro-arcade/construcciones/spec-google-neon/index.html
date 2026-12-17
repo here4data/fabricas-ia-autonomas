@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Retro Arcade · Crónicas del Éter</title>
+  </head>
+  <body>
+    <div id="arcade-shell">
+      <header id="barra-global" role="toolbar" aria-label="Controles globales del gabinete">
+        <div class="toolbar-buttons">
+          <button type="button" data-testid="btn-menu">Menú</button>
+          <button type="button" data-testid="btn-pausa">Pausa</button>
+          <button type="button" data-testid="btn-reiniciar">Reiniciar</button>
+          <button type="button" data-testid="btn-mute" aria-pressed="false">Audio: ON</button>
+          <button type="button" data-testid="btn-ayuda" aria-expanded="false">Ayuda</button>
+        </div>
+        <div data-testid="aviso-almacenamiento" class="storage-badge" role="status" hidden>
+          Récord temporal (memoria)
+        </div>
+      </header>
+
+      <main id="contenedor-canvas">
+        <canvas
+          data-testid="pantalla"
+          width="800"
+          height="600"
+          aria-label="Pantalla de Retro Arcade"
+        ></canvas>
+
+        <section data-testid="ayuda" id="panel-ayuda" role="dialog" aria-label="Ayuda contextual" hidden>
+          <div id="ayuda-contenido"></div>
+        </section>
+      </main>
+
+      <footer id="barra-inferior">
+        <div id="panel-opciones" class="opciones-accesibilidad">
+          <label class="opt-label">
+            <input type="checkbox" data-testid="opt-destellos" />
+            <span>Reducir destellos</span>
+          </label>
+          <label class="opt-label">
+            <input type="checkbox" data-testid="opt-movimiento" />
+            <span>Reducir movimiento</span>
+          </label>
+        </div>
+
+        <div id="tactil-circo" class="tactil-panel" hidden>
+          <button type="button" data-testid="tactil-izq" class="tactil-btn">◀ Izq</button>
+          <button type="button" data-testid="tactil-girar" class="tactil-btn tactil-accent">Girar</button>
+          <button type="button" data-testid="tactil-der" class="tactil-btn">Der ▶</button>
+        </div>
+
+        <div id="tactil-pinball" class="tactil-panel" hidden>
+          <button type="button" data-testid="tactil-flipper-izq" class="tactil-btn">◀ Flip Izq</button>
+          <button type="button" data-testid="tactil-embolo" class="tactil-btn tactil-accent">Émbolo</button>
+          <button type="button" data-testid="tactil-tilt" class="tactil-btn tactil-danger">Tilt</button>
+          <button type="button" data-testid="tactil-flipper-der" class="tactil-btn">Flip Der ▶</button>
+        </div>
+      </footer>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

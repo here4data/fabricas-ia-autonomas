@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Las Maquinitas del Barrio</title>
+  </head>
+  <body>
+    <main class="consola" data-testid="consola">
+      <header class="barra-superior">
+        <div class="marca-bloque">
+          <h1 class="marca-titulo">LAS MAQUINITAS DEL BARRIO</h1>
+          <span class="ranura-cartucho" id="ranura-cartucho">RANURA: LIBRE</span>
+        </div>
+        <nav class="botonera-sistema" aria-label="Controles de consola">
+          <button type="button" class="btn-sys" data-testid="btn-start">START</button>
+          <button type="button" class="btn-sys" data-testid="btn-sonido" aria-pressed="false">SONIDO</button>
+          <button type="button" class="btn-sys" data-testid="btn-menu">MENÚ</button>
+          <button type="button" class="btn-sys" data-testid="btn-ayuda" aria-expanded="false">AYUDA</button>
+          <button type="button" class="btn-sys btn-opt" data-testid="opt-crt" aria-pressed="true">CRT</button>
+          <button type="button" class="btn-sys btn-opt" data-testid="opt-movimiento" aria-pressed="false">MOV.</button>
+        </nav>
+      </header>
+
+      <section class="zona-izquierda" aria-label="Cruceta de dirección">
+        <div class="cruceta">
+          <button type="button" class="btn-dpad dpad-arriba" data-testid="btn-arriba" aria-label="Arriba">▲</button>
+          <button type="button" class="btn-dpad dpad-izquierda" data-testid="btn-izquierda" aria-label="Izquierda">◀</button>
+          <div class="dpad-centro" aria-hidden="true"></div>
+          <button type="button" class="btn-dpad dpad-derecha" data-testid="btn-derecha" aria-label="Derecha">▶</button>
+          <button type="button" class="btn-dpad dpad-abajo" data-testid="btn-abajo" aria-label="Abajo">▼</button>
+        </div>
+      </section>
+
+      <section class="marco-pantalla" data-testid="marco-pantalla">
+        <div class="pantalla-envoltura">
+          <canvas
+            class="pantalla"
+            data-testid="pantalla"
+            width="320"
+            height="240"
+            aria-label="Pantalla de Las Maquinitas del Barrio"
+          ></canvas>
+          <div class="capa-crt" data-testid="crt" aria-hidden="true"></div>
+        </div>
+
+        <div class="aviso-banner" data-testid="aviso-almacenamiento" hidden>
+          Almacenamiento local no disponible: récords y retos se guardan solo en memoria.
+        </div>
+
+        <div class="aviso-banner aviso-teclado" data-testid="aviso-2j-teclado" hidden>
+          2J SIMULTANEO: USA TECLADO
+        </div>
+      </section>
+
+      <section class="zona-derecha" aria-label="Botones de acción">
+        <div class="botones-accion">
+          <button type="button" class="btn-accion btn-b" data-testid="btn-b" aria-label="Botón B">B</button>
+          <button type="button" class="btn-accion btn-a" data-testid="btn-a" aria-label="Botón A">A</button>
+        </div>
+      </section>
+
+      <section class="panel-flotante panel-reto" id="panel-reto" hidden aria-label="Modo reto">
+        <div class="panel-cabecera">
+          <h2 class="panel-titulo">RETO DE 60 SEGUNDOS</h2>
+          <button type="button" class="btn-cerrar-panel" id="btn-cerrar-reto">VOLVER</button>
+        </div>
+        <div class="reto-fila">
+          <button type="button" class="btn-primario" data-testid="btn-crear-reto">CREAR RETO</button>
+          <button type="button" class="btn-primario" id="btn-jugar-reto">JUGAR (A)</button>
+        </div>
+        <div class="reto-campo">
+          <label for="reto-codigo-input">Código del reto / resultado</label>
+          <div class="reto-fila">
+            <input
+              id="reto-codigo-input"
+              type="text"
+              readonly
+              class="campo-texto"
+              data-testid="reto-codigo"
+              value=""
+              placeholder="Sin reto aún"
+            />
+            <button type="button" class="btn-secundario" data-testid="btn-copiar-enlace">COPIAR ENLACE</button>
+          </div>
+        </div>
+        <div class="reto-campo">
+          <label for="input-codigo-rival">Cargar código de reto o resultado</label>
+          <div class="reto-fila">
+            <input
+              id="input-codigo-rival"
+              type="text"
+              class="campo-texto"
+              data-testid="input-codigo"
+              placeholder="MQ-... o MQR-..."
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <button type="button" class="btn-secundario" data-testid="btn-cargar-codigo">CARGAR</button>
+          </div>
+        </div>
+        <p class="reto-estado" data-testid="reto-estado" role="status"></p>
+      </section>
+
+      <section class="panel-flotante panel-ayuda" data-testid="ayuda" hidden aria-label="Ayuda y controles">
+        <div class="panel-cabecera">
+          <h2 class="panel-titulo">AYUDA Y CONTROLES</h2>
+          <button type="button" class="btn-cerrar-panel" id="btn-cerrar-ayuda">CERRAR</button>
+        </div>
+        <div class="ayuda-contenido">
+          <p><strong>1 Jugador:</strong> WASD o Flechas para mover · F / Z = A · G / X = B.</p>
+          <p><strong>2 Jugadores:</strong> J1 usa WASD + F (A) + G (B) · J2 usa Flechas + K (A) + L (B).</p>
+          <p><strong>Consola:</strong> Enter = START (Pausa) · ESC = Menú · M = Sonido.</p>
+          <p><strong>Táctil:</strong> usa la cruceta y A/B de la carcasa. En ACRO-POP puedes arrastrar sobre la pantalla para mover la lona.</p>
+          <p><strong>Reto 60 s:</strong> crea un reto, comparte el código o el enlace y compara resultados con tus amigos sin conexión.</p>
+        </div>
+      </section>
+
+      <div class="sr-only" data-testid="anuncio" aria-live="polite" aria-atomic="true"></div>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

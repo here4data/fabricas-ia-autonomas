@@ -1,0 +1,6 @@
+{
+ "tipo": "INV",
+ "motivo": "Fijar el orden de trabajo: primero esqueleto que cumpla las restricciones duras del PRD y gate verde, luego funciones con gate frecuente (evita candidato 1 fallido por restricciones estructurales). Reparar por causa raíz y auditar el repo entero contra la sección citada.",
+ "lecciones": "Lecciones previas:\n- Orden: primero un esqueleto que cumpla las restricciones duras del PRD (stack, dependencias, empaquetado) y pase el gate; luego cada función, con el gate tras cada una.\n- Usa exactamente los selectores y textos del contrato.\n- Registra comandos y salidas reales; no declares aceptación.\n- Un estado que la interfaz restablece, restablécelo también en la lógica.",
+ "reparacion_extra": "Antes de editar, agrupa las fallas por causa raíz y corrige la causa, no el síntoma; busca el mismo patrón en el resto del código. Si una falla cita una restricción o sección del PRD, relee esa sección y audita todo el repositorio contra ella (manifiestos, imports, build, salida). Al terminar ejecuta el gate completo y no alteres lo que ya funciona."
+}

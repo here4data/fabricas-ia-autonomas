@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Las Maquinitas del Barrio</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root{color-scheme:light;--papel:#f4efe3;--marfil:#fffdf7;--tinta:#24352b;--gris:#5e6f62;--hoja:#2f7d4f;--barro:#c8693b;--vidrio:#9cc5b4;--borde:#5e8f7c}
+    *{box-sizing:border-box}
+    [hidden]{display:none!important}
+    body{margin:0;min-height:100vh;color:var(--tinta);font:14px system-ui,sans-serif;background:repeating-linear-gradient(90deg,transparent 0 118px,#9cc5b435 119px 121px),linear-gradient(#ddeee6,var(--papel) 75%);display:grid;place-items:center;padding:14px}
+    main{width:min(1160px,100%);padding:20px;border:2px solid var(--borde);border-radius:14px;background:var(--papel);box-shadow:0 8px 0 #5e8f7c,0 18px 36px #24352b1f}
+    header{display:flex;gap:14px;align-items:center;margin-bottom:14px}
+    h1{font:bold clamp(18px,3vw,32px)/1 Georgia,serif;margin:2px 0}
+    .marca{flex:none;width:34px;height:27px;position:relative;border-radius:3px 3px 11px 11px;background:var(--barro);margin-top:12px}
+    .marca::before,.marca::after{content:"";position:absolute;width:17px;height:12px;background:var(--hoja);top:-10px;border-radius:12px 1px;left:16px;transform:rotate(-15deg)}
+    .marca::after{left:1px;transform:scaleX(-1) rotate(-15deg)}
+    small,.etiqueta{font-size:12px;color:var(--gris);font-weight:750;letter-spacing:.1em}
+    .cabina{display:grid;grid-template-columns:minmax(320px,1fr) minmax(214px,29%);gap:16px;align-items:start}
+    .marco{position:relative;height:clamp(240px,calc(100vh - 176px),576px);background:var(--vidrio);box-shadow:inset 0 0 0 2px var(--borde),inset 0 0 0 7px #fffdf75e;border-radius:14px;overflow:hidden}
+    canvas,.crt{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:320px;height:240px}
+    canvas{display:block;image-rendering:pixelated;touch-action:none}
+    .crt{pointer-events:none;background:repeating-linear-gradient(#24352b15 0 1px,transparent 1px 4px),radial-gradient(ellipse,transparent 58%,#24352b45)}
+    aside{display:grid;gap:12px}
+    .ranura{background:var(--barro);padding:8px 10px;border:2px solid #a34e2d;border-radius:12px;text-align:center;box-shadow:inset 0 3px 0 #24352b20}
+    .ranura .etiqueta{display:block;color:var(--tinta)}
+    .insertado{display:block;background:var(--marfil);border-radius:5px;border-bottom:3px solid var(--tinta);padding:4px;font-size:12px;font-weight:800}
+    .mandos{display:flex;align-items:center;justify-content:space-between;gap:5px}
+    .cruceta{display:grid;grid-template:repeat(3,30px)/repeat(3,30px);align-items:stretch}
+    .cruceta::before{content:"";grid-area:2/2;background:var(--tinta);border-radius:5px}
+    .cruceta button{border-color:var(--tinta);background:var(--tinta);color:var(--marfil);padding:0;border-radius:7px;box-shadow:none}
+    .cruceta button:nth-child(1){grid-area:1/2}.cruceta button:nth-child(2){grid-area:2/1}.cruceta button:nth-child(3){grid-area:2/3}.cruceta button:nth-child(4){grid-area:3/2}
+    .accion{display:flex;gap:6px}
+    button{cursor:pointer;touch-action:none;background:var(--marfil);color:var(--tinta);border:2px solid var(--barro);border-radius:10px;padding:5px 9px;font:750 12px system-ui,sans-serif;box-shadow:0 2px 0 #24352b30}
+    button:active{translate:0 2px;box-shadow:none}
+    :focus-visible{outline:3px solid var(--hoja);outline-offset:3px}
+    .accion button{width:43px;height:43px;border-radius:50%;font-size:18px}
+    .principal{background:var(--hoja);color:var(--marfil);border-color:var(--hoja)}
+    .aux,.opciones{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+    .aux button{flex:1}
+    .panel{border:2px solid var(--borde);border-radius:12px;padding:8px 10px;background:var(--marfil);font-size:12px}
+    .panel p{margin:4px 0}
+    .opciones label{display:inline-flex;align-items:center;gap:3px}
+    input{accent-color:var(--hoja)}
+    input[type=text]{min-width:0;width:100%;border:2px solid var(--borde);border-radius:8px;padding:4px 6px;color:var(--tinta);font:inherit;margin:2px 0}
+    .fila{display:flex;align-items:center;gap:4px}
+    .acciones-reto{flex-wrap:wrap}
+    .fila button{flex-shrink:0}
+    .alerta{color:#9b3726;font-weight:800;margin:0;font-size:12px}
+    .solo-lector{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+    footer{margin-top:12px;display:flex;justify-content:space-between;gap:8px}
+    @media(max-width:680px){
+      body{padding:6px;place-items:start center}
+      main{padding:10px;width:min(460px,100%)}
+      header{margin-bottom:8px}
+      .cabina{grid-template-columns:minmax(320px,1fr);gap:8px}
+      .marco{height:246px}
+      aside{gap:7px}
+      .ranura{padding:3px;display:flex;align-items:center;justify-content:space-around}
+      .mandos{padding:0 24px}
+      .aux button{min-height:29px}
+      footer{margin-top:7px}
+    }
+    @media(max-width:355px){body{padding-inline:0}main{padding-inline:2px;min-width:324px}}
+  </style>
+</head>
+<body>
+  <main data-testid="consola">
+    <header><span class="marca" aria-hidden="true"></span><div><small>INVERNADERO · SISTEMA 08</small><h1>LAS MAQUINITAS DEL BARRIO</h1></div></header>
+    <div class="cabina">
+      <div class="marco" data-testid="marco-pantalla">
+        <canvas data-testid="pantalla" width="320" height="240" aria-label="Pantalla de la consola"></canvas>
+        <div class="crt" data-testid="crt" aria-hidden="true"></div>
+      </div>
+      <aside aria-label="Mandos y ajustes">
+        <div class="ranura"><span class="etiqueta">RANURA DE CARTUCHO</span><span class="insertado" id="insertado">SIN CARTUCHO</span></div>
+        <div class="mandos">
+          <div class="cruceta" aria-label="Cruceta">
+            <button type="button" data-testid="btn-arriba" aria-label="Arriba">▲</button>
+            <button type="button" data-testid="btn-izquierda" aria-label="Izquierda">◀</button>
+            <button type="button" data-testid="btn-derecha" aria-label="Derecha">▶</button>
+            <button type="button" data-testid="btn-abajo" aria-label="Abajo">▼</button>
+          </div>
+          <div class="accion">
+            <button type="button" data-testid="btn-b">B</button>
+            <button type="button" class="principal" data-testid="btn-a">A</button>
+          </div>
+        </div>
+        <div class="aux">
+          <button type="button" data-testid="btn-start">START</button>
+          <button type="button" data-testid="btn-sonido" aria-pressed="true">SONIDO</button>
+          <button type="button" data-testid="btn-menu">MENÚ</button>
+          <button type="button" data-testid="btn-ayuda" aria-expanded="false" aria-controls="ayuda">AYUDA</button>
+        </div>
+        <div class="opciones">
+          <label><input type="checkbox" data-testid="opt-crt" checked> Efecto CRT</label>
+          <label><input type="checkbox" data-testid="opt-movimiento"> Reducir movimiento</label>
+        </div>
+        <p class="alerta" data-testid="aviso-2j-teclado" hidden>2J SIMULTANEO: USA TECLADO</p>
+        <p class="alerta" data-testid="aviso-almacenamiento" hidden>Almacenamiento no disponible: los datos duran esta sesión.</p>
+        <section id="ayuda" class="panel" data-testid="ayuda" hidden>
+          <p><strong>J1:</strong> WASD · F (A) · G (B). <strong>J2:</strong> flechas · K (A) · L (B).</p>
+          <p>En 1J también sirven flechas, Z (A) y X (B). Enter: pausa; Esc: menú; M: sonido.</p>
+          <p><strong>CALLE BRAVO:</strong> ▲ salta, A puño, B patada. 2J simultáneo con teclado.</p>
+          <p><strong>ACRO-POP:</strong> A lanza; mueve la lona con la cruceta o arrastra en pantalla. Cambia el turno al perder una vida.</p>
+          <p><strong>CANICAZO:</strong> ◀▶ mueve, ▲▼ apunta, mantén A y suelta para tirar. Un tiro por turno.</p>
+          <p>Los mandos táctiles controlan a J1 o al jugador en turno.</p>
+        </section>
+        <section class="panel" id="panel-reto" aria-label="Reto por código" hidden>
+          <div class="fila acciones-reto"><button type="button" class="principal" data-testid="btn-crear-reto">CREAR RETO</button><button type="button" data-testid="btn-copiar-enlace" hidden>COPIAR ENLACE</button></div>
+          <label id="salida-reto" hidden>Código para compartir<input type="text" readonly data-testid="reto-codigo"></label>
+          <label id="salida-resultado" hidden>Código de resultado<input type="text" readonly id="codigo-resultado"></label>
+          <input type="text" readonly id="copia-manual" aria-label="Enlace para copiar" hidden>
+          <form id="form-reto">
+            <label for="input-codigo">Código de reto o resultado</label>
+            <div class="fila"><input id="input-codigo" type="text" data-testid="input-codigo" autocomplete="off" spellcheck="false"><button type="submit" data-testid="btn-cargar-codigo">CARGAR</button></div>
+          </form>
+          <p data-testid="reto-estado" aria-live="polite"></p>
+        </section>
+        <div class="solo-lector" data-testid="anuncio" aria-live="polite" aria-atomic="true"></div>
+      </aside>
+    </div>
+    <footer><small>CONSOLA DE BARRIO</small><small>3 CARTUCHOS · 1–2 JUGADORES</small></footer>
+  </main>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

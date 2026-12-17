@@ -1,0 +1,83 @@
+{
+  "files": {
+    "e2e/apoyo.py": "2efff00ec7c6005c9d26ea2eda34f0fc15ae46750af7d778a739548e79162505",
+    "e2e/base06.py": "8d76b800f64f9543b7c71d267a4d5e1756cbaba13f5d1f5d267204c4fed54cb4",
+    "e2e/test_circo.py": "3637d2d574914230f20d239719b4823a2b31062645bb2c2a2b5a18c9e0044b09",
+    "e2e/test_hub.py": "748b51acddf0d0e135790485c32462abea86727f7946b73a8f7a18a4df6b8251",
+    "e2e/test_pantalla.py": "7f8d5f091a670a0c7f992546956877fd494f9bd2390bc53df65728922ecfd9f2",
+    "e2e/test_pinball.py": "92c47cfbf66fa253cffcad7d6749a7ae0d59d0db50e1d319c2e47557c4efc167",
+    "e2e/test_tiro.py": "983cba95d47790433beb3fd094a55034c5b046e69edae890255399bb3ef03df5",
+    "unit/test_contrato.py": "a3a292b34543ae6d5098f5ee779bf6797fd541ba0106149f525d2ec31195a86d"
+  },
+  "sellado": 1796796781.9708862,
+  "validacion": {
+    "referencia": {
+      "AC01": "PASS",
+      "AC02": "PASS",
+      "AC03": "PASS",
+      "AC04": "PASS",
+      "AC05": "PASS",
+      "AC06": "PASS",
+      "AC07": "PASS",
+      "AC08": "PASS",
+      "AC09": "PASS",
+      "AC10": "PASS"
+    },
+    "vacio": {
+      "AC01": "FAIL",
+      "AC02": "BLOCKED",
+      "AC03": "BLOCKED",
+      "AC04": "BLOCKED",
+      "AC05": "BLOCKED",
+      "AC06": "BLOCKED",
+      "AC07": "BLOCKED",
+      "AC08": "BLOCKED",
+      "AC09": "BLOCKED",
+      "AC10": "BLOCKED"
+    },
+    "fallan_con_referencia": [],
+    "pasan_con_vacio": [],
+    "mutantes_detectados_por": {
+      "balas-por-nivel": [
+        "AC08"
+      ],
+      "bumper-doble": [
+        "AC07"
+      ],
+      "esc-no-sale-de-pausa": [
+        "AC03",
+        "AC05"
+      ],
+      "impulso-no-monotono": [
+        "AC06"
+      ],
+      "listeners-duplicados": [
+        "AC03",
+        "AC04",
+        "AC05"
+      ],
+      "mute-sin-silencio": [
+        "AC04"
+      ],
+      "records-compartidos": [
+        "AC03"
+      ],
+      "sin-pausa-al-ocultar": [
+        "AC05"
+      ],
+      "sin-substeps": [
+        "AC07"
+      ],
+      "storage-sin-try": [
+        "AC04"
+      ],
+      "tilt-sin-penalizacion": [
+        "AC07"
+      ],
+      "vida-extra-sin-tope": [
+        "AC06"
+      ]
+    },
+    "mutantes_sobrevivientes": []
+  }
+}

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b1020">
+    <link rel="icon" href="data:,">
+    <title>Retro Arcade</title>
+  </head>
+  <body>
+    <main class="cabina">
+      <header class="marca">
+        <strong>RETRO <span>ARCADE</span></strong>
+        <span id="ubicacion">SALÓN DE MÁQUINAS</span>
+      </header>
+      <div class="marco">
+        <canvas data-testid="pantalla" width="800" height="600" tabindex="0" aria-label="Pantalla de Retro Arcade"></canvas>
+        <nav id="juegos" aria-label="Elegir juego"></nav>
+      </div>
+      <div id="tactil" class="tactil" role="group" aria-label="Controles táctiles" hidden></div>
+      <div class="barra" role="group" aria-label="Controles de Retro Arcade">
+        <button type="button" data-testid="btn-menu">Menú</button>
+        <button type="button" data-testid="btn-pausa" aria-pressed="false">Pausa</button>
+        <button type="button" data-testid="btn-reiniciar">Reiniciar</button>
+        <button type="button" data-testid="btn-mute" aria-pressed="false">Silenciar</button>
+        <button type="button" data-testid="btn-ayuda" aria-controls="ayuda" aria-expanded="false">Ayuda</button>
+      </div>
+      <section id="ayuda" data-testid="ayuda" aria-label="Ayuda contextual" hidden>
+        <h2 id="ayuda-titulo">Cómo jugar</h2>
+        <p id="ayuda-texto"></p>
+      </section>
+      <div class="opciones" id="opciones" role="group" aria-label="Opciones de accesibilidad">
+        <label><input type="checkbox" data-testid="opt-destellos" checked> Reducir destellos</label>
+        <label><input type="checkbox" data-testid="opt-movimiento"> Reducir movimiento</label>
+      </div>
+      <p data-testid="aviso-almacenamiento" role="status" hidden>Almacenamiento no disponible · récords temporales</p>
+      <p class="credito">Inspirado en mecánicas de los arcades clásicos</p>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,110 @@
+{
+  "id": "06-retro-arcade",
+  "nombre": "Retro Arcade",
+  "prd": "PRD-06.md",
+  "contrato": "ACEPTACION.md",
+  "idioma_ui": "español (textos y ayuda en español; nombres de juego del PRD)",
+  "gate": "npm install && npx tsc --noEmit && npm run build",
+  "criterios": [
+    "AC01",
+    "AC02",
+    "AC03",
+    "AC04",
+    "AC05",
+    "AC06",
+    "AC07",
+    "AC08",
+    "AC09",
+    "AC10"
+  ],
+  "mapa_criterios": {
+    "AC01": "DoD: build y tsc strict",
+    "AC02": "§0.1 y §3: TS+Vite sin dependencias de runtime ni motores, un solo bundle",
+    "AC03": "§4 HUB-01..03, 06, 10: menú, selección por teclado/clic/tap, ESC, récords aislados, routing de controles",
+    "AC04": "§4 HUB-04, 09, 13; NFR-04, 05: storage con fallback, audio tras gesto, mute, sin AudioContext",
+    "AC05": "§4 HUB-05, 08; NFR-06, 07: pausa, reinicio, 30 ciclos sin fugas, pausa al perder foco",
+    "AC06": "§5 CIR-01..08: circo con balancín",
+    "AC07": "§6 PIN-01..09: pinball espacial",
+    "AC08": "§7 DUCK-01..10: Galería Alada con Bruma",
+    "AC09": "§4 HUB-07, 12; §8 NFR-03, 09; UX-01: 4:3 responsive, puntero mapeado, destellos y movimiento reducidos",
+    "AC10": "§4 HUB-11; §8 NFR-01, 12; E2E-20: offline, cero solicitudes externas, sin errores de consola"
+  },
+  "etapas": [
+    {
+      "id": "install",
+      "host": "wsl",
+      "cmd": "npm install --no-audit --no-fund",
+      "timeout": 900,
+      "criterio": "AC01"
+    },
+    {
+      "id": "typecheck",
+      "host": "wsl",
+      "cmd": "npx tsc --noEmit",
+      "timeout": 300,
+      "criterio": "AC01"
+    },
+    {
+      "id": "build",
+      "host": "wsl",
+      "cmd": "npm run build",
+      "timeout": 300,
+      "criterio": "AC01"
+    },
+    {
+      "id": "unit",
+      "host": "windows",
+      "argv": [
+        "-m",
+        "unittest",
+        "discover",
+        "-v",
+        "-s",
+        "tests/unit",
+        "-p",
+        "test_*.py"
+      ],
+      "timeout": 120
+    },
+    {
+      "id": "e2e",
+      "host": "windows",
+      "argv": [
+        "-m",
+        "unittest",
+        "discover",
+        "-v",
+        "-s",
+        "tests/e2e",
+        "-p",
+        "test_*.py"
+      ],
+      "timeout": 2400
+    }
+  ],
+  "pruebas_producto": [
+    "tests"
+  ],
+  "capturas": "screenshots",
+  "claude_bash": [
+    "Bash(npm install:*)",
+    "Bash(npx tsc:*)",
+    "Bash(npm run build:*)",
+    "Bash(npm run:*)",
+    "Bash(ls:*)"
+  ],
+  "encargo_extra": "Tres juegos originales y un hub en un solo bundle; arte y sonido creados por código; libertad creativa total (PRD §9), sin imitar personajes, escenarios ni marcas de juegos existentes.",
+  "variantes": [
+    "spec-gpt",
+    "spec-google-neon",
+    "dark-gpt",
+    "spec-openai"
+  ],
+  "tema_fijo": false,
+  "html_unico": {
+    "empezar": "",
+    "vista": "pantalla",
+    "condicion": "() => !!window.__arcade && window.__arcade.estado().pantalla === 'menu'"
+  },
+  "capturas_visual": "evaluador/capturas.py"
+}

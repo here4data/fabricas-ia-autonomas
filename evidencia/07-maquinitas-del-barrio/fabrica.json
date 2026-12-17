@@ -1,0 +1,40 @@
+{
+  "id": "07-maquinitas-del-barrio",
+  "nombre": "Las Maquinitas del Barrio",
+  "prd": "PRD-07.md",
+  "contrato": "ACEPTACION.md",
+  "idioma_ui": "español (textos y ayuda en español; nombres de cartucho del PRD)",
+  "gate": "npm install && npx tsc --noEmit && npm run build",
+  "criterios": ["AC01", "AC02", "AC03", "AC04", "AC05", "AC06", "AC07", "AC08", "AC09", "AC10"],
+  "mapa_criterios": {
+    "AC01": "DoD: build y tsc strict",
+    "AC02": "§0.1 y §7: TS+Vite sin dependencias de runtime, un solo bundle, ≤ 200 KB",
+    "AC03": "§4.1, §4.2, §4.6; AC-01..03: carcasa con nombre visible, escala entera, CRT, arranque y selectores",
+    "AC04": "§4.3..4.5; AC-04, AC-05, AC-16: paleta BARRIO-16, fuente bitmap, 4 voces, mute",
+    "AC05": "§5.1; AC-06, AC-07: CALLE BRAVO",
+    "AC06": "§5.2; AC-08, AC-09: ACRO-POP",
+    "AC07": "§5.3; AC-10, AC-11: CANICAZO",
+    "AC08": "§6; AC-12, AC-19: controles independientes 2J y táctil",
+    "AC09": "§5.4; AC-13..15: reto por enlace con código de resultado entre 2 contextos",
+    "AC10": "§4.7, §7; AC-17, 18, 20, 21, 22: récords, pausa, accesibilidad, 30 ciclos, offline, originalidad"
+  },
+  "etapas": [
+    {"id": "install", "host": "wsl", "cmd": "npm install --no-audit --no-fund", "timeout": 900, "criterio": "AC01"},
+    {"id": "typecheck", "host": "wsl", "cmd": "npx tsc --noEmit", "timeout": 300, "criterio": "AC01"},
+    {"id": "build", "host": "wsl", "cmd": "npm run build", "timeout": 300, "criterio": "AC01"},
+    {"id": "unit", "host": "windows", "argv": ["-m", "unittest", "discover", "-v", "-s", "tests/unit", "-p", "test_*.py"], "timeout": 120},
+    {"id": "e2e", "host": "windows", "argv": ["-m", "unittest", "discover", "-v", "-s", "tests/e2e", "-p", "test_*.py"], "timeout": 2400}
+  ],
+  "pruebas_producto": ["tests"],
+  "capturas": "screenshots",
+  "claude_bash": ["Bash(npm install:*)", "Bash(npx tsc:*)", "Bash(npm run build:*)", "Bash(npm run:*)", "Bash(ls:*)"],
+  "encargo_extra": "Una consola de 8 bits ficticia con tres cartuchos originales en un solo bundle; arte y sonido creados por código; inspiración solo de género, sin imitar personajes, escenarios, niveles, melodías ni marcas de juegos existentes.",
+  "variantes": ["spec-gpt", "spec-google-neon", "dark-gpt", "spec-openai"],
+  "tema_fijo": false,
+  "html_unico": {
+    "empezar": "",
+    "vista": "pantalla",
+    "condicion": "() => !!window.__maquinitas && window.__maquinitas.estado().pantalla === 'selector'"
+  },
+  "capturas_visual": "evaluador/capturas.py"
+}

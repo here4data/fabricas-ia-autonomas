@@ -1,0 +1,69 @@
+[
+  {
+    "caso": "controles|<repo>\\pilotos\\03-mission-control\\rutas\\bmad\\evidencia\\candidato-02\\checkout\\dist",
+    "problemas": [
+      {
+        "control": "btn-play / fase",
+        "problema": "superpuestos (23x21 px)"
+      },
+      {
+        "control": "velocidad-1 / fase",
+        "problema": "superpuestos (9x21 px)"
+      }
+    ]
+  },
+  {
+    "caso": "controles|<repo>\\pilotos\\03-mission-control\\rutas\\bmad\\evidencia\\candidato-06\\checkout\\dist",
+    "problemas": []
+  },
+  {
+    "caso": "controles|<repo>\\pilotos\\03-mission-control\\rutas\\openhands\\evidencia\\candidato-02\\checkout\\dist",
+    "problemas": [
+      {
+        "control": "btn-play / fase",
+        "problema": "superpuestos (15x21 px)"
+      }
+    ]
+  },
+  {
+    "caso": "controles|<repo>\\pilotos\\03-mission-control\\rutas\\openhands\\evidencia\\candidato-04\\checkout\\dist",
+    "problemas": []
+  },
+  {
+    "caso": "controles|<repo>\\pilotos\\03-mission-control\\rutas\\dark\\evidencia\\candidato-03\\checkout\\dist",
+    "problemas": []
+  },
+  {
+    "caso": "controles|<repo>\\pilotos\\03-mission-control\\rutas\\spec\\evidencia\\candidato-05\\checkout\\dist",
+    "problemas": []
+  },
+  {
+    "caso": "controles|<repo>\\pilotos\\03-mission-control\\rutas\\cc-sdd\\evidencia\\candidato-04\\checkout\\dist",
+    "problemas": []
+  },
+  {
+    "caso": "controles|<repo>\\pilotos\\03-mission-control\\rutas\\openspec\\evidencia\\candidato-06\\checkout\\dist",
+    "problemas": []
+  },
+  {
+    "caso": "controles|<repo>\\pilotos\\03-mission-control\\rutas\\ralph\\evidencia\\candidato-05\\checkout\\dist",
+    "problemas": []
+  },
+  {
+    "caso": "controles|<repo>\\pilotos\\03-mission-control\\rutas\\mini-swe\\evidencia\\candidato-04\\checkout\\dist",
+    "problemas": []
+  },
+  {
+    "caso": "controles|<repo>\\pilotos\\03-mission-control\\rutas\\openspec\\evidencia\\candidato-04\\checkout\\dist",
+    "problemas": [
+      {
+        "control": "velocidad-10",
+        "problema": "fuera del viewport (358..394 de 390)"
+      },
+      {
+        "control": "velocidad-1 / fase",
+        "problema": "superpuestos (8x13 px)"
+      }
+    ]
+  }
+]
